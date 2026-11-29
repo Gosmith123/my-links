@@ -45,8 +45,8 @@
     }
 
     body {
-      background-color: #020204;
-      background-image: radial-gradient(circle at 50% 35%, rgba(24, 15, 6, 0.55) 0%, #020204 75%);
+      background-color: #ffffff;
+      background-image: radial-gradient(circle at 50% 35%, rgba(254, 243, 199, 0.42) 0%, #ffffff 78%);
       color: #ffffff;
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       display: flex;
@@ -60,7 +60,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* Subtle dot texture + deep vignette */
+    /* Subtle dot texture + soft edge glow on white */
     body::after {
       content: "";
       position: fixed;
@@ -68,8 +68,8 @@
       z-index: 0;
       pointer-events: none;
       background-image:
-        radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-        radial-gradient(circle at 50% 50%, transparent 38%, rgba(0, 0, 0, 0.72) 100%);
+        radial-gradient(rgba(15, 23, 42, 0.055) 1px, transparent 1px),
+        radial-gradient(circle at 50% 50%, transparent 45%, rgba(245, 158, 11, 0.07) 100%);
       background-size: 28px 28px, 100% 100%;
     }
 
@@ -82,14 +82,14 @@
       contain: strict;
     }
 
-    /* Lightweight refracted light wave over dark ambient orbs */
+    /* Lightweight refracted light wave over white background */
     .bg-orbs::before {
       content: "";
       position: absolute;
       inset: -12%;
       background:
-        radial-gradient(ellipse 65% 45% at 32% 28%, rgba(234, 88, 12, 0.14), transparent 70%),
-        radial-gradient(ellipse 60% 50% at 72% 72%, rgba(245, 158, 11, 0.12), transparent 72%);
+        radial-gradient(ellipse 65% 45% at 32% 28%, rgba(234, 88, 12, 0.1), transparent 70%),
+        radial-gradient(ellipse 60% 50% at 72% 72%, rgba(245, 158, 11, 0.1), transparent 72%);
       border-radius: 46% 54% 48% 52% / 52% 44% 56% 48%;
       transform: translateZ(0);
       will-change: transform;
@@ -115,7 +115,7 @@
     .orb-1 {
       width: 320px;
       height: 320px;
-      background: radial-gradient(circle, rgba(234, 88, 12, 0.34), transparent 68%);
+      background: radial-gradient(circle, rgba(234, 88, 12, 0.16), transparent 68%);
       top: 5%;
       left: 6%;
       animation: orbitOrange 18s ease-in-out infinite;
@@ -124,7 +124,7 @@
     .orb-2 {
       width: 340px;
       height: 340px;
-      background: radial-gradient(circle, rgba(245, 158, 11, 0.28), transparent 68%);
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.15), transparent 68%);
       bottom: 5%;
       right: 5%;
       animation: orbitAmber 21s ease-in-out infinite;
@@ -133,7 +133,7 @@
     .orb-3 {
       width: 240px;
       height: 240px;
-      background: radial-gradient(circle, rgba(250, 204, 21, 0.18), transparent 68%);
+      background: radial-gradient(circle, rgba(250, 204, 21, 0.14), transparent 68%);
       top: 45%;
       left: 50%;
       animation: orbitGold 16s ease-in-out infinite;
@@ -159,7 +159,7 @@
       100% { transform: translate3d(-50%, -50%, 0) scale(0.96); }
     }
 
-    /* Clearer dark-adapted Liquid Glass surface */
+    /* Dark Liquid Glass card contrasting over white background */
     .liquid-card {
       position: relative;
       z-index: 1;
@@ -168,24 +168,24 @@
       border-radius: 36px;
       padding: 36px 24px 26px;
       text-align: center;
-      overflow: visible;
-      contain: layout style;
+      overflow: hidden;
+      contain: layout style paint;
       will-change: transform, opacity;
 
       background: linear-gradient(
         155deg,
-        rgba(255, 255, 255, 0.085) 0%,
-        rgba(255, 255, 255, 0.02) 52%,
-        rgba(255, 195, 70, 0.035) 100%
+        rgba(18, 17, 22, 0.9) 0%,
+        rgba(8, 8, 11, 0.94) 55%,
+        rgba(24, 16, 6, 0.92) 100%
       );
       backdrop-filter: blur(20px) saturate(165%);
       -webkit-backdrop-filter: blur(20px) saturate(165%);
 
       border: 1px solid rgba(255, 255, 255, 0.24);
       box-shadow:
-        0 32px 72px rgba(0, 0, 0, 0.85),
-        0 0 46px rgba(245, 158, 11, 0.1),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.65),
+        0 26px 64px rgba(15, 23, 42, 0.22),
+        0 0 40px rgba(245, 158, 11, 0.14),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.45),
         inset 0 -1px 2px rgba(255, 255, 255, 0.12);
 
       transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
@@ -207,7 +207,6 @@
       content: "";
       position: absolute;
       inset: 0;
-      border-radius: 36px;
       pointer-events: none;
       background: radial-gradient(
         340px circle at var(--glare-x) var(--glare-y),
@@ -490,192 +489,10 @@
       transform: scale(1.22);
     }
 
-    .video-preview {
-      position: relative;
-      display: block;
-      text-decoration: none;
-      color: #ffffff;
-      text-align: left;
-      border-radius: 22px;
-      padding: 10px;
-      margin-bottom: 16px;
-      overflow: hidden;
-      will-change: transform;
-
-      background: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.08) 0%,
-        rgba(255, 255, 255, 0.02) 100%
-      );
-      backdrop-filter: blur(14px) saturate(160%);
-      -webkit-backdrop-filter: blur(14px) saturate(160%);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow:
-        0 12px 28px rgba(0, 0, 0, 0.45),
-        inset 0 1px 1px rgba(255, 255, 255, 0.56);
-
-      transition:
-        transform 0.42s var(--ease-spring),
-        background 0.28s var(--ease-snappy),
-        border-color 0.28s var(--ease-snappy),
-        box-shadow 0.32s var(--ease-snappy);
-    }
-
-    .video-preview:hover {
-      transform: translateY(-3px) scale(1.016);
-      background: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.14) 0%,
-        rgba(251, 191, 36, 0.07) 100%
-      );
-      border-color: rgba(255, 232, 163, 0.58);
-      box-shadow:
-        0 18px 36px rgba(0, 0, 0, 0.58),
-        0 0 22px rgba(245, 158, 11, 0.18),
-        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.78);
-    }
-
-    .video-preview:active {
-      transform: translateY(-1px) scale(0.986);
-      transition-duration: 0.1s;
-    }
-
-    .video-thumb-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border-radius: 15px;
-      overflow: hidden;
-      background: radial-gradient(circle at 50% 45%, rgba(245, 158, 11, 0.12), rgba(8, 8, 12, 0.94));
-    }
-
-    .video-thumb {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      filter: saturate(0);
-      transition: transform 0.55s var(--ease-snappy), filter 0.3s ease;
-    }
-
-    .video-preview:hover .video-thumb {
-      transform: scale(1.045);
-      filter: saturate(1) brightness(1.05);
-    }
-
-    .video-thumb-wrap.is-fallback .video-thumb {
-      display: none;
-    }
-
-    .play-pill {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0.45) 100%);
-      transition: background 0.3s ease;
-    }
-
-    .video-preview:hover .play-pill {
-      background: radial-gradient(circle, rgba(245, 158, 11, 0.12) 0%, rgba(0, 0, 0, 0.36) 100%);
-    }
-
-    .play-circle {
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.6);
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
-      transition:
-        transform 0.42s var(--ease-spring),
-        background 0.25s ease,
-        border-color 0.25s ease,
-        box-shadow 0.25s ease;
-    }
-
-    .play-circle i {
-      color: #fde68a;
-      font-size: 1.08rem;
-      margin-left: 2px;
-      transition: transform 0.35s var(--ease-spring), color 0.25s ease;
-    }
-
-    .video-preview:hover .play-circle {
-      transform: scale(1.14);
-      background: rgba(245, 158, 11, 0.35);
-      border-color: rgba(254, 240, 138, 0.88);
-      box-shadow: 0 12px 26px rgba(245, 158, 11, 0.3);
-    }
-
-    .video-preview:hover .play-circle i {
-      transform: scale(1.06);
-      color: #ffffff;
-    }
-
-    .video-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 6px 2px;
-    }
-
-    .video-label {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      min-width: 0;
-    }
-
-    .video-tag {
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #fbbf24;
-    }
-
-    .video-title {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: #ffffff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      transition: color 0.25s ease;
-    }
-
-    .video-preview:hover .video-title {
-      color: #fef3c7;
-    }
-
-    .video-watch {
-      font-size: 0.85rem;
-      color: rgba(255, 255, 255, 0.65);
-      flex-shrink: 0;
-      transition: transform 0.38s var(--ease-spring), color 0.25s ease;
-    }
-
-    .video-preview:hover .video-watch {
-      transform: translate(3px, -2px);
-      color: #fde68a;
-    }
-
     .links {
       display: flex;
       flex-direction: column;
       gap: 11px;
-    }
-
-    .link-item {
-      position: relative;
     }
 
     .link-btn {
@@ -809,81 +626,6 @@
     a.link-btn:active {
       transform: translateY(-1px) scale(0.974);
       transition-duration: 0.1s;
-    }
-
-    /* Newest Video Hover Popover on YouTube Button */
-    .yt-hover-card {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: calc(100% + 10px);
-      z-index: 12;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 10px;
-      border-radius: 18px;
-      text-decoration: none;
-      color: #ffffff;
-      background: linear-gradient(
-        160deg,
-        rgba(26, 22, 16, 0.94) 0%,
-        rgba(10, 10, 14, 0.96) 100%
-      );
-      backdrop-filter: blur(18px) saturate(165%);
-      -webkit-backdrop-filter: blur(18px) saturate(165%);
-      border: 1px solid rgba(254, 240, 138, 0.45);
-      box-shadow:
-        0 18px 38px rgba(0, 0, 0, 0.78),
-        0 0 24px rgba(245, 158, 11, 0.2),
-        inset 0 1px 1px rgba(255, 255, 255, 0.52);
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(8px) scale(0.96);
-      transition:
-        opacity 0.22s ease,
-        transform 0.34s var(--ease-spring);
-    }
-
-    .link-item--youtube:hover .yt-hover-card,
-    .link-item--youtube:focus-within .yt-hover-card {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0) scale(1);
-    }
-
-    .yt-hover-thumb {
-      width: 78px;
-      aspect-ratio: 16 / 9;
-      border-radius: 10px;
-      object-fit: cover;
-      flex-shrink: 0;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-    }
-
-    .yt-hover-info {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      min-width: 0;
-      text-align: left;
-    }
-
-    .yt-hover-tag {
-      font-size: 0.64rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #fbbf24;
-    }
-
-    .yt-hover-title {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #ffffff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     /* Coming Soon Buttons (Discord & TikTok) */
@@ -1020,7 +762,7 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: rgba(2, 2, 4, 0.76);
+      background: rgba(15, 23, 42, 0.42);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       opacity: 0;
@@ -1042,14 +784,14 @@
       text-align: center;
       background: linear-gradient(
         155deg,
-        rgba(28, 25, 20, 0.9) 0%,
-        rgba(12, 12, 16, 0.94) 100%
+        rgba(28, 25, 20, 0.94) 0%,
+        rgba(12, 12, 16, 0.96) 100%
       );
       backdrop-filter: blur(22px) saturate(165%);
       -webkit-backdrop-filter: blur(22px) saturate(165%);
       border: 1px solid rgba(255, 255, 255, 0.24);
       box-shadow:
-        0 28px 64px rgba(0, 0, 0, 0.85),
+        0 28px 64px rgba(0, 0, 0, 0.45),
         0 0 36px rgba(245, 158, 11, 0.14),
         inset 0 1px 1px rgba(255, 255, 255, 0.48);
       transform: translateY(14px) scale(0.95);
@@ -1287,12 +1029,12 @@
       font-size: 0.84rem;
       font-weight: 600;
       color: #ffffff;
-      background: rgba(14, 12, 9, 0.88);
+      background: rgba(14, 12, 9, 0.92);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(254, 240, 138, 0.45);
       box-shadow:
-        0 14px 32px rgba(0, 0, 0, 0.65),
+        0 14px 32px rgba(0, 0, 0, 0.35),
         0 0 20px rgba(245, 158, 11, 0.22);
       opacity: 0;
       pointer-events: none;
@@ -1316,9 +1058,6 @@
         animation: none !important;
         opacity: 1 !important;
         transform: none !important;
-      }
-      .yt-hover-card {
-        transition: none !important;
       }
     }
   </style>
@@ -1359,43 +1098,16 @@
       </div>
     </div>
 
-    <a class="video-preview stagger stagger-4" href="https://youtu.be/A2l3hMGNvg0?si=1z6AiHOdsjZfyHPM" target="_blank" rel="noopener noreferrer" data-track="Latest Video">
-      <div class="video-thumb-wrap" id="videoThumbWrap">
-        <img class="video-thumb" id="videoThumbImg" src="https://img.youtube.com/vi/A2l3hMGNvg0/hqdefault.jpg" alt="I GOT THE PIRATE TOKEN… (Under 48 Hours)" decoding="async" />
-        <div class="play-pill">
-          <div class="play-circle">
-            <i class="fa-solid fa-play"></i>
-          </div>
-        </div>
-      </div>
-      <div class="video-meta">
-        <div class="video-label">
-          <span class="video-tag"><i class="fa-brands fa-youtube"></i> New Video</span>
-          <span class="video-title">I GOT THE PIRATE TOKEN… (Under 48 Hours)</span>
-        </div>
-        <i class="fa-solid fa-arrow-up-right-from-square video-watch"></i>
-      </div>
-    </a>
-
     <div class="links">
-      <div class="link-item link-item--youtube stagger stagger-5">
-        <a class="yt-hover-card" href="https://youtu.be/A2l3hMGNvg0" target="_blank" rel="noopener noreferrer" data-track="Latest Video">
-          <img class="yt-hover-thumb" src="https://img.youtube.com/vi/A2l3hMGNvg0/hqdefault.jpg" alt="I GOT THE PIRATE TOKEN… (Under 48 Hours)" loading="lazy" decoding="async" />
-          <div class="yt-hover-info">
-            <span class="yt-hover-tag">Newest Upload</span>
-            <span class="yt-hover-title">I GOT THE PIRATE TOKEN… (Under 48 Hours)</span>
-          </div>
-        </a>
-        <a class="link-btn" href="https://youtube.com/@gosstyofficial" target="_blank" rel="noopener noreferrer" data-track="YouTube">
-          <span class="btn-left">
-            <i class="fa-brands fa-youtube"></i>
-            <span class="btn-label">YouTube</span>
-          </span>
-          <i class="fa-solid fa-arrow-up-right-from-square btn-arrow"></i>
-        </a>
-      </div>
+      <a class="link-btn stagger stagger-4" href="https://youtube.com/@gosstyofficial" target="_blank" rel="noopener noreferrer" data-track="YouTube">
+        <span class="btn-left">
+          <i class="fa-brands fa-youtube"></i>
+          <span class="btn-label">YouTube</span>
+        </span>
+        <i class="fa-solid fa-arrow-up-right-from-square btn-arrow"></i>
+      </a>
 
-      <a class="link-btn stagger stagger-6" href="https://www.twitch.tv/gosstyofficial" target="_blank" rel="noopener noreferrer" data-track="Twitch">
+      <a class="link-btn stagger stagger-5" href="https://www.twitch.tv/gosstyofficial" target="_blank" rel="noopener noreferrer" data-track="Twitch">
         <span class="btn-left">
           <i class="fa-brands fa-twitch"></i>
           <span class="btn-label">Twitch</span>
@@ -1404,7 +1116,7 @@
         <i class="fa-solid fa-arrow-up-right-from-square btn-arrow"></i>
       </a>
 
-      <a class="link-btn stagger stagger-7" href="https://x.com/gosstyofficial" target="_blank" rel="noopener noreferrer" data-track="X (Twitter)">
+      <a class="link-btn stagger stagger-6" href="https://x.com/gosstyofficial" target="_blank" rel="noopener noreferrer" data-track="X (Twitter)">
         <span class="btn-left">
           <i class="fa-brands fa-x-twitter"></i>
           <span class="btn-label">X (Twitter)</span>
@@ -1412,7 +1124,7 @@
         <i class="fa-solid fa-arrow-up-right-from-square btn-arrow"></i>
       </a>
 
-      <button class="link-btn link-btn--soon stagger stagger-8" type="button" data-soon-name="Discord" data-track="Discord (Soon)">
+      <button class="link-btn link-btn--soon stagger stagger-7" type="button" data-soon-name="Discord" data-track="Discord (Soon)">
         <span class="btn-left">
           <i class="fa-brands fa-discord"></i>
           <span class="btn-label">Discord</span>
@@ -1423,7 +1135,7 @@
         </span>
       </button>
 
-      <button class="link-btn link-btn--soon stagger stagger-9" type="button" data-soon-name="TikTok" data-track="TikTok (Soon)">
+      <button class="link-btn link-btn--soon stagger stagger-8" type="button" data-soon-name="TikTok" data-track="TikTok (Soon)">
         <span class="btn-left">
           <i class="fa-brands fa-tiktok"></i>
           <span class="btn-label">TikTok</span>
@@ -1531,8 +1243,6 @@
     const card = document.getElementById('glassCard');
     const avatarWrap = document.getElementById('avatarWrap');
     const avatarImg = document.getElementById('avatarImg');
-    const videoThumbWrap = document.getElementById('videoThumbWrap');
-    const videoThumbImg = document.getElementById('videoThumbImg');
     const soundToggle = document.getElementById('soundToggle');
     const soundIcon = document.getElementById('soundIcon');
     const emailPill = document.getElementById('emailPill');
@@ -1548,12 +1258,6 @@
     if (avatarImg && avatarWrap) {
       avatarImg.addEventListener('error', () => {
         avatarWrap.classList.add('is-fallback');
-      }, { once: true });
-    }
-
-    if (videoThumbImg && videoThumbWrap) {
-      videoThumbImg.addEventListener('error', () => {
-        videoThumbWrap.classList.add('is-fallback');
       }, { once: true });
     }
 
@@ -1737,7 +1441,7 @@
 
     /* Local Telemetry + Optional Remote Endpoint */
     const STORAGE_KEY = 'gossty_analytics_v1';
-    const DEFAULT_ITEMS = ['Latest Video', 'YouTube', 'Twitch', 'X (Twitter)', 'Email Copy', 'Discord (Soon)', 'TikTok (Soon)'];
+    const DEFAULT_ITEMS = ['YouTube', 'Twitch', 'X (Twitter)', 'Email Copy', 'Discord (Soon)', 'TikTok (Soon)'];
 
     const readStats = () => {
       try {
@@ -2151,7 +1855,7 @@
       card.addEventListener('pointercancel', resetTilt);
     }
 
-    document.querySelectorAll('a.link-btn, .video-preview').forEach((el) => {
+    document.querySelectorAll('a.link-btn').forEach((el) => {
       el.addEventListener('pointerenter', () => {
         SoundFX.playHover();
       });
