@@ -207,6 +207,47 @@
       }
     }
 
+    /* Subtle Sound Toggle Button */
+    .sound-toggle {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      z-index: 3;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: rgba(255, 255, 255, 0.82);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition:
+        transform 0.35s var(--ease-spring),
+        background 0.25s ease,
+        border-color 0.25s ease,
+        color 0.25s ease;
+    }
+
+    .sound-toggle:hover {
+      transform: scale(1.08);
+      background: rgba(251, 191, 36, 0.16);
+      border-color: rgba(254, 240, 138, 0.55);
+      color: #fde68a;
+    }
+
+    .sound-toggle:active {
+      transform: scale(0.94);
+    }
+
+    .sound-toggle.is-muted {
+      color: rgba(255, 255, 255, 0.42);
+    }
+
     .stagger {
       opacity: 0;
       will-change: transform, opacity;
@@ -219,6 +260,7 @@
     .stagger-4 { animation-delay: 0.28s; }
     .stagger-5 { animation-delay: 0.35s; }
     .stagger-6 { animation-delay: 0.42s; }
+    .stagger-7 { animation-delay: 0.49s; }
 
     @keyframes itemEnter {
       0% {
@@ -557,7 +599,6 @@
         box-shadow 0.3s var(--ease-snappy);
     }
 
-    /* Gliding light beam on button hover */
     .link-btn::before {
       content: "";
       position: absolute;
@@ -674,6 +715,10 @@
   </div>
 
   <main class="liquid-card" id="glassCard">
+    <button class="sound-toggle" id="soundToggle" type="button" aria-label="Toggle sound effects" title="Toggle sound effects">
+      <i class="fa-solid fa-volume-high" id="soundIcon"></i>
+    </button>
+
     <div class="avatar-wrap stagger stagger-1">
       <img class="avatar" src="https://i.postimg.cc/tgbRvM35/IMG-1487.jpg" alt="Gossty Profile Picture" />
     </div>
@@ -715,7 +760,15 @@
         <i class="fa-solid fa-arrow-up-right-from-square btn-arrow"></i>
       </a>
 
-      <a class="link-btn stagger stagger-6" href="https://x.com/gosstyofficial" target="_blank" rel="noopener noreferrer">
+      <a class="link-btn stagger stagger-6" href="https://www.twitch.tv/gosstyofficial" target="_blank" rel="noopener noreferrer">
+        <span class="btn-left">
+          <i class="fa-brands fa-twitch"></i>
+          <span class="btn-label">Twitch</span>
+        </span>
+        <i class="fa-solid fa-arrow-up-right-from-square btn-arrow"></i>
+      </a>
+
+      <a class="link-btn stagger stagger-7" href="https://x.com/gosstyofficial" target="_blank" rel="noopener noreferrer">
         <span class="btn-left">
           <i class="fa-brands fa-x-twitter"></i>
           <span class="btn-label">X (Twitter)</span>
@@ -727,7 +780,90 @@
 
   <script>
     const card = document.getElementById('glassCard');
+    const soundToggle = document.getElementById('soundToggle');
+    const soundIcon = document.getElementById('soundIcon');
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Subtle, studio-clean Web Audio sound effects (zero external files)
+    const SoundFX = (() => {
+      let ctx = null;
+      let enabled = true;
+
+      const ensureCtx = () => {
+        if (!enabled) return null;
+        if (!ctx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContext) return null;
+          ctx = new AudioContext();
+        }
+        if (ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
+        }
+        return ctx;
+      };
+
+      const playHover = () => {
+        const audio = ensureCtx();
+        if (!audio) return;
+        const now = audio.currentTime;
+        const osc = audio.createOscillator();
+        const gain = audio.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(620, now);
+        osc.frequency.exponentialRampToValueAtTime(840, now + 0.045);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.022, now + 0.008);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.055);
+
+        osc.connect(gain);
+        gain.connect(audio.destination);
+        osc.start(now);
+        osc.stop(now + 0.06);
+      };
+
+      const playClick = () => {
+        const audio = ensureCtx();
+        if (!audio) return;
+        const now = audio.currentTime;
+        const osc = audio.createOscillator();
+        const gain = audio.createGain();
+
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(480, now);
+        osc.frequency.exponentialRampToValueAtTime(720, now + 0.08);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.04, now + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.095);
+
+        osc.connect(gain);
+        gain.connect(audio.destination);
+        osc.start(now);
+        osc.stop(now + 0.1);
+      };
+
+      const setEnabled = (val) => {
+        enabled = val;
+        if (enabled) {
+          ensureCtx();
+          playClick();
+        }
+      };
+
+      return { playHover, playClick, setEnabled, isEnabled: () => enabled };
+    })();
+
+    if (soundToggle && soundIcon) {
+      soundToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const next = !SoundFX.isEnabled();
+        SoundFX.setEnabled(next);
+        soundToggle.classList.toggle('is-muted', !next);
+        soundIcon.className = next ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark';
+      });
+    }
 
     if (!prefersReducedMotion && card) {
       const maxTilt = 7;
@@ -767,7 +903,12 @@
     }
 
     document.querySelectorAll('.link-btn, .video-preview').forEach((el) => {
+      el.addEventListener('pointerenter', () => {
+        SoundFX.playHover();
+      });
+
       el.addEventListener('pointerdown', (e) => {
+        SoundFX.playClick();
         const rect = el.getBoundingClientRect();
         const size = Math.max(rect.width, rect.height) * 0.65;
         const ripple = document.createElement('span');
