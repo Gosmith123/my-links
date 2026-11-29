@@ -143,7 +143,7 @@
       width: 100%;
       max-width: 410px;
       border-radius: 36px;
-      padding: 36px 24px 32px;
+      padding: 36px 24px 28px;
       text-align: center;
       overflow: hidden;
       will-change: transform, opacity;
@@ -260,6 +260,7 @@
     .stagger-5 { animation-delay: 0.36s; }
     .stagger-6 { animation-delay: 0.43s; }
     .stagger-7 { animation-delay: 0.50s; }
+    .stagger-8 { animation-delay: 0.57s; }
 
     @keyframes itemPop {
       0% {
@@ -477,12 +478,13 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      filter: saturate(0);
       transition: transform 0.55s var(--ease-snappy), filter 0.3s ease;
     }
 
     .video-preview:hover .video-thumb {
       transform: scale(1.045);
-      filter: brightness(1.05);
+      filter: saturate(0) brightness(1.05);
     }
 
     .play-pill {
@@ -740,6 +742,21 @@
       }
     }
 
+    .site-footer {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: rgba(255, 255, 255, 0.46);
+    }
+
+    .site-footer strong {
+      color: rgba(253, 230, 138, 0.78);
+      font-weight: 700;
+    }
+
     .toast {
       position: fixed;
       bottom: 24px;
@@ -865,6 +882,10 @@
         <i class="fa-solid fa-arrow-up-right-from-square btn-arrow"></i>
       </a>
     </div>
+
+    <footer class="site-footer stagger stagger-8">
+      Made by: <strong>Gossty</strong>
+    </footer>
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite">
@@ -884,18 +905,77 @@
     const SoundFX = (() => {
       let ctx = null;
       let enabled = true;
+      let pendingLoadPop = false;
 
-      const ensureCtx = () => {
-        if (!enabled) return null;
+      const createCtx = () => {
         if (!ctx) {
           const AudioContext = window.AudioContext || window.webkitAudioContext;
           if (!AudioContext) return null;
           ctx = new AudioContext();
         }
-        if (ctx.state === 'suspended') {
-          ctx.resume().catch(() => {});
-        }
         return ctx;
+      };
+
+      const ensureCtx = () => {
+        if (!enabled) return null;
+        const audio = createCtx();
+        if (!audio) return null;
+        if (audio.state === 'suspended') {
+          audio.resume().catch(() => {});
+        }
+        return audio;
+      };
+
+      const playPop = (baseFreq = 340, peakGain = 0.032) => {
+        if (!enabled) return false;
+        const audio = createCtx();
+        if (!audio) return false;
+        if (audio.state === 'suspended') {
+          pendingLoadPop = true;
+          return false;
+        }
+        const now = audio.currentTime;
+        const osc = audio.createOscillator();
+        const gain = audio.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(baseFreq, now);
+        osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.65, now + 0.065);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(peakGain, now + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
+
+        osc.connect(gain);
+        gain.connect(audio.destination);
+        osc.start(now);
+        osc.stop(now + 0.085);
+        return true;
+      };
+
+      const playLoadPop = () => {
+        if (!enabled) return;
+        const played = playPop(320, 0.03);
+        if (!played) {
+          pendingLoadPop = true;
+        }
+      };
+
+      const unlockPendingPop = () => {
+        if (!enabled) return;
+        const audio = createCtx();
+        if (!audio) return;
+        if (audio.state === 'suspended') {
+          audio.resume().then(() => {
+            if (pendingLoadPop) {
+              pendingLoadPop = false;
+              playPop(320, 0.03);
+            }
+          }).catch(() => {});
+        } else if (pendingLoadPop) {
+          pendingLoadPop = false;
+          playPop(320, 0.03);
+        }
       };
 
       const playHover = () => {
@@ -942,14 +1022,24 @@
 
       const setEnabled = (val) => {
         enabled = val;
-        if (enabled) {
+        if (!enabled) {
+          pendingLoadPop = false;
+        } else {
           ensureCtx();
           playClick();
         }
       };
 
-      return { playHover, playClick, setEnabled, isEnabled: () => enabled };
+      return { playHover, playClick, playLoadPop, unlockPendingPop, setEnabled, isEnabled: () => enabled };
     })();
+
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => SoundFX.playLoadPop(), 90);
+    });
+
+    ['pointerdown', 'keydown', 'touchstart'].forEach((evt) => {
+      window.addEventListener(evt, () => SoundFX.unlockPendingPop(), { once: true, passive: true });
+    });
 
     if (soundToggle && soundIcon) {
       soundToggle.addEventListener('click', (e) => {
