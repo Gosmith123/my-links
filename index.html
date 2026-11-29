@@ -166,7 +166,7 @@
       width: 100%;
       max-width: 410px;
       border-radius: 36px;
-      padding: 36px 24px 28px;
+      padding: 36px 24px 26px;
       text-align: center;
       overflow: hidden;
       contain: layout style paint;
@@ -230,6 +230,7 @@
     /* Clean keyboard / controller focus styling */
     button:focus-visible,
     a:focus-visible,
+    input:focus-visible,
     [tabindex]:focus-visible {
       outline: 2px solid #fde047;
       outline-offset: 3px;
@@ -558,7 +559,7 @@
 
     .video-preview:hover .video-thumb {
       transform: scale(1.045);
-      filter: saturate(0) brightness(1.05);
+      filter: saturate(1) brightness(1.05);
     }
 
     .video-thumb-wrap.is-fallback .video-thumb {
@@ -890,13 +891,314 @@
       letter-spacing: 0.02em;
       line-height: 1.45;
       color: rgba(255, 255, 255, 0.48);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Subtle Owner Analytics Lock Button */
+    .analytics-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.03);
+      color: rgba(255, 255, 255, 0.42);
+      font-family: inherit;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition:
+        transform 0.32s var(--ease-spring),
+        color 0.22s ease,
+        border-color 0.22s ease,
+        background 0.22s ease;
+    }
+
+    .analytics-trigger:hover {
+      transform: translateY(-1px);
+      color: #fde68a;
+      border-color: rgba(254, 240, 138, 0.38);
+      background: rgba(251, 191, 36, 0.09);
+    }
+
+    .analytics-trigger.is-unlocked {
+      color: #fde68a;
+      border-color: rgba(251, 191, 36, 0.34);
+    }
+
+    /* Liquid Glass Analytics Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(2, 2, 4, 0.76);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.26s ease;
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-glass {
+      position: relative;
+      width: 100%;
+      max-width: 370px;
+      border-radius: 30px;
+      padding: 24px 20px 20px;
+      text-align: center;
+      background: linear-gradient(
+        155deg,
+        rgba(28, 25, 20, 0.9) 0%,
+        rgba(12, 12, 16, 0.94) 100%
+      );
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow:
+        0 28px 64px rgba(0, 0, 0, 0.85),
+        0 0 36px rgba(245, 158, 11, 0.14),
+        inset 0 1px 1px rgba(255, 255, 255, 0.48);
+      transform: translateY(14px) scale(0.95);
+      transition: transform 0.36s var(--ease-pop);
+    }
+
+    .modal-backdrop.is-open .modal-glass {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-glass.is-error {
+      animation: soonNudge 0.36s var(--ease-snappy);
+      border-color: rgba(248, 113, 113, 0.7);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .modal-title i {
+      color: #fbbf24;
+    }
+
+    .modal-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.05);
+      color: rgba(255, 255, 255, 0.75);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    .pin-subtitle {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.65);
+      margin-bottom: 14px;
+    }
+
+    .pin-dots {
+      display: flex;
+      justify-content: center;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .pin-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.05);
+      transition: transform 0.22s var(--ease-spring), background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .pin-dot.is-filled {
+      background: #fbbf24;
+      border-color: #fde68a;
+      box-shadow: 0 0 10px rgba(251, 191, 36, 0.65);
+      transform: scale(1.12);
+    }
+
+    .pin-error {
+      min-height: 18px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #fca5a5;
+      margin-bottom: 10px;
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .key-btn {
+      padding: 12px 0;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-spring), background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .key-btn:hover {
+      background: rgba(251, 191, 36, 0.16);
+      border-color: rgba(254, 240, 138, 0.45);
+    }
+
+    .key-btn:active {
+      transform: scale(0.93);
+    }
+
+    .key-btn--util {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    /* Unlocked Analytics Dashboard */
+    .stats-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(251, 191, 36, 0.34);
+      margin-bottom: 14px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .stat-card {
+      padding: 11px 12px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .stat-label {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: rgba(255, 255, 255, 0.56);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .breakdown-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .breakdown-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      font-size: 0.8rem;
+    }
+
+    .breakdown-name {
+      color: rgba(255, 255, 255, 0.85);
+      font-weight: 600;
+    }
+
+    .breakdown-count {
+      color: #fde68a;
+      font-weight: 700;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .action-btn {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.07);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .action-btn:hover {
+      background: rgba(251, 191, 36, 0.18);
+      border-color: rgba(254, 240, 138, 0.5);
     }
 
     .toast {
       position: fixed;
       bottom: 24px;
       left: 50%;
-      z-index: 20;
+      z-index: 40;
       display: inline-flex;
       align-items: center;
       gap: 8px;
@@ -967,14 +1269,14 @@
     <div class="bio stagger stagger-3">
       <span>Joshua 1:9</span>
       <div class="email-pill" id="emailPill">
-        <button class="copy-email-btn" id="copyEmailBtn" type="button" title="Copy business email">
+        <button class="copy-email-btn" id="copyEmailBtn" type="button" title="Copy business email" data-track="Email Copy">
           <span id="copyEmailLabel">gosstybusiness@gmail.com</span>
           <i class="fa-regular fa-copy" id="copyEmailIcon"></i>
         </button>
       </div>
     </div>
 
-    <a class="video-preview stagger stagger-4" href="https://youtu.be/A2l3hMGNvg0?si=1z6AiHOdsjZfyHPM" target="_blank" rel="noopener noreferrer">
+    <a class="video-preview stagger stagger-4" href="https://youtu.be/A2l3hMGNvg0?si=1z6AiHOdsjZfyHPM" target="_blank" rel="noopener noreferrer" data-track="Latest Video">
       <div class="video-thumb-wrap" id="videoThumbWrap">
         <img class="video-thumb" id="videoThumbImg" src="https://img.youtube.com/vi/A2l3hMGNvg0/hqdefault.jpg" alt="I GOT THE PIRATE TOKEN… (Under 48 Hours)" decoding="async" />
         <div class="play-pill">
@@ -993,7 +1295,7 @@
     </a>
 
     <div class="links">
-      <a class="link-btn stagger stagger-5" href="https://youtube.com/@gosstyofficial" target="_blank" rel="noopener noreferrer">
+      <a class="link-btn stagger stagger-5" href="https://youtube.com/@gosstyofficial" target="_blank" rel="noopener noreferrer" data-track="YouTube">
         <span class="btn-left">
           <i class="fa-brands fa-youtube"></i>
           <span class="btn-label">YouTube</span>
@@ -1001,7 +1303,7 @@
         <i class="fa-solid fa-arrow-up-right-from-square btn-arrow"></i>
       </a>
 
-      <a class="link-btn stagger stagger-6" href="https://www.twitch.tv/gosstyofficial" target="_blank" rel="noopener noreferrer">
+      <a class="link-btn stagger stagger-6" href="https://www.twitch.tv/gosstyofficial" target="_blank" rel="noopener noreferrer" data-track="Twitch">
         <span class="btn-left">
           <i class="fa-brands fa-twitch"></i>
           <span class="btn-label">Twitch</span>
@@ -1010,7 +1312,7 @@
         <i class="fa-solid fa-arrow-up-right-from-square btn-arrow"></i>
       </a>
 
-      <a class="link-btn stagger stagger-7" href="https://x.com/gosstyofficial" target="_blank" rel="noopener noreferrer">
+      <a class="link-btn stagger stagger-7" href="https://x.com/gosstyofficial" target="_blank" rel="noopener noreferrer" data-track="X (Twitter)">
         <span class="btn-left">
           <i class="fa-brands fa-x-twitter"></i>
           <span class="btn-label">X (Twitter)</span>
@@ -1018,7 +1320,7 @@
         <i class="fa-solid fa-arrow-up-right-from-square btn-arrow"></i>
       </a>
 
-      <button class="link-btn link-btn--soon stagger stagger-8" type="button" data-soon-name="Discord">
+      <button class="link-btn link-btn--soon stagger stagger-8" type="button" data-soon-name="Discord" data-track="Discord (Soon)">
         <span class="btn-left">
           <i class="fa-brands fa-discord"></i>
           <span class="btn-label">Discord</span>
@@ -1029,7 +1331,7 @@
         </span>
       </button>
 
-      <button class="link-btn link-btn--soon stagger stagger-9" type="button" data-soon-name="TikTok">
+      <button class="link-btn link-btn--soon stagger stagger-9" type="button" data-soon-name="TikTok" data-track="TikTok (Soon)">
         <span class="btn-left">
           <i class="fa-brands fa-tiktok"></i>
           <span class="btn-label">TikTok</span>
@@ -1042,9 +1344,87 @@
     </div>
 
     <footer class="site-footer stagger stagger-9">
-      Site is currently in development. More features may be added at a later date
+      <span>Site is currently in development. More features may be added at a later date</span>
+      <button class="analytics-trigger" id="analyticsTrigger" type="button" aria-label="Open owner analytics">
+        <i class="fa-solid fa-lock" id="analyticsLockIcon"></i>
+        <span>Analytics</span>
+      </button>
     </footer>
   </main>
+
+  <!-- Combination Lock & Live Analytics Modal -->
+  <div class="modal-backdrop" id="analyticsModal" aria-hidden="true">
+    <div class="modal-glass" id="modalGlass" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
+      <div class="modal-header">
+        <div class="modal-title" id="modalHeading">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span id="modalTitleText">Owner Access</span>
+        </div>
+        <button class="modal-close" id="modalCloseBtn" type="button" aria-label="Close modal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Locked View -->
+      <div id="lockView">
+        <p class="pin-subtitle">Enter your 8-digit combination to view site analytics</p>
+        <div class="pin-dots" id="pinDots" aria-hidden="true"></div>
+        <div class="pin-error" id="pinError" role="alert"></div>
+        <div class="keypad" id="pinKeypad">
+          <button class="key-btn" type="button" data-digit="1">1</button>
+          <button class="key-btn" type="button" data-digit="2">2</button>
+          <button class="key-btn" type="button" data-digit="3">3</button>
+          <button class="key-btn" type="button" data-digit="4">4</button>
+          <button class="key-btn" type="button" data-digit="5">5</button>
+          <button class="key-btn" type="button" data-digit="6">6</button>
+          <button class="key-btn" type="button" data-digit="7">7</button>
+          <button class="key-btn" type="button" data-digit="8">8</button>
+          <button class="key-btn" type="button" data-digit="9">9</button>
+          <button class="key-btn key-btn--util" type="button" data-action="clear">Clear</button>
+          <button class="key-btn" type="button" data-digit="0">0</button>
+          <button class="key-btn key-btn--util" type="button" data-action="back" aria-label="Backspace">
+            <i class="fa-solid fa-delete-left"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Unlocked Analytics View -->
+      <div id="statsView" hidden>
+        <div class="stats-badge">
+          <span class="status-dot"></span>
+          <span id="statsSourceLabel">Local Device Telemetry</span>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">Page Views</span>
+            <span class="stat-value" id="statViews">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Total Clicks</span>
+            <span class="stat-value" id="statClicks">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Click Rate</span>
+            <span class="stat-value" id="statCtr">0%</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Top Link</span>
+            <span class="stat-value" id="statTopLink" style="font-size: 0.94rem;">—</span>
+          </div>
+        </div>
+
+        <div class="breakdown-list" id="breakdownList"></div>
+
+        <div class="modal-actions">
+          <button class="action-btn" id="resetStatsBtn" type="button">Reset Local</button>
+          <button class="action-btn" id="lockAnalyticsBtn" type="button">
+            <i class="fa-solid fa-lock"></i> Lock
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite">
     <i class="fa-solid fa-circle-check" id="toastIcon"></i>
@@ -1052,6 +1432,10 @@
   </div>
 
   <script>
+    const ANALYTICS_PIN = '51489155';
+    // Optional: Add a Cloudflare Worker or analytics API URL returning { views, clicks, breakdown: { Label: count } }
+    const ANALYTICS_ENDPOINT = '';
+
     const card = document.getElementById('glassCard');
     const avatarWrap = document.getElementById('avatarWrap');
     const avatarImg = document.getElementById('avatarImg');
@@ -1259,6 +1643,52 @@
       return { playHover, playClick, playCopySuccess, playSoon, playLoadPop, unlockPendingPop, setEnabled, isEnabled: () => enabled };
     })();
 
+    /* Local Telemetry + Optional Remote Endpoint */
+    const STORAGE_KEY = 'gossty_analytics_v1';
+    const DEFAULT_ITEMS = ['Latest Video', 'YouTube', 'Twitch', 'X (Twitter)', 'Email Copy', 'Discord (Soon)', 'TikTok (Soon)'];
+
+    const readStats = () => {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (raw && typeof raw === 'object') {
+          return {
+            views: Number(raw.views) || 0,
+            clicks: Number(raw.clicks) || 0,
+            breakdown: raw.breakdown && typeof raw.breakdown === 'object' ? raw.breakdown : {}
+          };
+        }
+      } catch {}
+      return { views: 0, clicks: 0, breakdown: {} };
+    };
+
+    const writeStats = (data) => {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch {}
+    };
+
+    const recordView = () => {
+      const data = readStats();
+      data.views += 1;
+      writeStats(data);
+    };
+
+    const recordClick = (label) => {
+      if (!label) return;
+      const data = readStats();
+      data.clicks += 1;
+      data.breakdown[label] = (Number(data.breakdown[label]) || 0) + 1;
+      writeStats(data);
+    };
+
+    recordView();
+
+    document.querySelectorAll('[data-track]').forEach((el) => {
+      el.addEventListener('click', () => {
+        recordClick(el.dataset.track);
+      });
+    });
+
     window.addEventListener('DOMContentLoaded', () => {
       setTimeout(() => SoundFX.playLoadPop(), 90);
     });
@@ -1357,6 +1787,228 @@
         showToast(`${platform} launches Early 2027`, 'fa-regular fa-clock');
       });
     });
+
+    /* Combination Lock & Analytics Modal Logic */
+    const analyticsTrigger = document.getElementById('analyticsTrigger');
+    const analyticsLockIcon = document.getElementById('analyticsLockIcon');
+    const analyticsModal = document.getElementById('analyticsModal');
+    const modalGlass = document.getElementById('modalGlass');
+    const modalCloseBtn = document.getElementById('modalCloseBtn');
+    const modalTitleText = document.getElementById('modalTitleText');
+    const lockView = document.getElementById('lockView');
+    const statsView = document.getElementById('statsView');
+    const pinDotsContainer = document.getElementById('pinDots');
+    const pinError = document.getElementById('pinError');
+    const pinKeypad = document.getElementById('pinKeypad');
+    const resetStatsBtn = document.getElementById('resetStatsBtn');
+    const lockAnalyticsBtn = document.getElementById('lockAnalyticsBtn');
+
+    if (pinDotsContainer) {
+      pinDotsContainer.innerHTML = Array.from({ length: ANALYTICS_PIN.length }, () => '<span class="pin-dot"></span>').join('');
+    }
+    const pinDots = document.querySelectorAll('#pinDots .pin-dot');
+
+    let enteredPin = '';
+    let failedAttempts = 0;
+    let lockedUntil = 0;
+
+    const syncTriggerIcon = () => {
+      const unlocked = sessionStorage.getItem('gossty_analytics_unlocked') === '1';
+      if (analyticsTrigger) analyticsTrigger.classList.toggle('is-unlocked', unlocked);
+      if (analyticsLockIcon) analyticsLockIcon.className = unlocked ? 'fa-solid fa-lock-open' : 'fa-solid fa-lock';
+    };
+
+    const renderPinDots = () => {
+      pinDots.forEach((dot, idx) => {
+        dot.classList.toggle('is-filled', idx < enteredPin.length);
+      });
+    };
+
+    const renderAnalyticsDashboard = async () => {
+      let data = readStats();
+      const sourceLabel = document.getElementById('statsSourceLabel');
+
+      if (ANALYTICS_ENDPOINT) {
+        try {
+          const res = await fetch(ANALYTICS_ENDPOINT, { cache: 'no-store' });
+          if (res.ok) {
+            const remote = await res.json();
+            data = {
+              views: Number(remote.views) || 0,
+              clicks: Number(remote.clicks) || 0,
+              breakdown: remote.breakdown || {}
+            };
+            if (sourceLabel) sourceLabel.textContent = 'Live Edge Analytics';
+          }
+        } catch {
+          if (sourceLabel) sourceLabel.textContent = 'Local Device Fallback';
+        }
+      } else if (sourceLabel) {
+        sourceLabel.textContent = 'Live Device Analytics';
+      }
+
+      document.getElementById('statViews').textContent = data.views.toLocaleString();
+      document.getElementById('statClicks').textContent = data.clicks.toLocaleString();
+      const ctr = data.views > 0 ? Math.round((data.clicks / data.views) * 100) : 0;
+      document.getElementById('statCtr').textContent = `${ctr}%`;
+
+      const entries = DEFAULT_ITEMS.map((name) => [name, Number(data.breakdown[name]) || 0])
+        .sort((a, b) => b[1] - a[1]);
+
+      const topEntry = entries.find((item) => item[1] > 0);
+      document.getElementById('statTopLink').textContent = topEntry ? topEntry[0] : '—';
+
+      const breakdownList = document.getElementById('breakdownList');
+      breakdownList.innerHTML = entries.map(([name, count]) => `
+        <div class="breakdown-row">
+          <span class="breakdown-name">${name}</span>
+          <span class="breakdown-count">${count}</span>
+        </div>
+      `).join('');
+    };
+
+    const showUnlockedView = () => {
+      sessionStorage.setItem('gossty_analytics_unlocked', '1');
+      syncTriggerIcon();
+      if (modalTitleText) modalTitleText.textContent = 'Live Analytics';
+      lockView.hidden = true;
+      statsView.hidden = false;
+      renderAnalyticsDashboard();
+    };
+
+    const showLockedView = () => {
+      enteredPin = '';
+      renderPinDots();
+      if (pinError) pinError.textContent = '';
+      if (modalTitleText) modalTitleText.textContent = 'Owner Access';
+      statsView.hidden = true;
+      lockView.hidden = false;
+    };
+
+    const openAnalyticsModal = () => {
+      if (!analyticsModal) return;
+      SoundFX.playClick();
+      analyticsModal.classList.add('is-open');
+      analyticsModal.setAttribute('aria-hidden', 'false');
+      if (sessionStorage.getItem('gossty_analytics_unlocked') === '1') {
+        showUnlockedView();
+      } else {
+        showLockedView();
+      }
+    };
+
+    const closeAnalyticsModal = () => {
+      if (!analyticsModal) return;
+      analyticsModal.classList.remove('is-open');
+      analyticsModal.setAttribute('aria-hidden', 'true');
+    };
+
+    const handleDigitInput = (digit) => {
+      const now = Date.now();
+      if (now < lockedUntil) {
+        const secs = Math.ceil((lockedUntil - now) / 1000);
+        pinError.textContent = `Too many tries. Wait ${secs}s`;
+        return;
+      }
+
+      if (enteredPin.length >= ANALYTICS_PIN.length) return;
+      SoundFX.playHover();
+      enteredPin += digit;
+      renderPinDots();
+      pinError.textContent = '';
+
+      if (enteredPin.length === ANALYTICS_PIN.length) {
+        if (enteredPin === ANALYTICS_PIN) {
+          failedAttempts = 0;
+          SoundFX.playCopySuccess();
+          setTimeout(showUnlockedView, 140);
+        } else {
+          failedAttempts += 1;
+          SoundFX.playSoon();
+          modalGlass.classList.remove('is-error');
+          void modalGlass.offsetWidth;
+          modalGlass.classList.add('is-error');
+
+          if (failedAttempts >= 4) {
+            lockedUntil = Date.now() + 15000;
+            pinError.textContent = 'Too many tries. Locked for 15s';
+          } else {
+            pinError.textContent = 'Incorrect combination';
+          }
+
+          setTimeout(() => {
+            enteredPin = '';
+            renderPinDots();
+          }, 260);
+        }
+      }
+    };
+
+    if (analyticsTrigger) {
+      analyticsTrigger.addEventListener('click', openAnalyticsModal);
+    }
+
+    if (modalCloseBtn) {
+      modalCloseBtn.addEventListener('click', closeAnalyticsModal);
+    }
+
+    if (analyticsModal) {
+      analyticsModal.addEventListener('click', (e) => {
+        if (e.target === analyticsModal) closeAnalyticsModal();
+      });
+    }
+
+    if (pinKeypad) {
+      pinKeypad.addEventListener('click', (e) => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        if (btn.dataset.digit) {
+          handleDigitInput(btn.dataset.digit);
+        } else if (btn.dataset.action === 'clear') {
+          enteredPin = '';
+          pinError.textContent = '';
+          renderPinDots();
+        } else if (btn.dataset.action === 'back') {
+          enteredPin = enteredPin.slice(0, -1);
+          pinError.textContent = '';
+          renderPinDots();
+        }
+      });
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (!analyticsModal || !analyticsModal.classList.contains('is-open')) return;
+      if (e.key === 'Escape') {
+        closeAnalyticsModal();
+      } else if (!lockView.hidden) {
+        if (/^[0-9]$/.test(e.key)) {
+          handleDigitInput(e.key);
+        } else if (e.key === 'Backspace') {
+          enteredPin = enteredPin.slice(0, -1);
+          pinError.textContent = '';
+          renderPinDots();
+        }
+      }
+    });
+
+    if (resetStatsBtn) {
+      resetStatsBtn.addEventListener('click', () => {
+        writeStats({ views: 1, clicks: 0, breakdown: {} });
+        renderAnalyticsDashboard();
+        showToast('Local analytics reset');
+      });
+    }
+
+    if (lockAnalyticsBtn) {
+      lockAnalyticsBtn.addEventListener('click', () => {
+        sessionStorage.removeItem('gossty_analytics_unlocked');
+        syncTriggerIcon();
+        showLockedView();
+        SoundFX.playClick();
+      });
+    }
+
+    syncTriggerIcon();
 
     if (!prefersReducedMotion && !isTouchDevice && card) {
       const maxTilt = 7;
