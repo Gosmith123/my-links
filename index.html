@@ -168,8 +168,8 @@
       border-radius: 36px;
       padding: 36px 24px 26px;
       text-align: center;
-      overflow: hidden;
-      contain: layout style paint;
+      overflow: visible;
+      contain: layout style;
       will-change: transform, opacity;
 
       background: linear-gradient(
@@ -207,6 +207,7 @@
       content: "";
       position: absolute;
       inset: 0;
+      border-radius: 36px;
       pointer-events: none;
       background: radial-gradient(
         340px circle at var(--glare-x) var(--glare-y),
@@ -673,6 +674,10 @@
       gap: 11px;
     }
 
+    .link-item {
+      position: relative;
+    }
+
     .link-btn {
       position: relative;
       display: flex;
@@ -804,6 +809,81 @@
     a.link-btn:active {
       transform: translateY(-1px) scale(0.974);
       transition-duration: 0.1s;
+    }
+
+    /* Newest Video Hover Popover on YouTube Button */
+    .yt-hover-card {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: calc(100% + 10px);
+      z-index: 12;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 18px;
+      text-decoration: none;
+      color: #ffffff;
+      background: linear-gradient(
+        160deg,
+        rgba(26, 22, 16, 0.94) 0%,
+        rgba(10, 10, 14, 0.96) 100%
+      );
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      border: 1px solid rgba(254, 240, 138, 0.45);
+      box-shadow:
+        0 18px 38px rgba(0, 0, 0, 0.78),
+        0 0 24px rgba(245, 158, 11, 0.2),
+        inset 0 1px 1px rgba(255, 255, 255, 0.52);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px) scale(0.96);
+      transition:
+        opacity 0.22s ease,
+        transform 0.34s var(--ease-spring);
+    }
+
+    .link-item--youtube:hover .yt-hover-card,
+    .link-item--youtube:focus-within .yt-hover-card {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    .yt-hover-thumb {
+      width: 78px;
+      aspect-ratio: 16 / 9;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .yt-hover-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      text-align: left;
+    }
+
+    .yt-hover-tag {
+      font-size: 0.64rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #fbbf24;
+    }
+
+    .yt-hover-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     /* Coming Soon Buttons (Discord & TikTok) */
@@ -1237,6 +1317,9 @@
         opacity: 1 !important;
         transform: none !important;
       }
+      .yt-hover-card {
+        transition: none !important;
+      }
     }
   </style>
 </head>
@@ -1295,13 +1378,22 @@
     </a>
 
     <div class="links">
-      <a class="link-btn stagger stagger-5" href="https://youtube.com/@gosstyofficial" target="_blank" rel="noopener noreferrer" data-track="YouTube">
-        <span class="btn-left">
-          <i class="fa-brands fa-youtube"></i>
-          <span class="btn-label">YouTube</span>
-        </span>
-        <i class="fa-solid fa-arrow-up-right-from-square btn-arrow"></i>
-      </a>
+      <div class="link-item link-item--youtube stagger stagger-5">
+        <a class="yt-hover-card" href="https://youtu.be/A2l3hMGNvg0" target="_blank" rel="noopener noreferrer" data-track="Latest Video">
+          <img class="yt-hover-thumb" src="https://img.youtube.com/vi/A2l3hMGNvg0/hqdefault.jpg" alt="I GOT THE PIRATE TOKEN… (Under 48 Hours)" loading="lazy" decoding="async" />
+          <div class="yt-hover-info">
+            <span class="yt-hover-tag">Newest Upload</span>
+            <span class="yt-hover-title">I GOT THE PIRATE TOKEN… (Under 48 Hours)</span>
+          </div>
+        </a>
+        <a class="link-btn" href="https://youtube.com/@gosstyofficial" target="_blank" rel="noopener noreferrer" data-track="YouTube">
+          <span class="btn-left">
+            <i class="fa-brands fa-youtube"></i>
+            <span class="btn-label">YouTube</span>
+          </span>
+          <i class="fa-solid fa-arrow-up-right-from-square btn-arrow"></i>
+        </a>
+      </div>
 
       <a class="link-btn stagger stagger-6" href="https://www.twitch.tv/gosstyofficial" target="_blank" rel="noopener noreferrer" data-track="Twitch">
         <span class="btn-left">
