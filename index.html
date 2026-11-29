@@ -70,6 +70,7 @@
       -webkit-mask-image: radial-gradient(circle at 50% 45%, black 30%, transparent 85%);
     }
 
+    /* Fluid, multi-stage moving orange/amber/gold light field */
     .bg-orbs {
       position: fixed;
       inset: 0;
@@ -81,55 +82,58 @@
     .orb {
       position: absolute;
       border-radius: 50%;
-      will-change: transform;
-      filter: blur(85px);
+      will-change: transform, opacity;
+      filter: blur(88px);
     }
 
     .orb-1 {
-      width: 320px;
-      height: 320px;
-      background: radial-gradient(circle, var(--amber), transparent 70%);
-      top: 6%;
-      left: 10%;
-      opacity: 0.55;
-      animation: driftA 14s var(--ease-smooth) infinite alternate;
-    }
-
-    .orb-2 {
       width: 340px;
       height: 340px;
       background: radial-gradient(circle, var(--orange), transparent 70%);
-      bottom: 6%;
-      right: 8%;
-      opacity: 0.48;
-      animation: driftB 17s var(--ease-smooth) infinite alternate;
+      top: 4%;
+      left: 6%;
+      opacity: 0.58;
+      animation: orbitOrange 16s ease-in-out infinite;
+    }
+
+    .orb-2 {
+      width: 360px;
+      height: 360px;
+      background: radial-gradient(circle, var(--amber), transparent 70%);
+      bottom: 4%;
+      right: 4%;
+      opacity: 0.52;
+      animation: orbitAmber 19s ease-in-out infinite;
     }
 
     .orb-3 {
-      width: 240px;
-      height: 240px;
+      width: 260px;
+      height: 260px;
       background: radial-gradient(circle, var(--gold), transparent 70%);
-      top: 42%;
+      top: 44%;
       left: 50%;
-      opacity: 0.36;
-      animation: driftC 12s var(--ease-smooth) infinite alternate;
+      opacity: 0.38;
+      animation: orbitGold 14s ease-in-out infinite;
     }
 
-    @keyframes driftA {
-      0%   { transform: translate3d(0, 0, 0) scale(1); }
-      50%  { transform: translate3d(32px, 20px, 0) scale(1.1); }
-      100% { transform: translate3d(-14px, 38px, 0) scale(0.96); }
+    @keyframes orbitOrange {
+      0%   { transform: translate3d(0, 0, 0) scale(1); opacity: 0.56; }
+      33%  { transform: translate3d(54px, 28px, 0) scale(1.14); opacity: 0.68; }
+      66%  { transform: translate3d(22px, 68px, 0) scale(0.95); opacity: 0.48; }
+      100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.56; }
     }
 
-    @keyframes driftB {
-      0%   { transform: translate3d(0, 0, 0) scale(1); }
-      50%  { transform: translate3d(-36px, -24px, 0) scale(1.12); }
-      100% { transform: translate3d(18px, -36px, 0) scale(0.98); }
+    @keyframes orbitAmber {
+      0%   { transform: translate3d(0, 0, 0) scale(1); opacity: 0.5; }
+      33%  { transform: translate3d(-58px, -32px, 0) scale(1.15); opacity: 0.64; }
+      66%  { transform: translate3d(-24px, -72px, 0) scale(0.96); opacity: 0.45; }
+      100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.5; }
     }
 
-    @keyframes driftC {
-      0%   { transform: translate3d(-50%, -50%, 0) scale(0.95); }
-      100% { transform: translate3d(-44%, -58%, 0) scale(1.15); }
+    @keyframes orbitGold {
+      0%   { transform: translate3d(-50%, -50%, 0) scale(0.94); opacity: 0.34; }
+      50%  { transform: translate3d(-34%, -62%, 0) scale(1.18); opacity: 0.48; }
+      100% { transform: translate3d(-50%, -50%, 0) scale(0.94); opacity: 0.34; }
     }
 
     .liquid-card {
@@ -357,7 +361,6 @@
       gap: 7px;
     }
 
-    /* One-Tap Copy Email Pill */
     .email-pill {
       display: inline-flex;
       align-items: center;
@@ -407,7 +410,6 @@
       opacity: 0.86;
     }
 
-    /* New Video Preview Glass Card */
     .video-preview {
       position: relative;
       display: block;
@@ -587,7 +589,6 @@
       gap: 12px;
     }
 
-    /* Liquid Glass Pill Buttons */
     .link-btn {
       position: relative;
       display: flex;
@@ -642,7 +643,6 @@
       transition: transform 0.35s var(--ease-spring), color 0.25s ease;
     }
 
-    /* Subtle Twitch Stream Status Pill */
     .status-pill {
       display: inline-flex;
       align-items: center;
@@ -737,7 +737,6 @@
       }
     }
 
-    /* Liquid Glass Copy Toast */
     .toast {
       position: fixed;
       bottom: 24px;
