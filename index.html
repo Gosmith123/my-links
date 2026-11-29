@@ -28,6 +28,7 @@
       --amber: #f59e0b;
       --orange: #ea580c;
       --gold: #facc15;
+      --ease-pop: cubic-bezier(0.22, 1.32, 0.36, 1);
       --ease-spring: cubic-bezier(0.22, 1.24, 0.36, 1);
       --ease-snappy: cubic-bezier(0.2, 0.9, 0.25, 1);
       --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
@@ -168,7 +169,7 @@
         transform 0.45s var(--ease-smooth),
         border-color 0.35s ease,
         box-shadow 0.35s ease;
-      animation: cardEnter 0.82s var(--ease-spring) both;
+      animation: cardPop 0.85s var(--ease-pop) both;
     }
 
     .liquid-card.is-tilting {
@@ -192,10 +193,10 @@
       transition: opacity 0.3s ease;
     }
 
-    @keyframes cardEnter {
+    @keyframes cardPop {
       0% {
         opacity: 0;
-        transform: translateY(26px) scale(0.95);
+        transform: translateY(28px) scale(0.93);
       }
       100% {
         opacity: 1;
@@ -222,6 +223,8 @@
       justify-content: center;
       cursor: pointer;
       font-size: 0.85rem;
+      opacity: 0;
+      animation: itemPop 0.6s var(--ease-pop) 0.18s forwards;
       transition:
         transform 0.38s var(--ease-spring),
         background 0.25s ease,
@@ -247,21 +250,21 @@
     .stagger {
       opacity: 0;
       will-change: transform, opacity;
-      animation: itemEnter 0.68s var(--ease-spring) forwards;
+      animation: itemPop 0.72s var(--ease-pop) forwards;
     }
 
-    .stagger-1 { animation-delay: 0.06s; }
-    .stagger-2 { animation-delay: 0.12s; }
-    .stagger-3 { animation-delay: 0.18s; }
-    .stagger-4 { animation-delay: 0.24s; }
-    .stagger-5 { animation-delay: 0.30s; }
-    .stagger-6 { animation-delay: 0.36s; }
-    .stagger-7 { animation-delay: 0.42s; }
+    .stagger-1 { animation-delay: 0.08s; }
+    .stagger-2 { animation-delay: 0.15s; }
+    .stagger-3 { animation-delay: 0.22s; }
+    .stagger-4 { animation-delay: 0.29s; }
+    .stagger-5 { animation-delay: 0.36s; }
+    .stagger-6 { animation-delay: 0.43s; }
+    .stagger-7 { animation-delay: 0.50s; }
 
-    @keyframes itemEnter {
+    @keyframes itemPop {
       0% {
         opacity: 0;
-        transform: translateY(15px) scale(0.965);
+        transform: translateY(18px) scale(0.92);
       }
       100% {
         opacity: 1;
@@ -775,7 +778,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .orb, .liquid-card, .stagger, .status-dot {
+      .orb, .liquid-card, .sound-toggle, .stagger, .status-dot {
         animation: none !important;
         opacity: 1 !important;
         transform: none !important;
