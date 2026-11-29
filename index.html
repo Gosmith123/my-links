@@ -5,12 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Gossty (@GosstyOfficial) | Links</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --orb-1: #7c3aed;
-      --orb-2: #2563eb;
-      --orb-3: #ec4899;
+      --amber: #f59e0b;
+      --orange: #ea580c;
+      --gold: #facc15;
+      --ease-spring: cubic-bezier(0.22, 1.28, 0.36, 1);
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+      --tilt-x: 0deg;
+      --tilt-y: 0deg;
+      --glare-x: 50%;
+      --glare-y: 15%;
     }
 
     * {
@@ -20,19 +28,34 @@
     }
 
     body {
-      background-color: #06060a;
+      background-color: #050508;
       color: #ffffff;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       display: flex;
       justify-content: center;
       align-items: center;
       min-height: 100vh;
-      padding: 20px;
+      padding: 22px;
       overflow-x: hidden;
       position: relative;
+      perspective: 1100px;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    /* Animated ambient orbs so the Liquid Glass has real color to refract */
+    /* Subtle dot grid for depth */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.065) 1px, transparent 1px);
+      background-size: 26px 26px;
+      mask-image: radial-gradient(circle at 50% 45%, black 30%, transparent 85%);
+      -webkit-mask-image: radial-gradient(circle at 50% 45%, black 30%, transparent 85%);
+    }
+
+    /* Warm yellowish-orange ambient light field */
     .bg-orbs {
       position: fixed;
       inset: 0;
@@ -44,217 +67,121 @@
     .orb {
       position: absolute;
       border-radius: 50%;
-      filter: blur(80px);
-      opacity: 0.55;
-      animation: float 10s ease-in-out infinite alternate;
+      will-change: transform;
+      filter: blur(85px);
     }
 
     .orb-1 {
-      width: 280px;
-      height: 280px;
-      background: var(--orb-1);
-      top: 10%;
-      left: 15%;
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, var(--amber), transparent 70%);
+      top: 6%;
+      left: 10%;
+      opacity: 0.55;
+      animation: driftA 14s var(--ease-smooth) infinite alternate;
     }
 
     .orb-2 {
-      width: 300px;
-      height: 300px;
-      background: var(--orb-2);
-      bottom: 10%;
-      right: 10%;
-      animation-delay: -4s;
+      width: 340px;
+      height: 340px;
+      background: radial-gradient(circle, var(--orange), transparent 70%);
+      bottom: 6%;
+      right: 8%;
+      opacity: 0.48;
+      animation: driftB 17s var(--ease-smooth) infinite alternate;
     }
 
     .orb-3 {
-      width: 200px;
-      height: 200px;
-      background: var(--orb-3);
-      top: 45%;
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, var(--gold), transparent 70%);
+      top: 42%;
       left: 50%;
-      transform: translate(-50%, -50%);
-      animation-delay: -7s;
+      opacity: 0.36;
+      animation: driftC 12s var(--ease-smooth) infinite alternate;
     }
 
-    @keyframes float {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(25px, -30px) scale(1.12); }
+    @keyframes driftA {
+      0%   { transform: translate3d(0, 0, 0) scale(1); }
+      50%  { transform: translate3d(32px, 20px, 0) scale(1.1); }
+      100% { transform: translate3d(-14px, 38px, 0) scale(0.96); }
     }
 
-    /* Main Liquid Glass Card */
+    @keyframes driftB {
+      0%   { transform: translate3d(0, 0, 0) scale(1); }
+      50%  { transform: translate3d(-36px, -24px, 0) scale(1.12); }
+      100% { transform: translate3d(18px, -36px, 0) scale(0.98); }
+    }
+
+    @keyframes driftC {
+      0%   { transform: translate3d(-50%, -50%, 0) scale(0.95); }
+      100% { transform: translate3d(-44%, -58%, 0) scale(1.15); }
+    }
+
+    /* Modern Liquid Glass Card */
     .liquid-card {
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 400px;
-      border-radius: 34px;
-      padding: 40px 26px 32px;
+      max-width: 410px;
+      border-radius: 36px;
+      padding: 40px 26px 34px;
       text-align: center;
+      overflow: hidden;
+      will-change: transform, opacity;
 
       background: linear-gradient(
-        145deg,
-        rgba(255, 255, 255, 0.14) 0%,
-        rgba(255, 255, 255, 0.04) 45%,
-        rgba(255, 255, 255, 0.09) 100%
+        160deg,
+        rgba(255, 255, 255, 0.16) 0%,
+        rgba(255, 255, 255, 0.05) 48%,
+        rgba(255, 190, 60, 0.06) 100%
       );
-      backdrop-filter: blur(28px) saturate(180%);
-      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      backdrop-filter: blur(32px) saturate(190%);
+      -webkit-backdrop-filter: blur(32px) saturate(190%);
 
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       box-shadow:
-        0 30px 60px rgba(0, 0, 0, 0.65),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.55),
-        inset 0 -2px 6px rgba(255, 255, 255, 0.12),
-        inset 0 0 24px rgba(255, 255, 255, 0.06);
-      animation: fadeUp 0.6s ease-out;
+        0 32px 70px rgba(0, 0, 0, 0.72),
+        0 0 50px rgba(245, 158, 11, 0.12),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.6),
+        inset 0 -1.5px 4px rgba(255, 255, 255, 0.12);
+
+      transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+      transition:
+        transform 0.45s var(--ease-smooth),
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+      animation: cardEnter 0.85s var(--ease-spring) both;
     }
 
+    .liquid-card.is-tilting {
+      transition:
+        transform 0.12s ease-out,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+    }
+
+    /* Interactive specular light pool following cursor/touch */
     .liquid-card::before {
       content: "";
       position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        340px circle at var(--glare-x) var(--glare-y),
+        rgba(255, 248, 220, 0.22),
+        rgba(251, 191, 36, 0.06) 40%,
+        transparent 70%
+      );
+      transition: opacity 0.3s ease;
+    }
+
+    /* Periodic subtle glass sheen sweep */
+    .liquid-card::after {
+      content: "";
+      position: absolute;
       top: 0;
-      left: 12%;
-      right: 12%;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
-      border-radius: 50%;
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(16px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .avatar-wrap {
-      position: relative;
-      display: inline-block;
-      margin-bottom: 16px;
-      padding: 4px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, rgba(255,255,255,0.5), rgba(255,255,255,0.08));
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
-    }
-
-    .avatar {
-      width: 96px;
-      height: 96px;
-      border-radius: 50%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .name-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      margin-bottom: 6px;
-    }
-
-    h1 {
-      font-size: 1.45rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
-    }
-
-    .badge {
-      color: #c084fc;
-      font-size: 1rem;
-      filter: drop-shadow(0 0 6px rgba(192, 132, 252, 0.6));
-    }
-
-    .bio {
-      color: rgba(255, 255, 255, 0.72);
-      font-size: 0.9rem;
-      margin-bottom: 26px;
-      line-height: 1.45;
-    }
-
-    .links {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .link-btn {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      width: 100%;
-      padding: 14px 18px;
-      border-radius: 999px;
-      text-decoration: none;
-      color: #ffffff;
-      font-weight: 600;
-      font-size: 0.95rem;
-      cursor: pointer;
-
-      background: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.16) 0%,
-        rgba(255, 255, 255, 0.05) 100%
-      );
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow:
-        0 8px 20px rgba(0, 0, 0, 0.28),
-        inset 0 1px 1px rgba(255, 255, 255, 0.5),
-        inset 0 -1px 2px rgba(255, 255, 255, 0.1);
-      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .link-btn i {
-      font-size: 1.15rem;
-      color: rgba(255, 255, 255, 0.9);
-    }
-
-    .link-btn:hover, .link-btn:active {
-      transform: scale(1.03);
-      background: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.26) 0%,
-        rgba(255, 255, 255, 0.1) 100%
-      );
-      border-color: rgba(255, 255, 255, 0.45);
-      box-shadow:
-        0 12px 26px rgba(0, 0, 0, 0.38),
-        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.75);
-    }
-  </style>
-</head>
-<body>
-
-  <div class="bg-orbs">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-  </div>
-
-  <div class="liquid-card">
-    <div class="avatar-wrap">
-      <img class="avatar" src="https://i.postimg.cc/tgbRvM35/IMG-1487.jpg" alt="Profile Picture" />
-    </div>
-
-    <div class="name-row">
-      <h1>Gossty (@GosstyOfficial)</h1>
-      <i class="fa-solid fa-circle-check badge" title="Verified"></i>
-    </div>
-    <p class="bio">Joshua 1:9</p>
-
-    <div class="links">
-      <a class="link-btn" href="https://youtube.com/@gosstyofficial" target="_blank">
-        <i class="fa-brands fa-youtube"></i> YouTube
-      </a>
-
-      <a class="link-btn" href="https://x.com/gosstyofficial" target="_blank">
-        <i class="fa-brands fa-x-twitter"></i> X (Twitter)
-      </a>
-    </div>
-  </div>
-
-</body>
-</html>
+      left: -130%;
+      width: 65%;
+      height: 100%;
+      pointer-
