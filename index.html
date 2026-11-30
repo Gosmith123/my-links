@@ -25,14 +25,22 @@
   <link rel="apple-touch-icon" href="https://i.postimg.cc/tgbRvM35/IMG-1487.jpg" />
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
+    /* Optional self-hosted Burbank Big Condensed webfont (place your licensed font file in /fonts/)
+    @font-face {
+      font-family: 'Burbank Big Condensed';
+      src: url('/fonts/BurbankBigCondensed-Bold.woff2') format('woff2');
+      font-weight: 700 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    */
+
     :root {
       --amber: #f59e0b;
       --orange: #ea580c;
       --gold: #facc15;
+      --font-burbank: 'Burbank Big Condensed', 'BurbankBigCondensed-Bold', 'Burbank Big Condensed Bold', 'Burbank Big Condensed Black', 'Arial Narrow', Impact, sans-serif;
       --ease-pop: cubic-bezier(0.22, 1.32, 0.36, 1);
       --ease-spring: cubic-bezier(0.22, 1.24, 0.36, 1);
       --ease-snappy: cubic-bezier(0.2, 0.9, 0.25, 1);
@@ -47,13 +55,14 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      font-family: var(--font-burbank);
     }
 
     body {
       background-color: #f8fafc;
       background-image: radial-gradient(circle at 50% 35%, rgba(254, 243, 199, 0.45) 0%, #f8fafc 78%);
       color: #0f172a;
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: var(--font-burbank);
       display: flex;
       justify-content: center;
       align-items: center;
@@ -267,7 +276,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      font-size: 0.85rem;
+      font-size: 0.9rem;
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
       transition:
         transform 0.38s var(--ease-spring),
@@ -365,7 +374,7 @@
       display: none;
       align-items: center;
       justify-content: center;
-      font-size: 2rem;
+      font-size: 2.2rem;
       font-weight: 800;
       color: #b45309;
       background: radial-gradient(circle at 30% 25%, #fef3c7, #fffbeb);
@@ -388,9 +397,9 @@
     }
 
     h1 {
-      font-size: 1.5rem;
+      font-size: 1.75rem;
       font-weight: 800;
-      letter-spacing: -0.025em;
+      letter-spacing: 0.01em;
       color: #0f172a;
     }
 
@@ -402,14 +411,14 @@
 
     .badge {
       color: #d97706;
-      font-size: 1.02rem;
+      font-size: 1.05rem;
       filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.35));
       transition: transform 0.35s var(--ease-spring), filter 0.25s ease;
     }
 
     .shield-badge {
       color: #ea580c;
-      font-size: 1rem;
+      font-size: 1.02rem;
       filter: drop-shadow(0 0 6px rgba(234, 88, 12, 0.35));
       transition: transform 0.35s var(--ease-spring), filter 0.25s ease, color 0.25s ease;
     }
@@ -425,11 +434,11 @@
 
     .bio {
       color: #475569;
-      font-size: 0.9rem;
-      font-weight: 500;
+      font-size: 1rem;
+      font-weight: 600;
       letter-spacing: 0.01em;
       margin-bottom: 20px;
-      line-height: 1.5;
+      line-height: 1.45;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -477,9 +486,8 @@
       background: none;
       border: none;
       color: #b45309;
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 600;
+      font-size: 0.96rem;
+      font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -497,7 +505,7 @@
     }
 
     .copy-email-btn i {
-      font-size: 0.78rem;
+      font-size: 0.85rem;
       opacity: 0.92;
       transition: transform 0.32s var(--ease-spring), color 0.2s ease;
     }
@@ -523,10 +531,9 @@
       border-radius: 999px;
       text-decoration: none;
       color: #0f172a;
-      font-family: inherit;
-      font-weight: 600;
-      font-size: 0.94rem;
-      letter-spacing: -0.01em;
+      font-weight: 700;
+      font-size: 1.08rem;
+      letter-spacing: 0.01em;
       overflow: hidden;
       will-change: transform;
 
@@ -559,7 +566,7 @@
     }
 
     .link-btn i.fa-brands {
-      font-size: 1.18rem;
+      font-size: 1.2rem;
       color: #0f172a;
       transition: transform 0.38s var(--ease-spring), color 0.25s ease;
     }
@@ -574,7 +581,7 @@
       gap: 5px;
       padding: 3px 10px;
       border-radius: 999px;
-      font-size: 0.7rem;
+      font-size: 0.8rem;
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
@@ -601,7 +608,7 @@
     .btn-arrow {
       position: relative;
       z-index: 1;
-      font-size: 0.85rem;
+      font-size: 0.9rem;
       color: #64748b;
       transform: translate(0, 0);
       transition: transform 0.38s var(--ease-spring), color 0.25s ease;
@@ -689,11 +696,11 @@
       flex-direction: column;
       align-items: flex-end;
       gap: 2px;
-      line-height: 1.15;
+      line-height: 1.1;
     }
 
     .soon-badge {
-      font-size: 0.68rem;
+      font-size: 0.78rem;
       font-weight: 700;
       letter-spacing: 0.05em;
       text-transform: uppercase;
@@ -701,8 +708,8 @@
     }
 
     .soon-sub {
-      font-size: 0.68rem;
-      font-weight: 500;
+      font-size: 0.78rem;
+      font-weight: 600;
       color: #64748b;
     }
 
@@ -726,10 +733,10 @@
       margin-top: 20px;
       padding-top: 14px;
       border-top: 1px solid rgba(15, 23, 42, 0.1);
-      font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 0.02em;
-      line-height: 1.45;
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      line-height: 1.4;
       color: #64748b;
       display: flex;
       flex-direction: column;
@@ -747,9 +754,8 @@
       background: none;
       border: none;
       color: #475569;
-      font-family: inherit;
-      font-size: 0.7rem;
-      font-weight: 600;
+      font-size: 0.86rem;
+      font-weight: 700;
       cursor: pointer;
       padding: 4px 10px;
       border-radius: 999px;
@@ -830,8 +836,8 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.96rem;
-      font-weight: 700;
+      font-size: 1.15rem;
+      font-weight: 800;
       color: #0f172a;
     }
 
@@ -860,7 +866,8 @@
     }
 
     .pin-subtitle {
-      font-size: 0.8rem;
+      font-size: 0.95rem;
+      font-weight: 600;
       color: #475569;
       margin-bottom: 14px;
     }
@@ -890,8 +897,8 @@
 
     .pin-error {
       min-height: 18px;
-      font-size: 0.76rem;
-      font-weight: 600;
+      font-size: 0.9rem;
+      font-weight: 700;
       color: #dc2626;
       margin-bottom: 10px;
     }
@@ -908,9 +915,8 @@
       border: 1px solid rgba(15, 23, 42, 0.12);
       background: #ffffff;
       color: #0f172a;
-      font-family: inherit;
-      font-size: 1rem;
-      font-weight: 700;
+      font-size: 1.15rem;
+      font-weight: 800;
       cursor: pointer;
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
       transition: transform 0.2s var(--ease-spring), background 0.2s ease, border-color 0.2s ease;
@@ -926,8 +932,8 @@
     }
 
     .key-btn--util {
-      font-size: 0.82rem;
-      font-weight: 600;
+      font-size: 0.95rem;
+      font-weight: 700;
       color: #475569;
     }
 
@@ -938,7 +944,7 @@
       gap: 6px;
       padding: 5px 12px;
       border-radius: 999px;
-      font-size: 0.7rem;
+      font-size: 0.8rem;
       font-weight: 700;
       color: #b45309;
       background: #fef3c7;
@@ -963,8 +969,8 @@
 
     .stat-label {
       display: block;
-      font-size: 0.68rem;
-      font-weight: 600;
+      font-size: 0.78rem;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: #64748b;
@@ -972,7 +978,7 @@
     }
 
     .stat-value {
-      font-size: 1.18rem;
+      font-size: 1.35rem;
       font-weight: 800;
       color: #0f172a;
     }
@@ -993,17 +999,17 @@
       border-radius: 999px;
       background: #ffffff;
       border: 1px solid rgba(15, 23, 42, 0.08);
-      font-size: 0.8rem;
+      font-size: 0.95rem;
     }
 
     .breakdown-name {
       color: #1e293b;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .breakdown-count {
       color: #b45309;
-      font-weight: 700;
+      font-weight: 800;
     }
 
     .modal-actions {
@@ -1018,9 +1024,8 @@
       border: 1px solid rgba(15, 23, 42, 0.14);
       background: #ffffff;
       color: #0f172a;
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 600;
+      font-size: 0.92rem;
+      font-weight: 700;
       cursor: pointer;
       transition: background 0.2s ease, border-color 0.2s ease;
     }
@@ -1033,8 +1038,8 @@
     /* Privacy Policy Content */
     .privacy-body {
       text-align: left;
-      font-size: 0.8rem;
-      line-height: 1.55;
+      font-size: 0.94rem;
+      line-height: 1.45;
       color: #334155;
       display: flex;
       flex-direction: column;
@@ -1050,15 +1055,15 @@
     }
 
     .privacy-body h3 {
-      font-size: 0.82rem;
-      font-weight: 700;
+      font-size: 0.98rem;
+      font-weight: 800;
       color: #0f172a;
       margin-bottom: 3px;
     }
 
     .privacy-body a {
       color: #b45309;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .toast {
@@ -1071,8 +1076,8 @@
       gap: 8px;
       padding: 11px 20px;
       border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 600;
+      font-size: 0.98rem;
+      font-weight: 700;
       color: #0f172a;
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(16px);
@@ -1266,7 +1271,7 @@
           </div>
           <div class="stat-card">
             <span class="stat-label">Top Link</span>
-            <span class="stat-value" id="statTopLink" style="font-size: 0.94rem;">—</span>
+            <span class="stat-value" id="statTopLink" style="font-size: 1.1rem;">—</span>
           </div>
         </div>
 
@@ -1286,7 +1291,7 @@
           <p><strong>Last updated:</strong> November 2026</p>
           <div>
             <h3>1. Information We Collect</h3>
-            <p>This link page does not use advertising trackers or sell personal data. Basic view and button-click counts are stored locally in your browser's storage (`localStorage`) unless an external analytics endpoint is configured.</p>
+            <p>This link page does not use advertising trackers or sell personal data. Basic view and button-click counts are stored locally in your browser's storage unless an external analytics endpoint is configured.</p>
           </div>
           <div>
             <h3>2. External Links &amp; Media</h3>
@@ -1311,7 +1316,6 @@
 
   <script>
     const ANALYTICS_PIN = '51489155';
-    // Optional: Add a Cloudflare Worker or analytics API URL returning { views, clicks, breakdown: { Label: count } }
     const ANALYTICS_ENDPOINT = '';
 
     const card = document.getElementById('glassCard');
@@ -1515,7 +1519,6 @@
       return { playHover, playClick, playCopySuccess, playSoon, playLoadPop, unlockPendingPop, setEnabled, isEnabled: () => enabled };
     })();
 
-    /* Local Telemetry + Optional Remote Endpoint */
     const STORAGE_KEY = 'gossty_analytics_v1';
     const DEFAULT_ITEMS = ['YouTube', 'Twitch', 'X (Twitter)', 'Email Copy', 'Share Link', 'Discord (Soon)', 'TikTok (Soon)'];
 
@@ -1694,7 +1697,6 @@
       });
     });
 
-    /* Combination Lock, Analytics & Privacy Modal Logic */
     const analyticsTrigger = document.getElementById('analyticsTrigger');
     const analyticsLockIcon = document.getElementById('analyticsLockIcon');
     const openPrivacyBtn = document.getElementById('openPrivacyBtn');
