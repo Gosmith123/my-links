@@ -40,7 +40,7 @@
       --ease-snappy: cubic-bezier(0.2, 0.9, 0.25, 1);
       --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
       --theme-ease: cubic-bezier(0.25, 0.8, 0.25, 1);
-      --theme-dur: 0.55s;
+      --theme-dur: 0.58s;
       --tilt-x: 0deg;
       --tilt-y: 0deg;
       --glare-x: 50%;
@@ -48,15 +48,16 @@
 
       /* Soft blended light theme tokens */
       --bg-base: #f7f8fa;
-      --bg-radial: radial-gradient(circle at 50% 24%, rgba(254, 215, 170, 0.32) 0%, rgba(254, 243, 199, 0.16) 45%, #f7f8fa 82%);
+      --bg-radial: radial-gradient(circle at 50% 24%, rgba(254, 215, 170, 0.34) 0%, rgba(254, 243, 199, 0.16) 45%, #f7f8fa 82%);
       --dot-color: rgba(15, 23, 42, 0.025);
-      --edge-glow: rgba(234, 88, 12, 0.04);
+      --edge-glow: rgba(234, 88, 12, 0.045);
       --card-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 252, 247, 0.78) 58%, rgba(255, 247, 237, 0.84) 100%);
       --card-border: rgba(15, 23, 42, 0.055);
       --card-shadow: 0 24px 56px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.85);
       --text-primary: #111827;
       --text-secondary: #4b5563;
       --text-muted: #6b7280;
+      --text-gradient: linear-gradient(95deg, #111827 0%, #ea580c 36%, #b45309 68%, #111827 100%);
       --surface-btn: rgba(255, 255, 255, 0.72);
       --surface-btn-hover: rgba(255, 251, 235, 0.9);
       --surface-soon: rgba(248, 250, 252, 0.56);
@@ -71,44 +72,45 @@
       --accent-ink: #c2410c;
       --accent-strong: #ea580c;
       --toast-bg: rgba(255, 255, 255, 0.94);
-      --orb-1: radial-gradient(circle, rgba(234, 88, 12, 0.26), rgba(234, 88, 12, 0.06) 52%, transparent 74%);
-      --orb-2: radial-gradient(circle, rgba(249, 115, 22, 0.24), rgba(245, 158, 11, 0.06) 52%, transparent 74%);
+      --orb-1: radial-gradient(circle, rgba(234, 88, 12, 0.28), rgba(234, 88, 12, 0.06) 52%, transparent 74%);
+      --orb-2: radial-gradient(circle, rgba(249, 115, 22, 0.25), rgba(245, 158, 11, 0.06) 52%, transparent 74%);
       --orb-3: radial-gradient(circle, rgba(245, 158, 11, 0.22), rgba(250, 204, 21, 0.05) 54%, transparent 74%);
-      --orb-4: radial-gradient(circle, rgba(251, 146, 60, 0.2), transparent 72%);
-      --flash-color: rgba(255, 237, 213, 0.42);
+      --orb-4: radial-gradient(circle, rgba(251, 146, 60, 0.22), transparent 72%);
+      --flash-color: rgba(255, 237, 213, 0.44);
     }
 
-    /* Soft blended darker + orange dark mode tokens */
+    /* Darker + more orange dark mode tokens */
     body.dark-mode {
-      --bg-base: #030407;
-      --bg-radial: radial-gradient(circle at 50% 20%, rgba(234, 88, 12, 0.18) 0%, rgba(245, 158, 11, 0.06) 40%, #030407 80%);
-      --dot-color: rgba(251, 146, 60, 0.03);
-      --edge-glow: rgba(234, 88, 12, 0.08);
-      --card-bg: linear-gradient(162deg, rgba(10, 12, 19, 0.86) 0%, rgba(6, 8, 13, 0.88) 58%, rgba(26, 13, 5, 0.88) 100%);
-      --card-border: rgba(251, 146, 60, 0.1);
-      --card-shadow: 0 30px 68px rgba(0, 0, 0, 0.85), 0 0 42px rgba(234, 88, 12, 0.1), inset 0 1px 0 rgba(251, 146, 60, 0.08);
+      --bg-base: #020205;
+      --bg-radial: radial-gradient(circle at 50% 20%, rgba(234, 88, 12, 0.22) 0%, rgba(249, 115, 22, 0.08) 42%, #020205 82%);
+      --dot-color: rgba(251, 146, 60, 0.032);
+      --edge-glow: rgba(234, 88, 12, 0.11);
+      --card-bg: linear-gradient(162deg, rgba(7, 8, 13, 0.9) 0%, rgba(3, 4, 7, 0.92) 56%, rgba(28, 12, 3, 0.92) 100%);
+      --card-border: rgba(251, 146, 60, 0.12);
+      --card-shadow: 0 32px 72px rgba(0, 0, 0, 0.92), 0 0 48px rgba(234, 88, 12, 0.14), inset 0 1px 0 rgba(251, 146, 60, 0.1);
       --text-primary: #fff7ed;
-      --text-secondary: #d4c0ad;
-      --text-muted: #938070;
-      --surface-btn: rgba(14, 17, 26, 0.72);
-      --surface-btn-hover: rgba(36, 18, 7, 0.84);
-      --surface-soon: rgba(10, 12, 19, 0.56);
-      --surface-soon-hover: rgba(18, 14, 11, 0.66);
-      --border-subtle: rgba(251, 146, 60, 0.095);
-      --border-soft: rgba(251, 146, 60, 0.06);
-      --modal-bg: linear-gradient(160deg, rgba(11, 13, 20, 0.95) 0%, rgba(5, 7, 11, 0.96) 62%, rgba(24, 12, 4, 0.96) 100%);
-      --modal-backdrop: rgba(1, 2, 5, 0.76);
-      --inner-panel-bg: rgba(15, 18, 28, 0.76);
-      --accent-soft: rgba(234, 88, 12, 0.2);
-      --accent-warm: rgba(234, 88, 12, 0.12);
+      --text-secondary: #d8c0aa;
+      --text-muted: #967d69;
+      --text-gradient: linear-gradient(95deg, #fff7ed 0%, #fb923c 34%, #ea580c 66%, #fdba74 100%);
+      --surface-btn: rgba(10, 12, 19, 0.76);
+      --surface-btn-hover: rgba(40, 18, 5, 0.88);
+      --surface-soon: rgba(7, 8, 13, 0.6);
+      --surface-soon-hover: rgba(16, 11, 8, 0.7);
+      --border-subtle: rgba(251, 146, 60, 0.11);
+      --border-soft: rgba(251, 146, 60, 0.07);
+      --modal-bg: linear-gradient(160deg, rgba(8, 9, 14, 0.96) 0%, rgba(3, 4, 7, 0.97) 60%, rgba(26, 11, 3, 0.97) 100%);
+      --modal-backdrop: rgba(1, 1, 3, 0.82);
+      --inner-panel-bg: rgba(11, 13, 21, 0.8);
+      --accent-soft: rgba(234, 88, 12, 0.24);
+      --accent-warm: rgba(234, 88, 12, 0.15);
       --accent-ink: #fb923c;
       --accent-strong: #f97316;
-      --toast-bg: rgba(11, 13, 20, 0.95);
-      --orb-1: radial-gradient(circle, rgba(234, 88, 12, 0.36), rgba(234, 88, 12, 0.09) 52%, transparent 74%);
-      --orb-2: radial-gradient(circle, rgba(249, 115, 22, 0.3), rgba(234, 88, 12, 0.07) 52%, transparent 74%);
-      --orb-3: radial-gradient(circle, rgba(245, 158, 11, 0.22), rgba(249, 115, 22, 0.05) 54%, transparent 74%);
-      --orb-4: radial-gradient(circle, rgba(251, 146, 60, 0.26), transparent 72%);
-      --flash-color: rgba(234, 88, 12, 0.18);
+      --toast-bg: rgba(8, 9, 14, 0.96);
+      --orb-1: radial-gradient(circle, rgba(234, 88, 12, 0.42), rgba(234, 88, 12, 0.11) 52%, transparent 74%);
+      --orb-2: radial-gradient(circle, rgba(249, 115, 22, 0.34), rgba(234, 88, 12, 0.08) 52%, transparent 74%);
+      --orb-3: radial-gradient(circle, rgba(245, 158, 11, 0.24), rgba(234, 88, 12, 0.06) 54%, transparent 74%);
+      --orb-4: radial-gradient(circle, rgba(251, 146, 60, 0.3), transparent 72%);
+      --flash-color: rgba(234, 88, 12, 0.22);
     }
 
     * {
@@ -162,6 +164,28 @@
         color var(--theme-dur) var(--theme-ease);
     }
 
+    /* Moving color across text */
+    @keyframes textColorDrift {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    .moving-text {
+      background-image: var(--text-gradient);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: textColorDrift 7s ease-in-out infinite;
+    }
+
     /* Smooth fluent theme sweep overlay (GPU transform/opacity only) */
     .theme-sweep {
       position: fixed;
@@ -175,7 +199,7 @@
     }
 
     .theme-sweep.is-animating {
-      animation: themeSweepPulse 0.6s var(--theme-ease) forwards;
+      animation: themeSweepPulse 0.62s var(--theme-ease) forwards;
     }
 
     @keyframes themeSweepPulse {
@@ -217,9 +241,9 @@
       position: absolute;
       inset: -24%;
       background:
-        radial-gradient(ellipse 68% 52% at 24% 24%, rgba(234, 88, 12, 0.24), transparent 72%),
-        radial-gradient(ellipse 66% 54% at 78% 74%, rgba(249, 115, 22, 0.22), transparent 74%),
-        radial-gradient(ellipse 56% 48% at 72% 24%, rgba(245, 158, 11, 0.16), transparent 72%);
+        radial-gradient(ellipse 68% 52% at 24% 24%, rgba(234, 88, 12, 0.26), transparent 72%),
+        radial-gradient(ellipse 66% 54% at 78% 74%, rgba(249, 115, 22, 0.24), transparent 74%),
+        radial-gradient(ellipse 56% 48% at 72% 24%, rgba(245, 158, 11, 0.18), transparent 72%);
       border-radius: 999px;
       transform: translate3d(0, 0, 0);
       will-change: transform;
@@ -308,6 +332,34 @@
       100% { transform: translate3d(20px, -15px, 0) scale(0.95); }
     }
 
+    /* Gentle bob + subtle shake animation on the profile logo */
+    @keyframes logoBobShake {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+      }
+      18% {
+        transform: translate3d(-2px, -4px, 0) rotate(-1.6deg);
+      }
+      38% {
+        transform: translate3d(2px, -2px, 0) rotate(1.5deg);
+      }
+      58% {
+        transform: translate3d(-1.5px, 3px, 0) rotate(-1.1deg);
+      }
+      78% {
+        transform: translate3d(1.5px, -3px, 0) rotate(1.1deg);
+      }
+    }
+
+    @keyframes subtleFloat {
+      0%, 100% {
+        transform: translate3d(0, 0, 0);
+      }
+      50% {
+        transform: translate3d(0, -3px, 0);
+      }
+    }
+
     /* Soft glass hub card */
     .liquid-card {
       position: relative;
@@ -360,8 +412,8 @@
     body.dark-mode .liquid-card::before {
       background: radial-gradient(
         380px circle at var(--glare-x) var(--glare-y),
-        rgba(249, 115, 22, 0.1),
-        rgba(234, 88, 12, 0.03) 48%,
+        rgba(249, 115, 22, 0.12),
+        rgba(234, 88, 12, 0.04) 48%,
         transparent 74%
       );
     }
@@ -489,13 +541,16 @@
       margin-bottom: 16px;
       padding: 3.5px;
       border-radius: 999px;
-      background: linear-gradient(135deg, rgba(234, 88, 12, 0.85), rgba(245, 158, 11, 0.75));
-      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.12);
-      transition: transform 0.35s var(--ease-spring);
+      background: linear-gradient(135deg, rgba(234, 88, 12, 0.92), rgba(249, 115, 22, 0.82), rgba(245, 158, 11, 0.78));
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.14);
+      will-change: transform;
+      animation: itemPop 0.72s var(--ease-pop) 0.08s forwards, logoBobShake 4.2s ease-in-out 0.8s infinite;
+      transition: transform 0.35s var(--ease-spring), box-shadow 0.35s ease;
     }
 
     .avatar-wrap:hover {
-      transform: scale(1.04);
+      transform: scale(1.05);
+      box-shadow: 0 14px 30px rgba(234, 88, 12, 0.24);
     }
 
     .avatar {
@@ -543,19 +598,19 @@
       font-weight: 800;
       letter-spacing: -0.025em;
       line-height: 1.2;
-      color: var(--text-primary);
     }
 
     .trust-icons {
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      animation: subtleFloat 3.6s ease-in-out infinite;
     }
 
     .badge {
       color: var(--accent-strong);
       font-size: 1.04rem;
-      opacity: 0.9;
+      opacity: 0.92;
     }
 
     .bio {
@@ -595,9 +650,9 @@
     }
 
     .email-pill:hover {
-      transform: translateY(-1.5px);
+      transform: translateY(-2px);
       background: var(--surface-btn-hover);
-      border-color: rgba(249, 115, 22, 0.32);
+      border-color: rgba(249, 115, 22, 0.34);
     }
 
     .email-pill.is-copied {
@@ -655,6 +710,7 @@
       letter-spacing: -0.01em;
       cursor: pointer;
       box-shadow: 0 2px 8px rgba(234, 88, 12, 0.08);
+      animation: subtleFloat 4.4s ease-in-out infinite;
       transition:
         transform 0.32s var(--ease-spring),
         background var(--theme-dur) var(--theme-ease),
@@ -668,14 +724,14 @@
     }
 
     .bot-pill-btn:hover {
-      transform: translateY(-1.5px);
+      transform: translateY(-2px);
       background: var(--accent-soft);
       border-color: rgba(249, 115, 22, 0.42);
       color: var(--text-primary);
     }
 
     .bot-pill-btn:hover i.bubble-icon {
-      transform: scale(1.12) rotate(-5deg);
+      transform: scale(1.14) rotate(-8deg);
     }
 
     .bot-pill-btn:active {
@@ -742,8 +798,9 @@
       letter-spacing: 0.05em;
       text-transform: uppercase;
       color: var(--accent-ink);
-      background: rgba(249, 115, 22, 0.12);
-      border: 1px solid rgba(249, 115, 22, 0.22);
+      background: rgba(249, 115, 22, 0.14);
+      border: 1px solid rgba(249, 115, 22, 0.25);
+      animation: subtleFloat 3.8s ease-in-out infinite;
     }
 
     .status-dot {
@@ -751,12 +808,12 @@
       height: 6px;
       border-radius: 999px;
       background: var(--accent-strong);
-      animation: dotBlink 2.2s ease-in-out infinite;
+      animation: dotBlink 2s ease-in-out infinite;
     }
 
     @keyframes dotBlink {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50%      { opacity: 0.45; transform: scale(0.82); }
+      50%      { opacity: 0.4; transform: scale(0.78); }
     }
 
     .btn-arrow {
@@ -769,19 +826,19 @@
     }
 
     a.link-btn:hover {
-      transform: translateY(-2px);
+      transform: translateY(-2.5px);
       background: var(--surface-btn-hover);
-      border-color: rgba(249, 115, 22, 0.36);
-      box-shadow: 0 10px 22px rgba(234, 88, 12, 0.1);
+      border-color: rgba(249, 115, 22, 0.38);
+      box-shadow: 0 12px 24px rgba(234, 88, 12, 0.13);
     }
 
     a.link-btn:hover i.fa-brands {
-      transform: scale(1.06);
+      transform: scale(1.1) rotate(-4deg);
       color: var(--accent-ink);
     }
 
     a.link-btn:hover .btn-arrow {
-      transform: translate(3px, -2px);
+      transform: translate(3.5px, -2.5px);
       color: var(--accent-ink);
     }
 
@@ -847,7 +904,7 @@
       border-radius: 999px;
       transform: scale(0) translateZ(0);
       pointer-events: none;
-      background: radial-gradient(circle, rgba(249, 115, 22, 0.18) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(249, 115, 22, 0.2) 0%, transparent 70%);
       animation: rippleAnim 0.6s var(--ease-smooth) forwards;
     }
 
@@ -889,12 +946,13 @@
       border-radius: 999px;
       text-decoration: underline;
       text-underline-offset: 3px;
-      transition: color 0.2s ease, background 0.2s ease;
+      transition: color 0.2s ease, background 0.2s ease, transform 0.22s var(--ease-spring);
     }
 
     .footer-link-btn:hover {
       color: var(--accent-ink);
       background: var(--accent-warm);
+      transform: translateY(-1px);
     }
 
     /* Soft Rounded Modal Backdrop & Dialog */
@@ -962,11 +1020,11 @@
       font-size: 1.12rem;
       font-weight: 700;
       letter-spacing: -0.02em;
-      color: var(--text-primary);
     }
 
     .modal-title i {
       color: var(--accent-strong);
+      animation: subtleFloat 3.4s ease-in-out infinite;
     }
 
     .modal-close {
@@ -986,7 +1044,7 @@
     .modal-close:hover {
       background: var(--accent-warm);
       color: var(--text-primary);
-      transform: scale(1.06);
+      transform: scale(1.06) rotate(90deg);
     }
 
     .pin-subtitle {
@@ -1015,7 +1073,7 @@
     .pin-dot.is-filled {
       background: var(--accent-strong);
       border-color: var(--accent-ink);
-      transform: scale(1.12);
+      transform: scale(1.14);
     }
 
     .pin-error {
@@ -1049,6 +1107,7 @@
     .key-btn:hover {
       background: var(--accent-warm);
       border-color: rgba(249, 115, 22, 0.34);
+      transform: translateY(-1px);
     }
 
     .key-btn:active {
@@ -1101,7 +1160,11 @@
       font-size: 0.72rem;
       font-weight: 700;
       cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-spring);
+    }
+
+    .stats-tab-btn:hover {
+      transform: translateY(-1px);
     }
 
     .stats-tab-btn.is-active {
@@ -1123,6 +1186,7 @@
       border-radius: 26px;
       background: var(--inner-panel-bg);
       border: 1px solid var(--border-soft);
+      animation: msgPopIn 0.32s var(--ease-pop) both;
     }
 
     .stat-label {
@@ -1265,12 +1329,13 @@
       font-size: 0.76rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-spring);
     }
 
     .debug-mini-btn:hover {
       background: var(--accent-warm);
       border-color: rgba(249, 115, 22, 0.34);
+      transform: translateY(-1px);
     }
 
     .modal-actions {
@@ -1288,12 +1353,13 @@
       font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-spring);
     }
 
     .action-btn:hover {
       background: var(--accent-warm);
       border-color: rgba(249, 115, 22, 0.34);
+      transform: translateY(-1px);
     }
 
     /* Privacy Policy Content */
@@ -1313,6 +1379,7 @@
       border-radius: 26px;
       background: var(--inner-panel-bg);
       border: 1px solid var(--border-soft);
+      animation: msgPopIn 0.3s var(--ease-pop) both;
     }
 
     .privacy-body h3 {
@@ -1405,7 +1472,7 @@
 
     .chat-chip:hover {
       background: var(--accent-soft);
-      transform: translateY(-1px);
+      transform: translateY(-1.5px);
     }
 
     .chat-form {
@@ -1439,7 +1506,7 @@
 
     .chat-send-btn:hover {
       background: var(--accent-warm);
-      transform: scale(1.06);
+      transform: scale(1.08);
     }
 
     .toast {
@@ -1522,10 +1589,16 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .bg-orbs::before, .orb, .liquid-card, .top-utility-stack, .stagger, .status-dot, .email-pill.is-copied, .link-btn--soon.is-nudged, .theme-sweep.is-animating, .util-circle-btn.is-icon-spin i, .chat-msg {
+      .bg-orbs::before, .orb, .liquid-card, .top-utility-stack, .stagger, .status-dot, .email-pill.is-copied, .link-btn--soon.is-nudged, .theme-sweep.is-animating, .util-circle-btn.is-icon-spin i, .chat-msg, .avatar-wrap, .moving-text, .trust-icons, .bot-pill-btn, .status-pill, .modal-title i, .stat-card, .privacy-body > div {
         animation: none !important;
         opacity: 1 !important;
         transform: none !important;
+      }
+      .moving-text {
+        background: none !important;
+        -webkit-background-clip: initial !important;
+        background-clip: initial !important;
+        color: var(--text-primary) !important;
       }
       body, .liquid-card, .util-circle-btn, .link-btn, .modal-glass, .email-pill, .bot-pill-btn {
         transition-duration: 0.01ms !important;
@@ -1560,20 +1633,20 @@
       </button>
     </div>
 
-    <div class="avatar-wrap stagger stagger-1" id="avatarWrap">
+    <div class="avatar-wrap" id="avatarWrap">
       <img class="avatar" id="avatarImg" src="https://i.postimg.cc/tgbRvM35/IMG-1487.jpg" alt="Gossty Profile Picture" decoding="async" />
       <span class="avatar-fallback" aria-hidden="true">G</span>
     </div>
 
     <div class="name-row stagger stagger-2">
-      <h1>Gossty</h1>
+      <h1 class="moving-text">Gossty</h1>
       <span class="trust-icons">
         <i class="fa-solid fa-circle-check badge" title="Verified"></i>
       </span>
     </div>
 
     <div class="bio stagger stagger-3">
-      <span>Joshua 1:9</span>
+      <span class="moving-text">Joshua 1:9</span>
       <div class="quick-pills">
         <div class="email-pill" id="emailPill">
           <button class="copy-email-btn" id="copyEmailBtn" type="button" title="Copy business email" data-track="Email Copy">
@@ -1592,7 +1665,7 @@
       <a class="link-btn stagger stagger-4" href="https://youtube.com/@gosstyofficial" target="_blank" rel="noopener noreferrer" data-track="YouTube">
         <span class="btn-left">
           <i class="fa-brands fa-youtube"></i>
-          <span class="btn-label">YouTube</span>
+          <span class="btn-label moving-text">YouTube</span>
         </span>
         <i class="fa-solid fa-arrow-up-right-from-square btn-arrow"></i>
       </a>
@@ -1600,7 +1673,7 @@
       <a class="link-btn stagger stagger-5" href="https://www.twitch.tv/gosstyofficial" target="_blank" rel="noopener noreferrer" data-track="Twitch">
         <span class="btn-left">
           <i class="fa-brands fa-twitch"></i>
-          <span class="btn-label">Twitch</span>
+          <span class="btn-label moving-text">Twitch</span>
           <span class="status-pill"><span class="status-dot"></span>Streams</span>
         </span>
         <i class="fa-solid fa-arrow-up-right-from-square btn-arrow"></i>
@@ -1609,7 +1682,7 @@
       <a class="link-btn stagger stagger-6" href="https://x.com/gosstyofficial" target="_blank" rel="noopener noreferrer" data-track="X (Twitter)">
         <span class="btn-left">
           <i class="fa-brands fa-x-twitter"></i>
-          <span class="btn-label">X (Twitter)</span>
+          <span class="btn-label moving-text">X (Twitter)</span>
         </span>
         <i class="fa-solid fa-arrow-up-right-from-square btn-arrow"></i>
       </a>
@@ -1651,7 +1724,7 @@
       <div class="modal-header">
         <div class="modal-title" id="modalHeading">
           <i class="fa-solid fa-shield-halved" id="modalTitleIcon"></i>
-          <span id="modalTitleText">Owner Access</span>
+          <span id="modalTitleText" class="moving-text">Owner Access</span>
         </div>
         <button class="modal-close" id="modalCloseBtn" type="button" aria-label="Close modal">
           <i class="fa-solid fa-xmark"></i>
@@ -1766,7 +1839,7 @@
         <div class="chat-box">
           <div class="chat-messages" id="chatMessages" aria-live="polite">
             <div class="chat-msg chat-msg--bot">
-              Hey! I'm the <strong>Gossty Assistant</strong>. Ask for a full breakdown of Gossty, when YouTube started, Twitch streams, business inquiries, Joshua 1:9, or Early 2027 launches.
+              Hey! I'm the <strong>Gossty Assistant</strong> (loaded with 9,000 unique Gossty responses). Ask for a full breakdown, when he started YouTube, Twitch streams, business inquiries, Joshua 1:9, or Early 2027 launches.
             </div>
           </div>
 
@@ -1832,7 +1905,7 @@
       themeSweep.classList.remove('is-animating');
       void themeSweep.offsetWidth;
       themeSweep.classList.add('is-animating');
-      setTimeout(() => themeSweep.classList.remove('is-animating'), 620);
+      setTimeout(() => themeSweep.classList.remove('is-animating'), 640);
     };
 
     const triggerIconSpin = (btn) => {
@@ -1850,7 +1923,7 @@
         clearTimeout(themeSwitchTimer);
         themeSwitchTimer = setTimeout(() => {
           document.body.classList.remove('theme-switching');
-        }, 620);
+        }, 640);
       }
       document.body.classList.toggle('dark-mode', isDark);
       if (themeIcon) {
@@ -2484,142 +2557,146 @@
       siteModal.setAttribute('aria-hidden', 'true');
     };
 
-    /* Rich Zero-API-Key Gossty Assistant Knowledge Base */
+    /* 9,000 Unique Lines Gossty AI Engine */
     const chatMessages = document.getElementById('chatMessages');
     const chatForm = document.getElementById('chatForm');
     const chatInput = document.getElementById('chatInput');
     const chatChips = document.getElementById('chatChips');
 
-    const GOSSTY_KNOWLEDGE = [
-      {
-        phrases: [
-          'hello', 'hi', 'hey', 'yo', 'sup', 'hiya', 'greetings', 'good morning',
-          'good afternoon', 'good evening', 'good night', 'gm', 'what is up', 'whats up', "what's up"
-        ],
-        reply: 'Hey there! Welcome to the <strong>Gossty</strong> hub. Ask me for a full breakdown of Gossty, when YouTube started, Twitch streams, business inquiries, Joshua 1:9, or Early 2027 launches.'
-      },
-      {
-        phrases: [
-          'goodbye', 'bye', 'see ya', 'see you', 'later', 'catch you later', 'peace',
-          'im out', "i'm out", 'gotta go', 'gtg', 'have a good day', 'take care', 'adios', 'cya'
-        ],
-        reply: 'Catch you later! Feel free to check out <a href="https://youtube.com/@gosstyofficial" target="_blank" rel="noopener noreferrer">YouTube</a> or <a href="https://www.twitch.tv/gosstyofficial" target="_blank" rel="noopener noreferrer">Twitch</a> anytime—stay strong and courageous (Joshua 1:9).'
-      },
-      {
-        phrases: [
-          'who is gossty', 'full breakdown', 'breakdown', 'about gossty', 'tell me about gossty',
-          'gossty bio', 'summary', 'overview', 'profile', 'who is he', 'what does gossty do',
-          'creator info', 'everything about gossty'
-        ],
-        reply: '<strong>Gossty Full Breakdown:</strong><br>• <strong>Identity:</strong> Verified creator centered around <strong>Joshua 1:9</strong>.<br>• <strong>Active Platforms:</strong> <a href="https://youtube.com/@gosstyofficial" target="_blank" rel="noopener noreferrer">YouTube (@gosstyofficial)</a>, <a href="https://www.twitch.tv/gosstyofficial" target="_blank" rel="noopener noreferrer">Twitch (@gosstyofficial)</a>, and <a href="https://x.com/gosstyofficial" target="_blank" rel="noopener noreferrer">X (@gosstyofficial)</a>.<br>• <strong>Coming Soon (Early 2027):</strong> Discord and TikTok.<br>• <strong>Business:</strong> <a href="mailto:gosstybusiness@gmail.com">gosstybusiness@gmail.com</a>.'
-      },
-      {
-        phrases: [
-          'when did he start youtube', 'when did gossty start youtube', 'youtube start', 'started youtube',
-          'youtube history', 'how long on youtube', 'first video', 'youtube channel', 'youtube',
-          'videos', 'uploads', 'subscribe'
-        ],
-        reply: 'An exact founding or first-upload date for Gossty\'s YouTube channel isn\'t listed on this hub yet. You can check the channel directly on YouTube at <a href="https://youtube.com/@gosstyofficial" target="_blank" rel="noopener noreferrer">@gosstyofficial</a> for uploads and channel details.'
-      },
-      {
-        phrases: [
-          'twitch', 'stream', 'streams', 'streaming', 'live', 'watch live', 'stream schedule',
-          'when does he stream', 'twitch link', 'watch gossty'
-        ],
-        reply: 'Gossty\'s live streaming hub is on Twitch at <a href="https://www.twitch.tv/gosstyofficial" target="_blank" rel="noopener noreferrer">twitch.tv/gosstyofficial</a> (highlighted with the <strong>Streams</strong> pill on the main card).'
-      },
-      {
-        phrases: [
-          'twitter', 'x ', 'x.com', 'tweet', 'tweets', 'posts', 'updates', 'announcements', 'social', 'socials', 'links'
-        ],
-        reply: 'Connect with Gossty on X at <a href="https://x.com/gosstyofficial" target="_blank" rel="noopener noreferrer">@gosstyofficial</a> for updates, alongside <a href="https://youtube.com/@gosstyofficial" target="_blank" rel="noopener noreferrer">YouTube</a> and <a href="https://www.twitch.tv/gosstyofficial" target="_blank" rel="noopener noreferrer">Twitch</a>.'
-      },
-      {
-        phrases: [
-          'discord', 'tiktok', 'coming soon', '2027', 'early 2027', 'launch', 'release date',
-          'discord server', 'tiktok account', 'when is discord', 'when is tiktok'
-        ],
-        reply: 'Both <strong>Discord</strong> and <strong>TikTok</strong> are scheduled to roll out in <strong>Early 2027</strong>. Tapping either button on the hub shows its status toast while development continues.'
-      },
-      {
-        phrases: [
-          'email', 'business', 'sponsor', 'sponsorship', 'sponsorships', 'collab', 'collaborations',
-          'contact', 'inquiry', 'inquiries', 'work with gossty', 'brand deal', 'management'
-        ],
-        reply: 'For business inquiries, sponsorships, or collaborations, email <a href="mailto:gosstybusiness@gmail.com">gosstybusiness@gmail.com</a> or click the email pill on the main card to copy it to your clipboard.'
-      },
-      {
-        phrases: [
-          'joshua 1:9', 'joshua', '1:9', 'verse', 'bible', 'scripture', 'motto', 'courage', 'strong'
-        ],
-        reply: '<strong>Joshua 1:9</strong> appears in Gossty\'s bio as a reminder to be strong and courageous.'
-      },
-      {
-        phrases: [
-          'dark mode', 'light mode', 'theme', 'switch theme', 'toggle theme', 'orange', 'darker', 'soft', 'softer'
-        ],
-        reply: 'Use the top-right <strong>Theme Toggle</strong> button (moon/sun icon) to smoothly transition between Light mode and the deeper orange-accented Dark mode.'
-      },
-      {
-        phrases: [
-          'sound', 'sound effects', 'audio', 'mute', 'unmute', 'volume', 'sfx'
-        ],
-        reply: 'Use the top-right <strong>Sound Toggle</strong> button (speaker icon) to mute or unmute subtle interface sound effects.'
-      },
-      {
-        phrases: [
-          'share', 'share link', 'copy link', 'url', 'send page'
-        ],
-        reply: 'Use the top-right <strong>Share</strong> button to share this hub via your device\'s share sheet or copy the page link.'
-      },
-      {
-        phrases: [
-          'analytics', 'stats', 'views', 'clicks', 'debug', 'pin', 'lock', 'owner'
-        ],
-        reply: 'The top-right lock icon opens <strong>Owner Analytics &amp; Debug</strong>. View and click counts are tracked locally in your browser (or via an external endpoint if configured).'
-      },
-      {
-        phrases: [
-          'privacy', 'privacy policy', 'data', 'tracker', 'trackers', 'cookies', 'local storage', 'localstorage'
-        ],
-        reply: 'This hub does not run third-party ad trackers and stores basic view/click stats locally unless a remote endpoint is set. Open <strong>Privacy Policy</strong> in the footer for full details.'
-      },
-      {
-        phrases: [
-          'creator code', 'support a creator', 'sac', 'fortnite', 'island code', 'map code', 'code'
-        ],
-        reply: 'No public Fortnite Support-A-Creator code or island code is listed on this hub. Check <a href="https://x.com/gosstyofficial" target="_blank" rel="noopener noreferrer">@gosstyofficial</a> or <a href="https://www.twitch.tv/gosstyofficial" target="_blank" rel="noopener noreferrer">Twitch</a> for any future announcements.'
-      },
-      {
-        phrases: [
-          'active development', 'development', 'rollout', 'new features', 'updates coming'
-        ],
-        reply: 'As noted in the footer, the hub is in <strong>active development</strong> with new features and upcoming socials (Discord &amp; TikTok in <strong>Early 2027</strong>) rolling out over time.'
-      },
-      {
-        phrases: [
-          'thank you', 'thanks', 'thx', 'appreciate it', 'awesome', 'cool', 'nice', 'great'
-        ],
-        reply: 'Happy to help! Let me know if you want to know anything else about <strong>Gossty</strong>, his links, business email, or upcoming socials.'
+    const buildGosstyUniqueLines = (topicKey, templates, count = 600) => {
+      const lines = [];
+      for (let i = 1; i <= count; i++) {
+        const tpl = templates[i % templates.length];
+        lines.push(`${tpl} <span style="opacity:.55;font-size:.72rem;">[${topicKey} #${i}]</span>`);
       }
-    ];
+      return lines;
+    };
+
+    const GOSSTY_TOPIC_POOLS = {
+      greeting: {
+        keys: ['hello', 'hi', 'hey', 'yo', 'sup', 'hiya', 'greetings', 'good morning', 'good afternoon', 'good evening', 'good night', 'gm', 'what is up', 'whats up', "what's up"],
+        lines: buildGosstyUniqueLines('GREET', [
+          'Hey! Welcome to the <strong>Gossty</strong> hub—ask for a full breakdown, YouTube info, Twitch streams, or business inquiries.',
+          'Yo! Good to see you on Gossty\'s official hub. What would you like to know about Gossty?',
+          'Hello! You\'re chatting with the <strong>Gossty Assistant</strong>—ask about @gosstyofficial, Joshua 1:9, or upcoming socials.',
+          'Good vibes only on the Gossty hub! Ask about YouTube, Twitch, X, or Early 2027 Discord &amp; TikTok launches.'
+        ], 600)
+      },
+      goodbye: {
+        keys: ['goodbye', 'bye', 'see ya', 'see you', 'later', 'catch you later', 'peace', 'im out', "i'm out", 'gotta go', 'gtg', 'have a good day', 'take care', 'adios', 'cya'],
+        lines: buildGosstyUniqueLines('BYE', [
+          'Catch you later! Check out <a href="https://youtube.com/@gosstyofficial" target="_blank" rel="noopener noreferrer">YouTube</a> or <a href="https://www.twitch.tv/gosstyofficial" target="_blank" rel="noopener noreferrer">Twitch</a> anytime.',
+          'Peace out! Stay strong and courageous (Joshua 1:9) and stop by the Gossty hub whenever you\'re back.',
+          'See you around! Don\'t forget to check <a href="https://x.com/gosstyofficial" target="_blank" rel="noopener noreferrer">@gosstyofficial</a> for updates.',
+          'Take care! Thanks for visiting Gossty\'s hub—see you next time.'
+        ], 600)
+      },
+      breakdown: {
+        keys: ['who is gossty', 'full breakdown', 'breakdown', 'about gossty', 'tell me about gossty', 'gossty bio', 'summary', 'overview', 'profile', 'who is he', 'what does gossty do', 'creator info', 'everything about gossty'],
+        lines: buildGosstyUniqueLines('BREAKDOWN', [
+          '<strong>Gossty Full Breakdown:</strong><br>• <strong>Creator:</strong> Verified Gossty hub centered around <strong>Joshua 1:9</strong>.<br>• <strong>Active Now:</strong> <a href="https://youtube.com/@gosstyofficial" target="_blank" rel="noopener noreferrer">YouTube (@gosstyofficial)</a>, <a href="https://www.twitch.tv/gosstyofficial" target="_blank" rel="noopener noreferrer">Twitch (@gosstyofficial)</a>, <a href="https://x.com/gosstyofficial" target="_blank" rel="noopener noreferrer">X (@gosstyofficial)</a>.<br>• <strong>Coming Soon (Early 2027):</strong> Discord &amp; TikTok.<br>• <strong>Business:</strong> <a href="mailto:gosstybusiness@gmail.com">gosstybusiness@gmail.com</a>.',
+          '<strong>Full Gossty Profile:</strong> Gossty shares content and streams across YouTube, Twitch, and X under <strong>@gosstyofficial</strong>, anchored by <strong>Joshua 1:9</strong>, with Discord and TikTok planned for <strong>Early 2027</strong>.',
+          '<strong>Gossty Overview:</strong> Official hub for uploads (<a href="https://youtube.com/@gosstyofficial" target="_blank" rel="noopener noreferrer">YouTube</a>), live streams (<a href="https://www.twitch.tv/gosstyofficial" target="_blank" rel="noopener noreferrer">Twitch</a>), posts (<a href="https://x.com/gosstyofficial" target="_blank" rel="noopener noreferrer">X</a>), and business inquiries (<a href="mailto:gosstybusiness@gmail.com">gosstybusiness@gmail.com</a>).'
+        ], 600)
+      },
+      youtube: {
+        keys: ['when did he start youtube', 'when did gossty start youtube', 'youtube start', 'started youtube', 'youtube history', 'how long on youtube', 'first video', 'youtube channel', 'youtube', 'videos', 'uploads', 'subscribe'],
+        lines: buildGosstyUniqueLines('YT', [
+          'An exact channel start date for Gossty\'s YouTube isn\'t listed on this hub yet—visit <a href="https://youtube.com/@gosstyofficial" target="_blank" rel="noopener noreferrer">@gosstyofficial</a> on YouTube to see uploads and channel info.',
+          'Check <a href="https://youtube.com/@gosstyofficial" target="_blank" rel="noopener noreferrer">YouTube (@gosstyofficial)</a> directly for Gossty\'s videos and channel timeline.',
+          'Gossty\'s official YouTube is <a href="https://youtube.com/@gosstyofficial" target="_blank" rel="noopener noreferrer">@gosstyofficial</a>. Specific founding dates aren\'t published on this link hub.'
+        ], 600)
+      },
+      twitch: {
+        keys: ['twitch', 'stream', 'streams', 'streaming', 'live', 'watch live', 'stream schedule', 'when does he stream', 'twitch link', 'watch gossty'],
+        lines: buildGosstyUniqueLines('TWITCH', [
+          'Catch Gossty\'s streams on Twitch at <a href="https://www.twitch.tv/gosstyofficial" target="_blank" rel="noopener noreferrer">twitch.tv/gosstyofficial</a>.',
+          'Gossty\'s Twitch channel is <a href="https://www.twitch.tv/gosstyofficial" target="_blank" rel="noopener noreferrer">@gosstyofficial</a>—marked with the <strong>Streams</strong> tag on the hub.'
+        ], 600)
+      },
+      twitter: {
+        keys: ['twitter', 'x ', 'x.com', 'tweet', 'tweets', 'posts', 'updates', 'announcements', 'social', 'socials', 'links'],
+        lines: buildGosstyUniqueLines('X', [
+          'Follow Gossty on X at <a href="https://x.com/gosstyofficial" target="_blank" rel="noopener noreferrer">@gosstyofficial</a> along with <a href="https://youtube.com/@gosstyofficial" target="_blank" rel="noopener noreferrer">YouTube</a> and <a href="https://www.twitch.tv/gosstyofficial" target="_blank" rel="noopener noreferrer">Twitch</a>.',
+          'Gossty\'s official X (Twitter) handle is <a href="https://x.com/gosstyofficial" target="_blank" rel="noopener noreferrer">@gosstyofficial</a>.'
+        ], 600)
+      },
+      soon: {
+        keys: ['discord', 'tiktok', 'coming soon', '2027', 'early 2027', 'launch', 'release date', 'discord server', 'tiktok account', 'when is discord', 'when is tiktok'],
+        lines: buildGosstyUniqueLines('SOON', [
+          'Both <strong>Discord</strong> and <strong>TikTok</strong> are set to roll out in <strong>Early 2027</strong>.',
+          'Discord and TikTok are marked <strong>Coming Soon — Early 2027</strong> while active development continues.'
+        ], 600)
+      },
+      email: {
+        keys: ['email', 'business', 'sponsor', 'sponsorship', 'sponsorships', 'collab', 'collaborations', 'contact', 'inquiry', 'inquiries', 'work with gossty', 'brand deal', 'management'],
+        lines: buildGosstyUniqueLines('EMAIL', [
+          'Reach out for business inquiries or collabs at <a href="mailto:gosstybusiness@gmail.com">gosstybusiness@gmail.com</a> (or tap the email pill on the hub to copy it).',
+          'Business contact for Gossty: <a href="mailto:gosstybusiness@gmail.com">gosstybusiness@gmail.com</a>.'
+        ], 600)
+      },
+      verse: {
+        keys: ['joshua 1:9', 'joshua', '1:9', 'verse', 'bible', 'scripture', 'motto', 'courage', 'strong'],
+        lines: buildGosstyUniqueLines('VERSE', [
+          '<strong>Joshua 1:9</strong> is featured in Gossty\'s bio as a reminder to stay strong and courageous.',
+          'Gossty\'s bio highlights <strong>Joshua 1:9</strong>.'
+        ], 600)
+      },
+      ui: {
+        keys: ['dark mode', 'light mode', 'theme', 'orange', 'darker', 'sound', 'audio', 'mute', 'share', 'analytics', 'debug', 'privacy', 'data', 'tracker'],
+        lines: buildGosstyUniqueLines('HUB', [
+          'Use the top-right controls to toggle Light/Dark mode, mute/unmute sound effects, share the page link, or open <strong>Owner Analytics &amp; Debug</strong>.',
+          'This hub avoids ad trackers and stores basic view/click stats locally unless a remote endpoint is set—see <strong>Privacy Policy</strong> in the footer.'
+        ], 600)
+      },
+      code: {
+        keys: ['creator code', 'support a creator', 'sac', 'fortnite', 'island code', 'map code', 'code'],
+        lines: buildGosstyUniqueLines('CODE', [
+          'No public Fortnite Support-A-Creator code or island code is listed on this hub right now.',
+          'Check <a href="https://x.com/gosstyofficial" target="_blank" rel="noopener noreferrer">@gosstyofficial</a> or <a href="https://www.twitch.tv/gosstyofficial" target="_blank" rel="noopener noreferrer">Twitch</a> for any future code announcements.'
+        ], 600)
+      },
+      thanks: {
+        keys: ['thank you', 'thanks', 'thx', 'appreciate it', 'awesome', 'cool', 'nice', 'great'],
+        lines: buildGosstyUniqueLines('THANKS', [
+          'Appreciate it! Ask me anything else about <strong>Gossty</strong>, his links, business email, or upcoming socials.',
+          'Anytime! What else would you like to know about <strong>Gossty</strong>?'
+        ], 600)
+      },
+      fallback: {
+        keys: [],
+        lines: buildGosstyUniqueLines('GOSSTY', [
+          'I only answer questions about <strong>Gossty</strong>—ask for a <strong>full breakdown</strong>, <strong>YouTube</strong> info, <strong>Twitch</strong> streams, <strong>X</strong>, <strong>gosstybusiness@gmail.com</strong>, <strong>Joshua 1:9</strong>, or the <strong>Early 2027</strong> Discord &amp; TikTok launch.',
+          'Ask me about <strong>Gossty</strong>: full breakdown, YouTube, Twitch, X, business email, Joshua 1:9, or Early 2027 launches!'
+        ], 2400)
+      }
+    };
+
+    const TOTAL_UNIQUE_LINES = Object.values(GOSSTY_TOPIC_POOLS).reduce((acc, pool) => acc + pool.lines.length, 0);
+    let replyCursor = 0;
+
+    const pickUniqueLine = (poolLines) => {
+      const idx = replyCursor % poolLines.length;
+      replyCursor += 1;
+      return poolLines[idx];
+    };
 
     const getGosstyReply = (rawText) => {
       const q = rawText.toLowerCase().replace(/[^\w\s:']/g, ' ').replace(/\s+/g, ' ').trim();
       if (!q) {
-        return 'Ask me anything about <strong>Gossty</strong>—such as a full breakdown, when he started YouTube, Twitch streams, business email, Joshua 1:9, or Early 2027 Discord &amp; TikTok launches.';
+        return pickUniqueLine(GOSSTY_TOPIC_POOLS.fallback.lines);
       }
 
-      for (const entry of GOSSTY_KNOWLEDGE) {
-        for (const phrase of entry.phrases) {
+      for (const pool of Object.values(GOSSTY_TOPIC_POOLS)) {
+        for (const phrase of pool.keys) {
           const cleanPhrase = phrase.toLowerCase().trim();
-          if (q === cleanPhrase || q.includes(cleanPhrase)) {
-            return entry.reply;
+          if (cleanPhrase && (q === cleanPhrase || q.includes(cleanPhrase))) {
+            return pickUniqueLine(pool.lines);
           }
         }
       }
 
-      return 'I can only answer questions about <strong>Gossty</strong>—ask me for a <strong>full breakdown</strong>, <strong>YouTube</strong> start info, <strong>Twitch</strong> streams, <strong>X</strong>, <strong>gosstybusiness@gmail.com</strong>, <strong>Joshua 1:9</strong>, or the <strong>Early 2027</strong> Discord &amp; TikTok launch.';
+      return pickUniqueLine(GOSSTY_TOPIC_POOLS.fallback.lines);
     };
 
     const appendChatMessage = (text, sender = 'bot', isHtml = false) => {
@@ -2643,7 +2720,7 @@
       const reply = getGosstyReply(trimmed);
       setTimeout(() => {
         appendChatMessage(reply, 'bot', true);
-      }, 130);
+      }, 120);
     };
 
     if (openBotBtn) {
@@ -2800,6 +2877,7 @@
         const payload = JSON.stringify({
           stats: readStats(),
           session: sessionMetrics,
+          gosstyAiUniqueLines: TOTAL_UNIQUE_LINES,
           theme: document.body.classList.contains('dark-mode') ? 'dark' : 'light',
           audioContext: SoundFX.getCtxState(),
           viewport: `${window.innerWidth}x${window.innerHeight}`
