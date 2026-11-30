@@ -50,61 +50,63 @@
 
       /* Soft blended light theme tokens (outline-free UI) */
       --bg-base: #f7f8fa;
-      --bg-radial: radial-gradient(circle at 50% 24%, rgba(254, 215, 170, 0.36) 0%, rgba(254, 243, 199, 0.18) 48%, #f7f8fa 86%);
-      --dot-color: rgba(15, 23, 42, 0.016);
-      --edge-glow: rgba(234, 88, 12, 0.045);
-      --card-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 252, 247, 0.74) 58%, rgba(255, 247, 237, 0.8) 100%);
-      --card-shadow: 0 26px 64px rgba(15, 23, 42, 0.055), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+      --bg-radial: radial-gradient(circle at 50% 24%, rgba(254, 215, 170, 0.28) 0%, rgba(254, 243, 199, 0.14) 52%, #f7f8fa 88%);
+      --dot-color: rgba(15, 23, 42, 0.014);
+      --edge-glow: rgba(234, 88, 12, 0.032);
+      --card-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.66) 0%, rgba(255, 252, 247, 0.62) 58%, rgba(255, 247, 237, 0.68) 100%);
+      --card-shadow: 0 24px 62px rgba(15, 23, 42, 0.045), inset 0 1px 0 rgba(255, 255, 255, 0.65);
       --text-primary: #111827;
       --text-secondary: #4b5563;
       --text-muted: #6b7280;
-      --surface-btn: rgba(255, 255, 255, 0.68);
-      --surface-btn-hover: rgba(255, 251, 236, 0.88);
-      --surface-soon: rgba(244, 246, 250, 0.54);
-      --surface-soon-hover: rgba(244, 246, 250, 0.68);
-      --modal-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.93) 0%, rgba(255, 250, 242, 0.93) 100%);
-      --modal-backdrop: rgba(15, 23, 42, 0.24);
-      --inner-panel-bg: rgba(255, 255, 255, 0.74);
-      --accent-soft: rgba(249, 115, 22, 0.14);
-      --accent-warm: rgba(251, 146, 60, 0.1);
+      --surface-btn: rgba(255, 255, 255, 0.56);
+      --surface-btn-hover: rgba(255, 251, 236, 0.78);
+      --surface-soon: rgba(244, 246, 250, 0.44);
+      --surface-soon-hover: rgba(244, 246, 250, 0.58);
+      --modal-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 250, 242, 0.88) 100%);
+      --modal-backdrop: rgba(15, 23, 42, 0.2);
+      --inner-panel-bg: rgba(255, 255, 255, 0.64);
+      --accent-soft: rgba(249, 115, 22, 0.13);
+      --accent-warm: rgba(251, 146, 60, 0.09);
       --accent-ink: #c2410c;
       --accent-strong: #ea580c;
-      --toast-bg: rgba(255, 255, 255, 0.93);
-      --orb-1: radial-gradient(circle, rgba(234, 88, 12, 0.36), rgba(234, 88, 12, 0.08) 54%, transparent 76%);
-      --orb-2: radial-gradient(circle, rgba(249, 115, 22, 0.32), rgba(245, 158, 11, 0.08) 54%, transparent 76%);
-      --orb-3: radial-gradient(circle, rgba(245, 158, 11, 0.28), rgba(250, 204, 21, 0.06) 56%, transparent 76%);
-      --orb-4: radial-gradient(circle, rgba(251, 146, 60, 0.28), transparent 74%);
-      --flash-color: rgba(255, 237, 213, 0.42);
+      --sheen-color: rgba(255, 255, 255, 0.48);
+      --toast-bg: rgba(255, 255, 255, 0.9);
+      --orb-1: radial-gradient(circle, rgba(234, 88, 12, 0.24), rgba(234, 88, 12, 0.05) 58%, transparent 82%);
+      --orb-2: radial-gradient(circle, rgba(249, 115, 22, 0.22), rgba(245, 158, 11, 0.05) 58%, transparent 82%);
+      --orb-3: radial-gradient(circle, rgba(245, 158, 11, 0.19), rgba(250, 204, 21, 0.04) 60%, transparent 84%);
+      --orb-4: radial-gradient(circle, rgba(251, 146, 60, 0.2), transparent 80%);
+      --flash-color: rgba(255, 237, 213, 0.34);
     }
 
     /* Deeper, non-purple dark mode tokens (warm obsidian + soft amber/orange) */
     body.dark-mode {
       --bg-base: #010102;
-      --bg-radial: radial-gradient(circle at 50% 18%, rgba(234, 88, 12, 0.16) 0%, rgba(194, 65, 12, 0.05) 38%, #010102 82%);
-      --dot-color: rgba(251, 146, 60, 0.015);
-      --edge-glow: rgba(234, 88, 12, 0.07);
-      --card-bg: linear-gradient(164deg, rgba(5, 5, 7, 0.92) 0%, rgba(2, 2, 3, 0.95) 60%, rgba(15, 7, 2, 0.92) 100%);
-      --card-shadow: 0 38px 84px rgba(0, 0, 0, 0.98), 0 0 48px rgba(234, 88, 12, 0.09), inset 0 1px 0 rgba(251, 146, 60, 0.05);
+      --bg-radial: radial-gradient(circle at 50% 18%, rgba(234, 88, 12, 0.12) 0%, rgba(194, 65, 12, 0.04) 42%, #010102 86%);
+      --dot-color: rgba(251, 146, 60, 0.012);
+      --edge-glow: rgba(234, 88, 12, 0.05);
+      --card-bg: linear-gradient(164deg, rgba(5, 5, 7, 0.82) 0%, rgba(2, 2, 3, 0.86) 60%, rgba(14, 7, 2, 0.82) 100%);
+      --card-shadow: 0 36px 84px rgba(0, 0, 0, 0.96), 0 0 44px rgba(234, 88, 12, 0.07), inset 0 1px 0 rgba(251, 146, 60, 0.04);
       --text-primary: #fff7ed;
       --text-secondary: #cbb5a1;
       --text-muted: #8a7361;
-      --surface-btn: rgba(8, 8, 10, 0.8);
-      --surface-btn-hover: rgba(24, 11, 4, 0.9);
-      --surface-soon: rgba(5, 5, 7, 0.64);
-      --surface-soon-hover: rgba(11, 8, 5, 0.76);
-      --modal-bg: linear-gradient(164deg, rgba(6, 6, 8, 0.97) 0%, rgba(2, 2, 3, 0.98) 64%, rgba(14, 7, 2, 0.97) 100%);
-      --modal-backdrop: rgba(0, 0, 1, 0.88);
-      --inner-panel-bg: rgba(9, 9, 12, 0.84);
-      --accent-soft: rgba(234, 88, 12, 0.18);
-      --accent-warm: rgba(234, 88, 12, 0.11);
+      --surface-btn: rgba(8, 8, 10, 0.68);
+      --surface-btn-hover: rgba(22, 10, 4, 0.82);
+      --surface-soon: rgba(5, 5, 7, 0.54);
+      --surface-soon-hover: rgba(10, 7, 4, 0.66);
+      --modal-bg: linear-gradient(164deg, rgba(6, 6, 8, 0.94) 0%, rgba(2, 2, 3, 0.96) 64%, rgba(13, 6, 2, 0.94) 100%);
+      --modal-backdrop: rgba(0, 0, 1, 0.86);
+      --inner-panel-bg: rgba(9, 9, 12, 0.74);
+      --accent-soft: rgba(234, 88, 12, 0.16);
+      --accent-warm: rgba(234, 88, 12, 0.1);
       --accent-ink: #fb923c;
       --accent-strong: #f97316;
-      --toast-bg: rgba(7, 7, 9, 0.97);
-      --orb-1: radial-gradient(circle, rgba(234, 88, 12, 0.34), rgba(194, 65, 12, 0.08) 54%, transparent 76%);
-      --orb-2: radial-gradient(circle, rgba(249, 115, 22, 0.26), rgba(234, 88, 12, 0.06) 54%, transparent 76%);
-      --orb-3: radial-gradient(circle, rgba(234, 88, 12, 0.2), rgba(154, 52, 18, 0.05) 56%, transparent 76%);
-      --orb-4: radial-gradient(circle, rgba(251, 146, 60, 0.22), transparent 74%);
-      --flash-color: rgba(234, 88, 12, 0.16);
+      --sheen-color: rgba(251, 146, 60, 0.14);
+      --toast-bg: rgba(7, 7, 9, 0.95);
+      --orb-1: radial-gradient(circle, rgba(234, 88, 12, 0.24), rgba(194, 65, 12, 0.05) 58%, transparent 82%);
+      --orb-2: radial-gradient(circle, rgba(249, 115, 22, 0.19), rgba(234, 88, 12, 0.04) 58%, transparent 82%);
+      --orb-3: radial-gradient(circle, rgba(234, 88, 12, 0.15), rgba(154, 52, 18, 0.03) 60%, transparent 84%);
+      --orb-4: radial-gradient(circle, rgba(251, 146, 60, 0.16), transparent 80%);
+      --flash-color: rgba(234, 88, 12, 0.13);
     }
 
     * {
@@ -190,7 +192,7 @@
       pointer-events: none;
       background-image:
         radial-gradient(var(--dot-color) 1px, transparent 1px),
-        radial-gradient(circle at 50% 50%, transparent 52%, var(--edge-glow) 100%);
+        radial-gradient(circle at 50% 50%, transparent 56%, var(--edge-glow) 100%);
       background-size: 28px 28px, 100% 100%;
     }
 
@@ -206,15 +208,15 @@
     .bg-orbs::before {
       content: "";
       position: absolute;
-      inset: -30%;
+      inset: -34%;
       background:
-        radial-gradient(ellipse 72% 56% at 22% 22%, rgba(234, 88, 12, 0.28), transparent 72%),
-        radial-gradient(ellipse 70% 58% at 80% 76%, rgba(249, 115, 22, 0.24), transparent 74%),
-        radial-gradient(ellipse 60% 52% at 74% 22%, rgba(245, 158, 11, 0.2), transparent 72%);
+        radial-gradient(ellipse 76% 62% at 22% 22%, rgba(234, 88, 12, 0.2), transparent 78%),
+        radial-gradient(ellipse 74% 62% at 80% 76%, rgba(249, 115, 22, 0.18), transparent 80%),
+        radial-gradient(ellipse 66% 58% at 74% 22%, rgba(245, 158, 11, 0.15), transparent 78%);
       border-radius: 999px;
       transform: translate3d(0, 0, 0);
       will-change: transform;
-      animation: liquidShift 10s ease-in-out infinite alternate;
+      animation: liquidShift 10.5s ease-in-out infinite alternate;
     }
 
     @keyframes liquidShift {
@@ -237,39 +239,39 @@
     }
 
     .orb-1 {
-      width: 540px;
-      height: 540px;
+      width: 560px;
+      height: 560px;
       background: var(--orb-1);
-      top: -6%;
-      left: -8%;
-      animation: orbitOrange 8.8s ease-in-out infinite;
+      top: -8%;
+      left: -10%;
+      animation: orbitOrange 9s ease-in-out infinite;
     }
 
     .orb-2 {
-      width: 560px;
-      height: 560px;
+      width: 580px;
+      height: 580px;
       background: var(--orb-2);
-      bottom: -8%;
-      right: -8%;
-      animation: orbitAmber 10.2s ease-in-out infinite;
+      bottom: -10%;
+      right: -10%;
+      animation: orbitAmber 10.5s ease-in-out infinite;
     }
 
     .orb-3 {
-      width: 450px;
-      height: 450px;
+      width: 470px;
+      height: 470px;
       background: var(--orb-3);
       top: 46%;
       left: 50%;
-      animation: orbitGold 8.4s ease-in-out infinite;
+      animation: orbitGold 8.6s ease-in-out infinite;
     }
 
     .orb-4 {
-      width: 420px;
-      height: 420px;
+      width: 440px;
+      height: 440px;
       background: var(--orb-4);
       top: 10%;
       right: 10%;
-      animation: orbitCoral 9.6s ease-in-out infinite;
+      animation: orbitCoral 9.8s ease-in-out infinite;
     }
 
     @keyframes orbitOrange {
@@ -299,7 +301,6 @@
       100% { transform: translate3d(35px, -30px, 0) scale(0.92); }
     }
 
-    /* Modern kinetic + soft breathing animations */
     @keyframes subtleLogoBob {
       0%, 100% {
         transform: translate3d(0, 0, 0);
@@ -320,7 +321,7 @@
 
     @keyframes softBreathe {
       0%, 100% {
-        opacity: 0.88;
+        opacity: 0.9;
         transform: translate3d(0, 0, 0);
       }
       50% {
@@ -343,7 +344,7 @@
         transform: translate3d(0, 0, 0) scale(1);
       }
       50% {
-        transform: translate3d(0, -1.8px, 0) scale(1.008);
+        transform: translate3d(0, -1.6px, 0) scale(1.006);
       }
     }
 
@@ -360,8 +361,8 @@
       will-change: transform, opacity;
 
       background: var(--card-bg);
-      backdrop-filter: blur(26px) saturate(145%);
-      -webkit-backdrop-filter: blur(26px) saturate(145%);
+      backdrop-filter: blur(30px) saturate(145%);
+      -webkit-backdrop-filter: blur(30px) saturate(145%);
 
       border: none;
       box-shadow: var(--card-shadow);
@@ -386,19 +387,19 @@
       inset: 0;
       pointer-events: none;
       background: radial-gradient(
-        380px circle at var(--glare-x) var(--glare-y),
-        rgba(255, 255, 255, 0.2),
-        rgba(251, 146, 60, 0.04) 48%,
-        transparent 74%
+        400px circle at var(--glare-x) var(--glare-y),
+        rgba(255, 255, 255, 0.18),
+        rgba(251, 146, 60, 0.03) 50%,
+        transparent 76%
       );
     }
 
     body.dark-mode .liquid-card::before {
       background: radial-gradient(
-        380px circle at var(--glare-x) var(--glare-y),
-        rgba(249, 115, 22, 0.09),
-        rgba(234, 88, 12, 0.02) 48%,
-        transparent 74%
+        400px circle at var(--glare-x) var(--glare-y),
+        rgba(249, 115, 22, 0.08),
+        rgba(234, 88, 12, 0.02) 50%,
+        transparent 76%
       );
     }
 
@@ -445,7 +446,7 @@
       justify-content: center;
       cursor: pointer;
       font-size: 0.9rem;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.035);
       animation: softBreathe 5.2s ease-in-out infinite;
       transition:
         transform 0.34s var(--ease-spring),
@@ -461,7 +462,7 @@
     .util-circle-btn:hover {
       transform: translateY(-1.5px) scale(1.06);
       background: var(--surface-btn-hover);
-      box-shadow: 0 8px 18px rgba(234, 88, 12, 0.12);
+      box-shadow: 0 8px 18px rgba(234, 88, 12, 0.11);
       color: var(--accent-ink);
     }
 
@@ -524,8 +525,8 @@
       margin-bottom: 16px;
       padding: 3.5px;
       border-radius: 999px;
-      background: linear-gradient(135deg, rgba(234, 88, 12, 0.86), rgba(245, 158, 11, 0.72));
-      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.14);
+      background: linear-gradient(135deg, rgba(234, 88, 12, 0.84), rgba(245, 158, 11, 0.7));
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.12);
       will-change: transform;
       animation: itemPop 0.7s var(--ease-pop) 0.08s forwards, subtleLogoBob 5.8s ease-in-out 0.85s infinite;
       transition: transform 0.35s var(--ease-spring), box-shadow 0.35s ease;
@@ -533,7 +534,7 @@
 
     .avatar-wrap:hover {
       transform: scale(1.03);
-      box-shadow: 0 14px 28px rgba(234, 88, 12, 0.18);
+      box-shadow: 0 14px 28px rgba(234, 88, 12, 0.16);
     }
 
     .avatar {
@@ -594,7 +595,7 @@
     .badge {
       color: var(--accent-strong);
       font-size: 1.04rem;
-      opacity: 0.92;
+      opacity: 0.9;
     }
 
     .bio {
@@ -625,8 +626,9 @@
       padding: 8px 17px;
       border-radius: 999px;
       border: none;
+      overflow: hidden;
       background: var(--surface-btn);
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.035);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.03);
       animation: gentleSway 5.5s ease-in-out infinite;
       transition:
         transform 0.32s var(--ease-spring),
@@ -634,10 +636,28 @@
         box-shadow var(--theme-dur) var(--theme-ease);
     }
 
+    .email-pill::after,
+    .bot-pill-btn::after,
+    .link-btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(115deg, transparent 22%, var(--sheen-color) 50%, transparent 78%);
+      transform: translateX(-135%);
+      transition: transform 0.65s var(--ease-smooth);
+    }
+
+    .email-pill:hover::after,
+    .bot-pill-btn:hover::after,
+    a.link-btn:hover::after {
+      transform: translateX(135%);
+    }
+
     .email-pill:hover {
       transform: translateY(-2px);
       background: var(--surface-btn-hover);
-      box-shadow: 0 7px 16px rgba(234, 88, 12, 0.1);
+      box-shadow: 0 7px 16px rgba(234, 88, 12, 0.09);
     }
 
     .email-pill.is-copied {
@@ -652,6 +672,8 @@
     }
 
     .copy-email-btn {
+      position: relative;
+      z-index: 1;
       background: none;
       border: none;
       color: var(--accent-ink);
@@ -681,25 +703,32 @@
     }
 
     .bot-pill-btn {
+      position: relative;
       display: inline-flex;
       align-items: center;
       gap: 7px;
       padding: 8px 17px;
       border-radius: 999px;
       border: none;
+      overflow: hidden;
       background: var(--accent-warm);
       color: var(--accent-ink);
       font-size: 0.84rem;
       font-weight: 600;
       letter-spacing: -0.01em;
       cursor: pointer;
-      box-shadow: 0 3px 10px rgba(234, 88, 12, 0.08);
+      box-shadow: 0 3px 10px rgba(234, 88, 12, 0.07);
       animation: subtleFloat 4.6s ease-in-out infinite;
       transition:
         transform 0.34s var(--ease-spring),
         background var(--theme-dur) var(--theme-ease),
         box-shadow var(--theme-dur) var(--theme-ease),
         color 0.25s ease;
+    }
+
+    .bot-pill-btn > * {
+      position: relative;
+      z-index: 1;
     }
 
     .bot-pill-btn i.bubble-icon {
@@ -710,7 +739,7 @@
     .bot-pill-btn:hover {
       transform: translateY(-2px);
       background: var(--accent-soft);
-      box-shadow: 0 8px 18px rgba(234, 88, 12, 0.14);
+      box-shadow: 0 8px 18px rgba(234, 88, 12, 0.13);
       color: var(--text-primary);
     }
 
@@ -746,7 +775,7 @@
 
       border: none;
       background: var(--surface-btn);
-      box-shadow: 0 5px 16px rgba(15, 23, 42, 0.035);
+      box-shadow: 0 5px 16px rgba(15, 23, 42, 0.03);
 
       transition:
         transform 0.34s var(--ease-spring),
@@ -781,7 +810,7 @@
       letter-spacing: 0.05em;
       text-transform: uppercase;
       color: var(--accent-ink);
-      background: rgba(249, 115, 22, 0.14);
+      background: rgba(249, 115, 22, 0.13);
       animation: softBreathe 3.8s ease-in-out infinite;
     }
 
@@ -810,7 +839,7 @@
     a.link-btn:hover {
       transform: translateY(-2.5px);
       background: var(--surface-btn-hover);
-      box-shadow: 0 12px 24px rgba(234, 88, 12, 0.12);
+      box-shadow: 0 12px 24px rgba(234, 88, 12, 0.11);
     }
 
     a.link-btn:hover i.fa-brands {
@@ -830,15 +859,19 @@
 
     .link-btn--soon {
       cursor: pointer;
-      opacity: 0.64;
+      opacity: 0.62;
       background: var(--surface-soon);
       box-shadow: none;
       animation: softBreathe 6s ease-in-out infinite;
     }
 
+    .link-btn--soon::after {
+      display: none;
+    }
+
     .link-btn--soon:hover {
       transform: none;
-      opacity: 0.78;
+      opacity: 0.76;
       background: var(--surface-soon-hover);
       box-shadow: none;
     }
@@ -943,8 +976,8 @@
       justify-content: center;
       padding: 20px;
       background: var(--modal-backdrop);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.24s ease, background var(--theme-dur) var(--theme-ease);
@@ -967,8 +1000,8 @@
       border: none;
       background: var(--modal-bg);
       color: var(--text-primary);
-      backdrop-filter: blur(26px) saturate(145%);
-      -webkit-backdrop-filter: blur(26px) saturate(145%);
+      backdrop-filter: blur(30px) saturate(145%);
+      -webkit-backdrop-filter: blur(30px) saturate(145%);
       box-shadow: var(--card-shadow);
       transform: translateY(14px) scale(0.95);
       transition: transform 0.36s var(--ease-pop), background var(--theme-dur) var(--theme-ease);
@@ -1373,16 +1406,37 @@
       text-align: left;
     }
 
+    .quick-peek-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 22px;
+      background: var(--inner-panel-bg);
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      animation: msgPopIn 0.26s var(--ease-pop) both;
+    }
+
+    .quick-peek-strip strong {
+      color: var(--accent-ink);
+      font-weight: 700;
+    }
+
     .chat-messages {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      max-height: 270px;
+      max-height: 250px;
       overflow-y: auto;
+      scroll-behavior: smooth;
       padding: 14px;
       border-radius: 30px;
       border: none;
       background: var(--inner-panel-bg);
+      transition: background var(--theme-dur) var(--theme-ease);
     }
 
     .chat-msg {
@@ -1393,11 +1447,11 @@
       line-height: 1.5;
       word-wrap: break-word;
       border: none;
-      animation: msgPopIn 0.28s var(--ease-pop) both;
+      animation: chatBubbleSlide 0.34s var(--ease-pop) both;
     }
 
-    @keyframes msgPopIn {
-      0% { opacity: 0; transform: translateY(8px) scale(0.96); }
+    @keyframes chatBubbleSlide {
+      0% { opacity: 0; transform: translateY(10px) scale(0.95); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
@@ -1495,8 +1549,8 @@
       font-weight: 600;
       color: var(--text-primary);
       background: var(--toast-bg);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       box-shadow: 0 14px 32px rgba(15, 23, 42, 0.14);
       opacity: 0;
       pointer-events: none;
@@ -1559,7 +1613,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .bg-orbs::before, .orb, .liquid-card, .top-utility-stack, .stagger, .status-dot, .email-pill.is-copied, .link-btn--soon.is-nudged, .theme-sweep.is-animating, .util-circle-btn.is-icon-spin i, .chat-msg, .avatar-wrap, .trust-icons, .bot-pill-btn, .status-pill, .modal-title i, .stat-card, .privacy-body > div, .util-circle-btn, .email-pill, .link-btn--soon, .site-footer, .chat-chip {
+      .bg-orbs::before, .orb, .liquid-card, .top-utility-stack, .stagger, .status-dot, .email-pill.is-copied, .link-btn--soon.is-nudged, .theme-sweep.is-animating, .util-circle-btn.is-icon-spin i, .chat-msg, .avatar-wrap, .trust-icons, .bot-pill-btn, .status-pill, .modal-title i, .stat-card, .privacy-body > div, .util-circle-btn, .email-pill, .link-btn--soon, .site-footer, .chat-chip, .quick-peek-strip {
         animation: none !important;
         opacity: 1 !important;
         transform: none !important;
@@ -1801,6 +1855,11 @@
       <!-- Zero-API-Key Gossty Assistant View -->
       <div id="botView" hidden>
         <div class="chat-box">
+          <div class="quick-peek-strip">
+            <span><strong>Quick Peek:</strong> @gosstyofficial uploads &amp; Twitch streams</span>
+            <span>Discord &amp; TikTok: Early 2027</span>
+          </div>
+
           <div class="chat-messages" id="chatMessages" aria-live="polite">
             <div class="chat-msg chat-msg--bot">
               Hey! Ask me anything about Gossty, Fortnite, YouTube, streams, business inquiries, Joshua 1:9, or Early 2027 launches.
@@ -1810,7 +1869,11 @@
           <div class="chat-chips" id="chatChips">
             <button class="chat-chip" type="button" data-q="Who is Gossty full breakdown?">Who is Gossty?</button>
             <button class="chat-chip" type="button" data-q="Fortnite and YouTube highlights">Fortnite &amp; YouTube</button>
+            <button class="chat-chip" type="button" data-q="Fortnite rotation and loadout tips">Fortnite tips</button>
             <button class="chat-chip" type="button" data-q="When did he start YouTube?">YouTube start</button>
+            <button class="chat-chip" type="button" data-q="Twitch streams info">Twitch streams</button>
+            <button class="chat-chip" type="button" data-q="Joshua 1:9 meaning">Joshua 1:9</button>
+            <button class="chat-chip" type="button" data-q="Early 2027 Discord and TikTok">Early 2027</button>
             <button class="chat-chip" type="button" data-q="What is Gossty's business email?">Business email</button>
             <button class="chat-chip" type="button" data-q="Goodbye">Goodbye</button>
           </div>
@@ -2672,7 +2735,12 @@
         div.textContent = text;
       }
       chatMessages.appendChild(div);
-      chatMessages.scrollTop = chatMessages.scrollHeight;
+      requestAnimationFrame(() => {
+        chatMessages.scrollTo({
+          top: chatMessages.scrollHeight,
+          behavior: prefersReducedMotion ? 'auto' : 'smooth'
+        });
+      });
     };
 
     const submitBotQuestion = (question) => {
