@@ -46,67 +46,69 @@
       --glare-x: 50%;
       --glare-y: 15%;
 
-      /* Light theme tokens */
-      --bg-base: #f8fafc;
-      --bg-radial: radial-gradient(circle at 50% 28%, rgba(254, 243, 199, 0.36) 0%, #f8fafc 78%);
-      --dot-color: rgba(15, 23, 42, 0.042);
-      --edge-glow: rgba(234, 88, 12, 0.05);
-      --card-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 255, 255, 0.92) 60%, rgba(255, 251, 235, 0.95) 100%);
-      --card-border: rgba(15, 23, 42, 0.1);
-      --card-shadow: 0 22px 48px rgba(15, 23, 42, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-      --text-primary: #0f172a;
-      --text-secondary: #475569;
-      --text-muted: #64748b;
-      --surface-btn: rgba(255, 255, 255, 0.97);
-      --surface-btn-hover: #fffbeb;
-      --surface-soon: rgba(248, 250, 252, 0.88);
-      --surface-soon-hover: rgba(248, 250, 252, 0.96);
-      --border-subtle: rgba(15, 23, 42, 0.11);
-      --border-soft: rgba(15, 23, 42, 0.08);
-      --modal-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 250, 252, 0.98) 100%);
-      --modal-backdrop: rgba(15, 23, 42, 0.36);
-      --inner-panel-bg: rgba(255, 255, 255, 0.93);
-      --accent-soft: #fef3c7;
-      --accent-warm: #fffbeb;
-      --accent-ink: #b45309;
-      --accent-strong: #d97706;
-      --toast-bg: rgba(255, 255, 255, 0.98);
-      --orb-1: radial-gradient(circle, rgba(234, 88, 12, 0.13), transparent 70%);
-      --orb-2: radial-gradient(circle, rgba(245, 158, 11, 0.13), transparent 70%);
-      --orb-3: radial-gradient(circle, rgba(250, 204, 21, 0.11), transparent 70%);
-      --flash-color: rgba(255, 247, 237, 0.45);
+      /* Soft blended light theme tokens */
+      --bg-base: #f7f8fa;
+      --bg-radial: radial-gradient(circle at 50% 24%, rgba(254, 215, 170, 0.32) 0%, rgba(254, 243, 199, 0.16) 45%, #f7f8fa 82%);
+      --dot-color: rgba(15, 23, 42, 0.025);
+      --edge-glow: rgba(234, 88, 12, 0.04);
+      --card-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 252, 247, 0.78) 58%, rgba(255, 247, 237, 0.84) 100%);
+      --card-border: rgba(15, 23, 42, 0.055);
+      --card-shadow: 0 24px 56px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --surface-btn: rgba(255, 255, 255, 0.72);
+      --surface-btn-hover: rgba(255, 251, 235, 0.9);
+      --surface-soon: rgba(248, 250, 252, 0.56);
+      --surface-soon-hover: rgba(248, 250, 252, 0.68);
+      --border-subtle: rgba(15, 23, 42, 0.06);
+      --border-soft: rgba(15, 23, 42, 0.045);
+      --modal-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 250, 242, 0.94) 100%);
+      --modal-backdrop: rgba(15, 23, 42, 0.28);
+      --inner-panel-bg: rgba(255, 255, 255, 0.76);
+      --accent-soft: rgba(249, 115, 22, 0.14);
+      --accent-warm: rgba(251, 146, 60, 0.1);
+      --accent-ink: #c2410c;
+      --accent-strong: #ea580c;
+      --toast-bg: rgba(255, 255, 255, 0.94);
+      --orb-1: radial-gradient(circle, rgba(234, 88, 12, 0.26), rgba(234, 88, 12, 0.06) 52%, transparent 74%);
+      --orb-2: radial-gradient(circle, rgba(249, 115, 22, 0.24), rgba(245, 158, 11, 0.06) 52%, transparent 74%);
+      --orb-3: radial-gradient(circle, rgba(245, 158, 11, 0.22), rgba(250, 204, 21, 0.05) 54%, transparent 74%);
+      --orb-4: radial-gradient(circle, rgba(251, 146, 60, 0.2), transparent 72%);
+      --flash-color: rgba(255, 237, 213, 0.42);
     }
 
-    /* Darker + richer orange dark mode tokens */
+    /* Soft blended darker + orange dark mode tokens */
     body.dark-mode {
       --bg-base: #030407;
-      --bg-radial: radial-gradient(circle at 50% 20%, rgba(234, 88, 12, 0.15) 0%, rgba(245, 158, 11, 0.05) 36%, #030407 78%);
-      --dot-color: rgba(251, 146, 60, 0.045);
-      --edge-glow: rgba(234, 88, 12, 0.1);
-      --card-bg: linear-gradient(162deg, rgba(9, 11, 18, 0.98) 0%, rgba(5, 7, 12, 0.98) 58%, rgba(24, 12, 4, 0.98) 100%);
-      --card-border: rgba(251, 146, 60, 0.16);
-      --card-shadow: 0 30px 68px rgba(0, 0, 0, 0.88), 0 0 36px rgba(234, 88, 12, 0.08), inset 0 1px 0 rgba(251, 146, 60, 0.12);
+      --bg-radial: radial-gradient(circle at 50% 20%, rgba(234, 88, 12, 0.18) 0%, rgba(245, 158, 11, 0.06) 40%, #030407 80%);
+      --dot-color: rgba(251, 146, 60, 0.03);
+      --edge-glow: rgba(234, 88, 12, 0.08);
+      --card-bg: linear-gradient(162deg, rgba(10, 12, 19, 0.86) 0%, rgba(6, 8, 13, 0.88) 58%, rgba(26, 13, 5, 0.88) 100%);
+      --card-border: rgba(251, 146, 60, 0.1);
+      --card-shadow: 0 30px 68px rgba(0, 0, 0, 0.85), 0 0 42px rgba(234, 88, 12, 0.1), inset 0 1px 0 rgba(251, 146, 60, 0.08);
       --text-primary: #fff7ed;
-      --text-secondary: #d6c3b0;
-      --text-muted: #968372;
-      --surface-btn: rgba(11, 13, 21, 0.96);
-      --surface-btn-hover: rgba(34, 17, 6, 0.98);
-      --surface-soon: rgba(8, 10, 16, 0.84);
-      --surface-soon-hover: rgba(15, 12, 10, 0.92);
-      --border-subtle: rgba(251, 146, 60, 0.16);
-      --border-soft: rgba(251, 146, 60, 0.1);
-      --modal-bg: linear-gradient(160deg, rgba(10, 12, 19, 0.99) 0%, rgba(4, 6, 10, 0.99) 62%, rgba(22, 11, 4, 0.99) 100%);
-      --modal-backdrop: rgba(1, 2, 5, 0.82);
-      --inner-panel-bg: rgba(12, 14, 22, 0.94);
-      --accent-soft: rgba(234, 88, 12, 0.24);
-      --accent-warm: rgba(234, 88, 12, 0.15);
+      --text-secondary: #d4c0ad;
+      --text-muted: #938070;
+      --surface-btn: rgba(14, 17, 26, 0.72);
+      --surface-btn-hover: rgba(36, 18, 7, 0.84);
+      --surface-soon: rgba(10, 12, 19, 0.56);
+      --surface-soon-hover: rgba(18, 14, 11, 0.66);
+      --border-subtle: rgba(251, 146, 60, 0.095);
+      --border-soft: rgba(251, 146, 60, 0.06);
+      --modal-bg: linear-gradient(160deg, rgba(11, 13, 20, 0.95) 0%, rgba(5, 7, 11, 0.96) 62%, rgba(24, 12, 4, 0.96) 100%);
+      --modal-backdrop: rgba(1, 2, 5, 0.76);
+      --inner-panel-bg: rgba(15, 18, 28, 0.76);
+      --accent-soft: rgba(234, 88, 12, 0.2);
+      --accent-warm: rgba(234, 88, 12, 0.12);
       --accent-ink: #fb923c;
       --accent-strong: #f97316;
-      --toast-bg: rgba(10, 11, 17, 0.99);
-      --orb-1: radial-gradient(circle, rgba(234, 88, 12, 0.24), transparent 70%);
-      --orb-2: radial-gradient(circle, rgba(249, 115, 22, 0.16), transparent 70%);
-      --orb-3: radial-gradient(circle, rgba(245, 158, 11, 0.11), transparent 70%);
-      --flash-color: rgba(234, 88, 12, 0.16);
+      --toast-bg: rgba(11, 13, 20, 0.95);
+      --orb-1: radial-gradient(circle, rgba(234, 88, 12, 0.36), rgba(234, 88, 12, 0.09) 52%, transparent 74%);
+      --orb-2: radial-gradient(circle, rgba(249, 115, 22, 0.3), rgba(234, 88, 12, 0.07) 52%, transparent 74%);
+      --orb-3: radial-gradient(circle, rgba(245, 158, 11, 0.22), rgba(249, 115, 22, 0.05) 54%, transparent 74%);
+      --orb-4: radial-gradient(circle, rgba(251, 146, 60, 0.26), transparent 72%);
+      --flash-color: rgba(234, 88, 12, 0.18);
     }
 
     * {
@@ -196,11 +198,11 @@
       pointer-events: none;
       background-image:
         radial-gradient(var(--dot-color) 1px, transparent 1px),
-        radial-gradient(circle at 50% 50%, transparent 50%, var(--edge-glow) 100%);
+        radial-gradient(circle at 50% 50%, transparent 52%, var(--edge-glow) 100%);
       background-size: 28px 28px, 100% 100%;
     }
 
-    /* GPU-composited moving background colors */
+    /* GPU-composited moving background colors with stronger, noticeable motion */
     .bg-orbs {
       position: fixed;
       inset: 0;
@@ -213,22 +215,26 @@
     .bg-orbs::before {
       content: "";
       position: absolute;
-      inset: -16%;
+      inset: -24%;
       background:
-        radial-gradient(ellipse 65% 45% at 28% 26%, rgba(234, 88, 12, 0.12), transparent 72%),
-        radial-gradient(ellipse 60% 50% at 74% 72%, rgba(249, 115, 22, 0.11), transparent 74%);
+        radial-gradient(ellipse 68% 52% at 24% 24%, rgba(234, 88, 12, 0.24), transparent 72%),
+        radial-gradient(ellipse 66% 54% at 78% 74%, rgba(249, 115, 22, 0.22), transparent 74%),
+        radial-gradient(ellipse 56% 48% at 72% 24%, rgba(245, 158, 11, 0.16), transparent 72%);
       border-radius: 999px;
       transform: translate3d(0, 0, 0);
       will-change: transform;
-      animation: liquidShift 18s ease-in-out infinite alternate;
+      animation: liquidShift 12s ease-in-out infinite alternate;
     }
 
     @keyframes liquidShift {
       0% {
-        transform: translate3d(-3%, -2%, 0) scale(1) rotate(0deg);
+        transform: translate3d(-8%, -6%, 0) scale(1.04) rotate(-3deg);
+      }
+      50% {
+        transform: translate3d(4%, 5%, 0) scale(1.12) rotate(2deg);
       }
       100% {
-        transform: translate3d(3%, 2.5%, 0) scale(1.06) rotate(5deg);
+        transform: translate3d(9%, -4%, 0) scale(1.08) rotate(5deg);
       }
     }
 
@@ -240,53 +246,69 @@
     }
 
     .orb-1 {
-      width: 380px;
-      height: 380px;
+      width: 480px;
+      height: 480px;
       background: var(--orb-1);
-      top: 4%;
-      left: 6%;
-      animation: orbitOrange 16s ease-in-out infinite;
+      top: -4%;
+      left: -6%;
+      animation: orbitOrange 11s ease-in-out infinite;
     }
 
     .orb-2 {
-      width: 400px;
-      height: 400px;
+      width: 500px;
+      height: 500px;
       background: var(--orb-2);
-      bottom: 4%;
-      right: 5%;
-      animation: orbitAmber 19s ease-in-out infinite;
+      bottom: -6%;
+      right: -6%;
+      animation: orbitAmber 13s ease-in-out infinite;
     }
 
     .orb-3 {
-      width: 290px;
-      height: 290px;
+      width: 390px;
+      height: 390px;
       background: var(--orb-3);
-      top: 46%;
+      top: 48%;
       left: 50%;
-      animation: orbitGold 15s ease-in-out infinite;
+      animation: orbitGold 10s ease-in-out infinite;
+    }
+
+    .orb-4 {
+      width: 360px;
+      height: 360px;
+      background: var(--orb-4);
+      top: 12%;
+      right: 12%;
+      animation: orbitCoral 12.5s ease-in-out infinite;
     }
 
     @keyframes orbitOrange {
-      0%   { transform: translate3d(0, 0, 0) scale(1); }
-      33%  { transform: translate3d(52px, 28px, 0) scale(1.08); }
-      66%  { transform: translate3d(20px, 56px, 0) scale(0.96); }
-      100% { transform: translate3d(0, 0, 0) scale(1); }
+      0%   { transform: translate3d(-30px, -20px, 0) scale(0.95); }
+      33%  { transform: translate3d(135px, 65px, 0) scale(1.18); }
+      66%  { transform: translate3d(45px, 145px, 0) scale(1.02); }
+      100% { transform: translate3d(-30px, -20px, 0) scale(0.95); }
     }
 
     @keyframes orbitAmber {
-      0%   { transform: translate3d(0, 0, 0) scale(1); }
-      33%  { transform: translate3d(-54px, -28px, 0) scale(1.08); }
-      66%  { transform: translate3d(-22px, -56px, 0) scale(0.96); }
-      100% { transform: translate3d(0, 0, 0) scale(1); }
+      0%   { transform: translate3d(25px, 25px, 0) scale(0.96); }
+      33%  { transform: translate3d(-145px, -65px, 0) scale(1.18); }
+      66%  { transform: translate3d(-55px, -140px, 0) scale(1.03); }
+      100% { transform: translate3d(25px, 25px, 0) scale(0.96); }
     }
 
     @keyframes orbitGold {
-      0%   { transform: translate3d(-50%, -50%, 0) scale(0.96); }
-      50%  { transform: translate3d(-36%, -58%, 0) scale(1.1); }
-      100% { transform: translate3d(-50%, -50%, 0) scale(0.96); }
+      0%   { transform: translate3d(-65%, -45%, 0) scale(0.92); }
+      33%  { transform: translate3d(-25%, -68%, 0) scale(1.2); }
+      66%  { transform: translate3d(-58%, -25%, 0) scale(1.05); }
+      100% { transform: translate3d(-65%, -45%, 0) scale(0.92); }
     }
 
-    /* Super-rounded modern glass hub card */
+    @keyframes orbitCoral {
+      0%   { transform: translate3d(20px, -15px, 0) scale(0.95); }
+      50%  { transform: translate3d(-120px, 110px, 0) scale(1.16); }
+      100% { transform: translate3d(20px, -15px, 0) scale(0.95); }
+    }
+
+    /* Soft glass hub card */
     .liquid-card {
       position: relative;
       z-index: 1;
@@ -300,8 +322,8 @@
       will-change: transform, opacity;
 
       background: var(--card-bg);
-      backdrop-filter: blur(22px) saturate(150%);
-      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      backdrop-filter: blur(20px) saturate(145%);
+      -webkit-backdrop-filter: blur(20px) saturate(145%);
 
       border: 1px solid var(--card-border);
       box-shadow: var(--card-shadow);
@@ -328,19 +350,19 @@
       inset: 0;
       pointer-events: none;
       background: radial-gradient(
-        360px circle at var(--glare-x) var(--glare-y),
-        rgba(255, 255, 255, 0.24),
-        rgba(251, 191, 36, 0.05) 45%,
-        transparent 72%
+        380px circle at var(--glare-x) var(--glare-y),
+        rgba(255, 255, 255, 0.2),
+        rgba(251, 146, 60, 0.04) 48%,
+        transparent 74%
       );
     }
 
     body.dark-mode .liquid-card::before {
       background: radial-gradient(
-        360px circle at var(--glare-x) var(--glare-y),
-        rgba(249, 115, 22, 0.12),
-        rgba(234, 88, 12, 0.04) 45%,
-        transparent 72%
+        380px circle at var(--glare-x) var(--glare-y),
+        rgba(249, 115, 22, 0.1),
+        rgba(234, 88, 12, 0.03) 48%,
+        transparent 74%
       );
     }
 
@@ -388,7 +410,7 @@
       justify-content: center;
       cursor: pointer;
       font-size: 0.9rem;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
       transition:
         transform 0.32s var(--ease-spring),
         background var(--theme-dur) var(--theme-ease),
@@ -401,9 +423,9 @@
     }
 
     .util-circle-btn:hover {
-      transform: scale(1.07);
+      transform: scale(1.06);
       background: var(--surface-btn-hover);
-      border-color: rgba(249, 115, 22, 0.5);
+      border-color: rgba(249, 115, 22, 0.34);
       color: var(--accent-ink);
     }
 
@@ -430,7 +452,7 @@
 
     .util-circle-btn.is-unlocked {
       color: var(--accent-ink);
-      border-color: rgba(249, 115, 22, 0.5);
+      border-color: rgba(249, 115, 22, 0.36);
       background: var(--accent-warm);
     }
 
@@ -465,15 +487,15 @@
       position: relative;
       display: inline-block;
       margin-bottom: 16px;
-      padding: 4px;
+      padding: 3.5px;
       border-radius: 999px;
-      background: linear-gradient(135deg, var(--orange), var(--amber));
-      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.18);
+      background: linear-gradient(135deg, rgba(234, 88, 12, 0.85), rgba(245, 158, 11, 0.75));
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.12);
       transition: transform 0.35s var(--ease-spring);
     }
 
     .avatar-wrap:hover {
-      transform: scale(1.05);
+      transform: scale(1.04);
     }
 
     .avatar {
@@ -532,7 +554,8 @@
 
     .badge {
       color: var(--accent-strong);
-      font-size: 1.06rem;
+      font-size: 1.04rem;
+      opacity: 0.9;
     }
 
     .bio {
@@ -564,7 +587,7 @@
       border-radius: 999px;
       background: var(--surface-btn);
       border: 1px solid var(--border-subtle);
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
       transition:
         transform 0.3s var(--ease-spring),
         background var(--theme-dur) var(--theme-ease),
@@ -572,20 +595,20 @@
     }
 
     .email-pill:hover {
-      transform: translateY(-2px);
+      transform: translateY(-1.5px);
       background: var(--surface-btn-hover);
-      border-color: rgba(249, 115, 22, 0.45);
+      border-color: rgba(249, 115, 22, 0.32);
     }
 
     .email-pill.is-copied {
       background: var(--accent-soft);
-      border-color: var(--accent-strong);
+      border-color: rgba(249, 115, 22, 0.45);
       animation: emailCopiedPop 0.45s var(--ease-pop);
     }
 
     @keyframes emailCopiedPop {
       0%   { transform: scale(1); }
-      40%  { transform: scale(1.06); }
+      40%  { transform: scale(1.05); }
       100% { transform: scale(1); }
     }
 
@@ -615,7 +638,7 @@
 
     .email-pill.is-copied .copy-email-btn i {
       color: var(--text-primary);
-      transform: scale(1.18);
+      transform: scale(1.16);
     }
 
     .bot-pill-btn {
@@ -625,13 +648,13 @@
       padding: 8px 17px;
       border-radius: 999px;
       background: var(--accent-warm);
-      border: 1px solid rgba(249, 115, 22, 0.4);
+      border: 1px solid rgba(249, 115, 22, 0.24);
       color: var(--accent-ink);
       font-size: 0.84rem;
       font-weight: 600;
       letter-spacing: -0.01em;
       cursor: pointer;
-      box-shadow: 0 3px 12px rgba(234, 88, 12, 0.14);
+      box-shadow: 0 2px 8px rgba(234, 88, 12, 0.08);
       transition:
         transform 0.32s var(--ease-spring),
         background var(--theme-dur) var(--theme-ease),
@@ -645,14 +668,14 @@
     }
 
     .bot-pill-btn:hover {
-      transform: translateY(-2px);
+      transform: translateY(-1.5px);
       background: var(--accent-soft);
-      border-color: rgba(249, 115, 22, 0.65);
+      border-color: rgba(249, 115, 22, 0.42);
       color: var(--text-primary);
     }
 
     .bot-pill-btn:hover i.bubble-icon {
-      transform: scale(1.14) rotate(-6deg);
+      transform: scale(1.12) rotate(-5deg);
     }
 
     .bot-pill-btn:active {
@@ -665,7 +688,7 @@
       gap: 12px;
     }
 
-    /* Clean solid/glass social buttons with no gradient layers */
+    /* Soft blended social buttons with no gradient layers */
     .link-btn {
       position: relative;
       display: flex;
@@ -684,7 +707,7 @@
 
       background: var(--surface-btn);
       border: 1px solid var(--border-subtle);
-      box-shadow: 0 5px 16px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.035);
 
       transition:
         transform 0.32s var(--ease-spring),
@@ -719,8 +742,8 @@
       letter-spacing: 0.05em;
       text-transform: uppercase;
       color: var(--accent-ink);
-      background: rgba(249, 115, 22, 0.16);
-      border: 1px solid rgba(249, 115, 22, 0.34);
+      background: rgba(249, 115, 22, 0.12);
+      border: 1px solid rgba(249, 115, 22, 0.22);
     }
 
     .status-dot {
@@ -746,14 +769,14 @@
     }
 
     a.link-btn:hover {
-      transform: translateY(-2.5px);
+      transform: translateY(-2px);
       background: var(--surface-btn-hover);
-      border-color: rgba(249, 115, 22, 0.5);
-      box-shadow: 0 12px 24px rgba(234, 88, 12, 0.14);
+      border-color: rgba(249, 115, 22, 0.36);
+      box-shadow: 0 10px 22px rgba(234, 88, 12, 0.1);
     }
 
     a.link-btn:hover i.fa-brands {
-      transform: scale(1.08);
+      transform: scale(1.06);
       color: var(--accent-ink);
     }
 
@@ -767,10 +790,10 @@
       transition-duration: 0.1s;
     }
 
-    /* Coming Soon Buttons (Discord & TikTok) — clearly inactive */
+    /* Coming Soon Buttons (Discord & TikTok) — soft & clearly inactive */
     .link-btn--soon {
       cursor: pointer;
-      opacity: 0.68;
+      opacity: 0.62;
       background: var(--surface-soon);
       border-color: var(--border-soft);
       box-shadow: none;
@@ -778,7 +801,7 @@
 
     .link-btn--soon:hover {
       transform: none;
-      opacity: 0.82;
+      opacity: 0.76;
       background: var(--surface-soon-hover);
       border-color: var(--border-subtle);
       box-shadow: none;
@@ -824,7 +847,7 @@
       border-radius: 999px;
       transform: scale(0) translateZ(0);
       pointer-events: none;
-      background: radial-gradient(circle, rgba(249, 115, 22, 0.24) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(249, 115, 22, 0.18) 0%, transparent 70%);
       animation: rippleAnim 0.6s var(--ease-smooth) forwards;
     }
 
@@ -874,7 +897,7 @@
       background: var(--accent-warm);
     }
 
-    /* Super-Rounded Modal Backdrop & Dialog */
+    /* Soft Rounded Modal Backdrop & Dialog */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -907,8 +930,8 @@
       text-align: center;
       background: var(--modal-bg);
       color: var(--text-primary);
-      backdrop-filter: blur(22px) saturate(150%);
-      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      backdrop-filter: blur(22px) saturate(145%);
+      -webkit-backdrop-filter: blur(22px) saturate(145%);
       border: 1px solid var(--card-border);
       box-shadow: var(--card-shadow);
       transform: translateY(14px) scale(0.95);
@@ -1019,13 +1042,13 @@
       font-size: 1.06rem;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
       transition: transform 0.2s var(--ease-spring), background 0.2s ease, border-color 0.2s ease;
     }
 
     .key-btn:hover {
       background: var(--accent-warm);
-      border-color: rgba(249, 115, 22, 0.45);
+      border-color: rgba(249, 115, 22, 0.34);
     }
 
     .key-btn:active {
@@ -1061,7 +1084,7 @@
       text-transform: uppercase;
       color: var(--accent-ink);
       background: var(--accent-soft);
-      border: 1px solid rgba(249, 115, 22, 0.34);
+      border: 1px solid rgba(249, 115, 22, 0.24);
     }
 
     .stats-tabs {
@@ -1083,7 +1106,7 @@
 
     .stats-tab-btn.is-active {
       background: var(--accent-soft);
-      border-color: rgba(249, 115, 22, 0.5);
+      border-color: rgba(249, 115, 22, 0.36);
       color: var(--accent-ink);
     }
 
@@ -1247,7 +1270,7 @@
 
     .debug-mini-btn:hover {
       background: var(--accent-warm);
-      border-color: rgba(249, 115, 22, 0.45);
+      border-color: rgba(249, 115, 22, 0.34);
     }
 
     .modal-actions {
@@ -1270,7 +1293,7 @@
 
     .action-btn:hover {
       background: var(--accent-warm);
-      border-color: rgba(249, 115, 22, 0.45);
+      border-color: rgba(249, 115, 22, 0.34);
     }
 
     /* Privacy Policy Content */
@@ -1350,7 +1373,7 @@
     .chat-msg--user {
       align-self: flex-end;
       background: var(--accent-soft);
-      border: 1px solid rgba(249, 115, 22, 0.35);
+      border: 1px solid rgba(249, 115, 22, 0.24);
       color: var(--text-primary);
       font-weight: 500;
     }
@@ -1371,7 +1394,7 @@
     .chat-chip {
       padding: 7px 13px;
       border-radius: 999px;
-      border: 1px solid rgba(249, 115, 22, 0.36);
+      border: 1px solid rgba(249, 115, 22, 0.24);
       background: var(--accent-warm);
       color: var(--accent-ink);
       font-size: 0.75rem;
@@ -1404,7 +1427,7 @@
       width: 42px;
       height: 42px;
       border-radius: 999px;
-      border: 1px solid rgba(249, 115, 22, 0.45);
+      border: 1px solid rgba(249, 115, 22, 0.32);
       background: var(--accent-soft);
       color: var(--accent-ink);
       cursor: pointer;
@@ -1435,8 +1458,8 @@
       background: var(--toast-bg);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(249, 115, 22, 0.45);
-      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.24);
+      border: 1px solid rgba(249, 115, 22, 0.32);
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.16);
       opacity: 0;
       pointer-events: none;
       transform: translate(-50%, 16px) scale(0.94);
@@ -1488,13 +1511,13 @@
       }
 
       .orb-1 {
-        width: 440px;
-        height: 440px;
+        width: 540px;
+        height: 540px;
       }
 
       .orb-2 {
-        width: 460px;
-        height: 460px;
+        width: 560px;
+        height: 560px;
       }
     }
 
@@ -1518,6 +1541,7 @@
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
     <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
   </div>
 
   <main class="liquid-card" id="glassCard">
@@ -1742,7 +1766,7 @@
         <div class="chat-box">
           <div class="chat-messages" id="chatMessages" aria-live="polite">
             <div class="chat-msg chat-msg--bot">
-              Hey! I'm the <strong>Gossty Assistant</strong>. Ask for a full breakdown of Gossty, YouTube &amp; Twitch links, business inquiries, Joshua 1:9, or Early 2027 launches.
+              Hey! I'm the <strong>Gossty Assistant</strong>. Ask for a full breakdown of Gossty, when YouTube started, Twitch streams, business inquiries, Joshua 1:9, or Early 2027 launches.
             </div>
           </div>
 
@@ -2472,7 +2496,7 @@
           'hello', 'hi', 'hey', 'yo', 'sup', 'hiya', 'greetings', 'good morning',
           'good afternoon', 'good evening', 'good night', 'gm', 'what is up', 'whats up', "what's up"
         ],
-        reply: 'Hey there! Welcome to the <strong>Gossty</strong> hub. Ask me for a full breakdown of Gossty, when YouTube started, Twitch streams, business inquiries, Joshua 1:9, or upcoming Discord &amp; TikTok launches.'
+        reply: 'Hey there! Welcome to the <strong>Gossty</strong> hub. Ask me for a full breakdown of Gossty, when YouTube started, Twitch streams, business inquiries, Joshua 1:9, or Early 2027 launches.'
       },
       {
         phrases: [
@@ -2487,7 +2511,7 @@
           'gossty bio', 'summary', 'overview', 'profile', 'who is he', 'what does gossty do',
           'creator info', 'everything about gossty'
         ],
-        reply: '<strong>Gossty Full Breakdown:</strong><br>• <strong>Identity:</strong> Verified gaming &amp; content creator centered around <strong>Joshua 1:9</strong>.<br>• <strong>Live Platforms:</strong> <a href="https://youtube.com/@gosstyofficial" target="_blank" rel="noopener noreferrer">YouTube (@gosstyofficial)</a>, <a href="https://www.twitch.tv/gosstyofficial" target="_blank" rel="noopener noreferrer">Twitch (@gosstyofficial)</a>, and <a href="https://x.com/gosstyofficial" target="_blank" rel="noopener noreferrer">X (@gosstyofficial)</a>.<br>• <strong>Coming Soon (Early 2027):</strong> Discord and TikTok.<br>• <strong>Business:</strong> <a href="mailto:gosstybusiness@gmail.com">gosstybusiness@gmail.com</a>.'
+        reply: '<strong>Gossty Full Breakdown:</strong><br>• <strong>Identity:</strong> Verified creator centered around <strong>Joshua 1:9</strong>.<br>• <strong>Active Platforms:</strong> <a href="https://youtube.com/@gosstyofficial" target="_blank" rel="noopener noreferrer">YouTube (@gosstyofficial)</a>, <a href="https://www.twitch.tv/gosstyofficial" target="_blank" rel="noopener noreferrer">Twitch (@gosstyofficial)</a>, and <a href="https://x.com/gosstyofficial" target="_blank" rel="noopener noreferrer">X (@gosstyofficial)</a>.<br>• <strong>Coming Soon (Early 2027):</strong> Discord and TikTok.<br>• <strong>Business:</strong> <a href="mailto:gosstybusiness@gmail.com">gosstybusiness@gmail.com</a>.'
       },
       {
         phrases: [
@@ -2532,7 +2556,7 @@
       },
       {
         phrases: [
-          'dark mode', 'light mode', 'theme', 'switch theme', 'toggle theme', 'orange', 'darker'
+          'dark mode', 'light mode', 'theme', 'switch theme', 'toggle theme', 'orange', 'darker', 'soft', 'softer'
         ],
         reply: 'Use the top-right <strong>Theme Toggle</strong> button (moon/sun icon) to smoothly transition between Light mode and the deeper orange-accented Dark mode.'
       },
