@@ -42,6 +42,65 @@
       --tilt-y: 0deg;
       --glare-x: 50%;
       --glare-y: 15%;
+
+      /* Light theme tokens */
+      --bg-base: #f8fafc;
+      --bg-radial: radial-gradient(circle at 50% 30%, rgba(254, 243, 199, 0.34) 0%, #f8fafc 78%);
+      --dot-color: rgba(15, 23, 42, 0.04);
+      --edge-glow: rgba(245, 158, 11, 0.05);
+      --card-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.9) 60%, rgba(255, 251, 235, 0.94) 100%);
+      --card-border: rgba(15, 23, 42, 0.1);
+      --card-shadow: 0 20px 44px rgba(15, 23, 42, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --surface-btn: rgba(255, 255, 255, 0.96);
+      --surface-btn-hover: #fffbeb;
+      --surface-soon: rgba(248, 250, 252, 0.85);
+      --surface-soon-hover: rgba(248, 250, 252, 0.96);
+      --border-subtle: rgba(15, 23, 42, 0.11);
+      --border-soft: rgba(15, 23, 42, 0.08);
+      --modal-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 250, 252, 0.98) 100%);
+      --modal-backdrop: rgba(15, 23, 42, 0.34);
+      --inner-panel-bg: rgba(255, 255, 255, 0.92);
+      --accent-soft: #fef3c7;
+      --accent-warm: #fffbeb;
+      --accent-ink: #b45309;
+      --accent-strong: #d97706;
+      --toast-bg: rgba(255, 255, 255, 0.98);
+      --orb-1: radial-gradient(circle, rgba(234, 88, 12, 0.13), transparent 70%);
+      --orb-2: radial-gradient(circle, rgba(245, 158, 11, 0.13), transparent 70%);
+      --orb-3: radial-gradient(circle, rgba(250, 204, 21, 0.11), transparent 70%);
+    }
+
+    body.dark-mode {
+      --bg-base: #090d16;
+      --bg-radial: radial-gradient(circle at 50% 25%, rgba(245, 158, 11, 0.12) 0%, #090d16 76%);
+      --dot-color: rgba(248, 250, 252, 0.045);
+      --edge-glow: rgba(245, 158, 11, 0.08);
+      --card-bg: linear-gradient(160deg, rgba(19, 27, 43, 0.94) 0%, rgba(15, 23, 42, 0.9) 62%, rgba(28, 23, 14, 0.92) 100%);
+      --card-border: rgba(248, 250, 252, 0.11);
+      --card-shadow: 0 24px 54px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --surface-btn: rgba(26, 36, 56, 0.92);
+      --surface-btn-hover: rgba(42, 34, 18, 0.95);
+      --surface-soon: rgba(18, 25, 40, 0.72);
+      --surface-soon-hover: rgba(23, 32, 50, 0.85);
+      --border-subtle: rgba(248, 250, 252, 0.12);
+      --border-soft: rgba(248, 250, 252, 0.08);
+      --modal-bg: linear-gradient(160deg, rgba(18, 26, 42, 0.98) 0%, rgba(12, 18, 30, 0.99) 100%);
+      --modal-backdrop: rgba(2, 6, 15, 0.65);
+      --inner-panel-bg: rgba(22, 31, 49, 0.9);
+      --accent-soft: rgba(245, 158, 11, 0.2);
+      --accent-warm: rgba(245, 158, 11, 0.14);
+      --accent-ink: #fbbf24;
+      --accent-strong: #f59e0b;
+      --toast-bg: rgba(18, 26, 42, 0.98);
+      --orb-1: radial-gradient(circle, rgba(234, 88, 12, 0.18), transparent 70%);
+      --orb-2: radial-gradient(circle, rgba(245, 158, 11, 0.16), transparent 70%);
+      --orb-3: radial-gradient(circle, rgba(250, 204, 21, 0.12), transparent 70%);
     }
 
     * {
@@ -52,9 +111,9 @@
     }
 
     body {
-      background-color: #f8fafc;
-      background-image: radial-gradient(circle at 50% 30%, rgba(254, 243, 199, 0.32) 0%, #f8fafc 78%);
-      color: #0f172a;
+      background-color: var(--bg-base);
+      background-image: var(--bg-radial);
+      color: var(--text-primary);
       font-family: var(--font-modern);
       font-weight: 500;
       display: flex;
@@ -66,6 +125,7 @@
       position: relative;
       perspective: 1100px;
       -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     /* Subtle dot texture + soft edge glow */
@@ -76,8 +136,8 @@
       z-index: 0;
       pointer-events: none;
       background-image:
-        radial-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px),
-        radial-gradient(circle at 50% 50%, transparent 50%, rgba(245, 158, 11, 0.05) 100%);
+        radial-gradient(var(--dot-color) 1px, transparent 1px),
+        radial-gradient(circle at 50% 50%, transparent 50%, var(--edge-glow) 100%);
       background-size: 28px 28px, 100% 100%;
     }
 
@@ -123,7 +183,7 @@
     .orb-1 {
       width: 340px;
       height: 340px;
-      background: radial-gradient(circle, rgba(234, 88, 12, 0.13), transparent 70%);
+      background: var(--orb-1);
       top: 4%;
       left: 5%;
       animation: orbitOrange 16s ease-in-out infinite;
@@ -132,7 +192,7 @@
     .orb-2 {
       width: 360px;
       height: 360px;
-      background: radial-gradient(circle, rgba(245, 158, 11, 0.13), transparent 70%);
+      background: var(--orb-2);
       bottom: 4%;
       right: 4%;
       animation: orbitAmber 19s ease-in-out infinite;
@@ -141,7 +201,7 @@
     .orb-3 {
       width: 260px;
       height: 260px;
-      background: radial-gradient(circle, rgba(250, 204, 21, 0.11), transparent 70%);
+      background: var(--orb-3);
       top: 46%;
       left: 50%;
       animation: orbitGold 15s ease-in-out infinite;
@@ -180,25 +240,19 @@
       contain: layout style paint;
       will-change: transform, opacity;
 
-      background: linear-gradient(
-        160deg,
-        rgba(255, 255, 255, 0.96) 0%,
-        rgba(255, 255, 255, 0.9) 60%,
-        rgba(255, 251, 235, 0.94) 100%
-      );
+      background: var(--card-bg);
       backdrop-filter: blur(20px) saturate(150%);
       -webkit-backdrop-filter: blur(20px) saturate(150%);
 
-      border: 1px solid rgba(15, 23, 42, 0.1);
-      box-shadow:
-        0 20px 44px rgba(15, 23, 42, 0.09),
-        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--card-shadow);
 
       transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
       transition:
         transform 0.45s var(--ease-smooth),
         border-color 0.25s ease,
-        box-shadow 0.25s ease;
+        box-shadow 0.25s ease,
+        background 0.25s ease;
       animation: cardPop 0.85s var(--ease-pop) both;
     }
 
@@ -216,7 +270,7 @@
       pointer-events: none;
       background: radial-gradient(
         340px circle at var(--glare-x) var(--glare-y),
-        rgba(255, 255, 255, 0.55),
+        rgba(255, 255, 255, 0.28),
         rgba(251, 191, 36, 0.05) 45%,
         transparent 72%
       );
@@ -237,11 +291,11 @@
     a:focus-visible,
     input:focus-visible,
     [tabindex]:focus-visible {
-      outline: 2px solid #d97706;
+      outline: 2px solid var(--accent-strong);
       outline-offset: 3px;
     }
 
-    /* Top-right utility stack: Sound Toggle -> Share Link -> Analytics Lock */
+    /* Top-right utility stack: Theme Toggle -> Sound Toggle -> Share Link -> Analytics Lock */
     .top-utility-stack {
       position: absolute;
       top: 22px;
@@ -249,24 +303,24 @@
       z-index: 3;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
       opacity: 0;
       animation: itemPop 0.6s var(--ease-pop) 0.18s forwards;
     }
 
     .util-circle-btn {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 999px;
-      border: 1px solid rgba(15, 23, 42, 0.12);
-      background: rgba(255, 255, 255, 0.92);
-      color: #334155;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-btn);
+      color: var(--text-secondary);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      font-size: 0.86rem;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+      font-size: 0.84rem;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
       transition:
         transform 0.3s var(--ease-spring),
         background 0.2s ease,
@@ -276,9 +330,9 @@
 
     .util-circle-btn:hover {
       transform: scale(1.06);
-      background: #fffbeb;
-      border-color: rgba(217, 119, 6, 0.4);
-      color: #b45309;
+      background: var(--surface-btn-hover);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: var(--accent-ink);
     }
 
     .util-circle-btn:active {
@@ -286,13 +340,13 @@
     }
 
     .util-circle-btn.is-muted {
-      color: #94a3b8;
+      color: var(--text-muted);
     }
 
     .util-circle-btn.is-unlocked {
-      color: #b45309;
-      border-color: rgba(217, 119, 6, 0.4);
-      background: #fffbeb;
+      color: var(--accent-ink);
+      border-color: rgba(245, 158, 11, 0.45);
+      background: var(--accent-warm);
     }
 
     .stagger {
@@ -329,7 +383,7 @@
       padding: 4px;
       border-radius: 999px;
       background: linear-gradient(135deg, var(--amber), var(--gold));
-      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.11);
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.14);
       transition: transform 0.35s var(--ease-spring);
     }
 
@@ -343,7 +397,7 @@
       border-radius: 999px;
       object-fit: cover;
       display: block;
-      background: #f1f5f9;
+      background: var(--inner-panel-bg);
     }
 
     .avatar-fallback {
@@ -355,8 +409,8 @@
       justify-content: center;
       font-size: 2rem;
       font-weight: 800;
-      color: #b45309;
-      background: #fef3c7;
+      color: var(--accent-ink);
+      background: var(--accent-soft);
     }
 
     .avatar-wrap.is-fallback .avatar {
@@ -380,7 +434,7 @@
       font-weight: 800;
       letter-spacing: -0.025em;
       line-height: 1.2;
-      color: #0f172a;
+      color: var(--text-primary);
     }
 
     .trust-icons {
@@ -390,17 +444,17 @@
     }
 
     .badge {
-      color: #d97706;
+      color: var(--accent-strong);
       font-size: 1.02rem;
     }
 
     .shield-badge {
-      color: #ea580c;
+      color: var(--orange);
       font-size: 1rem;
     }
 
     .bio {
-      color: #475569;
+      color: var(--text-secondary);
       font-size: 0.9rem;
       font-weight: 500;
       letter-spacing: -0.005em;
@@ -412,16 +466,23 @@
       gap: 9px;
     }
 
+    .quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
     .email-pill {
       position: relative;
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 7px 18px;
+      padding: 7px 16px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.94);
-      border: 1px solid rgba(15, 23, 42, 0.11);
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+      background: var(--surface-btn);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
       transition:
         transform 0.3s var(--ease-spring),
         background 0.2s ease,
@@ -430,13 +491,13 @@
 
     .email-pill:hover {
       transform: translateY(-1px);
-      background: #fffbeb;
-      border-color: rgba(217, 119, 6, 0.38);
+      background: var(--surface-btn-hover);
+      border-color: rgba(245, 158, 11, 0.42);
     }
 
     .email-pill.is-copied {
-      background: #fef3c7;
-      border-color: #d97706;
+      background: var(--accent-soft);
+      border-color: var(--accent-strong);
       animation: emailCopiedPop 0.45s var(--ease-pop);
     }
 
@@ -449,20 +510,20 @@
     .copy-email-btn {
       background: none;
       border: none;
-      color: #b45309;
-      font-size: 0.83rem;
+      color: var(--accent-ink);
+      font-size: 0.81rem;
       font-weight: 600;
       letter-spacing: -0.01em;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       border-radius: 999px;
       transition: color 0.2s ease;
     }
 
     .copy-email-btn:hover {
-      color: #0f172a;
+      color: var(--text-primary);
     }
 
     .copy-email-btn i {
@@ -471,8 +532,39 @@
     }
 
     .email-pill.is-copied .copy-email-btn i {
-      color: #0f172a;
+      color: var(--text-primary);
       transform: scale(1.18);
+    }
+
+    .bot-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: var(--accent-warm);
+      border: 1px solid rgba(245, 158, 11, 0.36);
+      color: var(--accent-ink);
+      font-size: 0.81rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(245, 158, 11, 0.1);
+      transition:
+        transform 0.3s var(--ease-spring),
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+    }
+
+    .bot-pill-btn:hover {
+      transform: translateY(-1px);
+      background: var(--accent-soft);
+      border-color: rgba(245, 158, 11, 0.6);
+      color: var(--text-primary);
+    }
+
+    .bot-pill-btn:active {
+      transform: scale(0.96);
     }
 
     .links {
@@ -490,16 +582,16 @@
       padding: 14px 22px;
       border-radius: 999px;
       text-decoration: none;
-      color: #0f172a;
+      color: var(--text-primary);
       font-size: 0.94rem;
       font-weight: 600;
       letter-spacing: -0.01em;
       overflow: hidden;
       will-change: transform;
 
-      background: rgba(255, 255, 255, 0.96);
-      border: 1px solid rgba(15, 23, 42, 0.11);
-      box-shadow: 0 5px 14px rgba(15, 23, 42, 0.05);
+      background: var(--surface-btn);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 5px 14px rgba(15, 23, 42, 0.06);
 
       transition:
         transform 0.32s var(--ease-spring),
@@ -519,7 +611,7 @@
 
     .link-btn i.fa-brands {
       font-size: 1.15rem;
-      color: #0f172a;
+      color: var(--text-primary);
       transition: transform 0.3s var(--ease-spring), color 0.2s ease;
     }
 
@@ -533,16 +625,16 @@
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: #b45309;
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(217, 119, 6, 0.28);
+      color: var(--accent-ink);
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.3);
     }
 
     .status-dot {
       width: 6px;
       height: 6px;
       border-radius: 999px;
-      background: #d97706;
+      background: var(--accent-strong);
       animation: dotBlink 2.2s ease-in-out infinite;
     }
 
@@ -555,25 +647,25 @@
       position: relative;
       z-index: 1;
       font-size: 0.84rem;
-      color: #64748b;
+      color: var(--text-muted);
       transform: translate(0, 0);
       transition: transform 0.3s var(--ease-spring), color 0.2s ease;
     }
 
     a.link-btn:hover {
       transform: translateY(-2px);
-      background: #fffbeb;
-      border-color: rgba(217, 119, 6, 0.42);
-      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.08);
+      background: var(--surface-btn-hover);
+      border-color: rgba(245, 158, 11, 0.45);
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.1);
     }
 
     a.link-btn:hover i.fa-brands {
-      color: #b45309;
+      color: var(--accent-ink);
     }
 
     a.link-btn:hover .btn-arrow {
       transform: translate(2px, -2px);
-      color: #b45309;
+      color: var(--accent-ink);
     }
 
     a.link-btn:active {
@@ -585,21 +677,21 @@
     .link-btn--soon {
       cursor: pointer;
       opacity: 0.68;
-      background: rgba(248, 250, 252, 0.85);
-      border-color: rgba(15, 23, 42, 0.08);
+      background: var(--surface-soon);
+      border-color: var(--border-soft);
       box-shadow: none;
     }
 
     .link-btn--soon:hover {
       transform: none;
-      opacity: 0.78;
-      background: rgba(248, 250, 252, 0.95);
-      border-color: rgba(15, 23, 42, 0.14);
+      opacity: 0.8;
+      background: var(--surface-soon-hover);
+      border-color: var(--border-subtle);
       box-shadow: none;
     }
 
     .link-btn--soon.is-nudged {
-      border-color: rgba(217, 119, 6, 0.55);
+      border-color: rgba(245, 158, 11, 0.58);
       animation: soonNudge 0.36s var(--ease-snappy);
     }
 
@@ -624,13 +716,13 @@
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: #b45309;
+      color: var(--accent-ink);
     }
 
     .soon-sub {
       font-size: 0.68rem;
       font-weight: 500;
-      color: #64748b;
+      color: var(--text-muted);
     }
 
     .ripple {
@@ -652,11 +744,11 @@
     .site-footer {
       margin-top: 22px;
       padding-top: 16px;
-      border-top: 1px solid rgba(15, 23, 42, 0.09);
+      border-top: 1px solid var(--border-soft);
       font-size: 0.74rem;
       font-weight: 500;
       line-height: 1.48;
-      color: #64748b;
+      color: var(--text-muted);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -672,7 +764,7 @@
     .footer-link-btn {
       background: none;
       border: none;
-      color: #475569;
+      color: var(--text-secondary);
       font-size: 0.74rem;
       font-weight: 600;
       cursor: pointer;
@@ -684,8 +776,8 @@
     }
 
     .footer-link-btn:hover {
-      color: #b45309;
-      background: rgba(254, 243, 199, 0.55);
+      color: var(--accent-ink);
+      background: var(--accent-warm);
     }
 
     /* Super-Rounded Modal Backdrop & Dialog */
@@ -697,7 +789,7 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: rgba(15, 23, 42, 0.34);
+      background: var(--modal-backdrop);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       opacity: 0;
@@ -713,25 +805,20 @@
     .modal-glass {
       position: relative;
       width: 100%;
-      max-width: 396px;
-      max-height: 85vh;
+      max-width: 420px;
+      max-height: 88vh;
       overflow-y: auto;
-      border-radius: 48px;
-      padding: 28px 24px 26px;
+      border-radius: 44px;
+      padding: 26px 22px 24px;
       text-align: center;
-      background: linear-gradient(
-        160deg,
-        rgba(255, 255, 255, 0.98) 0%,
-        rgba(248, 250, 252, 0.98) 100%
-      );
+      background: var(--modal-bg);
+      color: var(--text-primary);
       backdrop-filter: blur(22px) saturate(150%);
       -webkit-backdrop-filter: blur(22px) saturate(150%);
-      border: 1px solid rgba(15, 23, 42, 0.12);
-      box-shadow:
-        0 24px 54px rgba(15, 23, 42, 0.18),
-        inset 0 1px 0 #ffffff;
+      border: 1px solid var(--card-border);
+      box-shadow: var(--card-shadow);
       transform: translateY(14px) scale(0.95);
-      transition: transform 0.36s var(--ease-pop);
+      transition: transform 0.36s var(--ease-pop), background 0.25s ease;
     }
 
     .modal-backdrop.is-open .modal-glass {
@@ -747,7 +834,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .modal-title {
@@ -756,20 +843,20 @@
       gap: 8px;
       font-size: 1rem;
       font-weight: 700;
-      color: #0f172a;
+      color: var(--text-primary);
     }
 
     .modal-title i {
-      color: #d97706;
+      color: var(--accent-strong);
     }
 
     .modal-close {
       width: 34px;
       height: 34px;
       border-radius: 999px;
-      border: 1px solid rgba(15, 23, 42, 0.12);
-      background: #f8fafc;
-      color: #475569;
+      border: 1px solid var(--border-subtle);
+      background: var(--inner-panel-bg);
+      color: var(--text-secondary);
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -778,15 +865,15 @@
     }
 
     .modal-close:hover {
-      background: #fef3c7;
-      color: #0f172a;
+      background: var(--accent-warm);
+      color: var(--text-primary);
       transform: scale(1.06);
     }
 
     .pin-subtitle {
       font-size: 0.84rem;
       font-weight: 500;
-      color: #475569;
+      color: var(--text-secondary);
       margin-bottom: 14px;
     }
 
@@ -801,14 +888,14 @@
       width: 12px;
       height: 12px;
       border-radius: 999px;
-      border: 1.5px solid #cbd5e1;
-      background: #ffffff;
+      border: 1.5px solid var(--text-muted);
+      background: var(--inner-panel-bg);
       transition: transform 0.22s var(--ease-spring), background 0.2s ease, border-color 0.2s ease;
     }
 
     .pin-dot.is-filled {
-      background: #d97706;
-      border-color: #b45309;
+      background: var(--accent-strong);
+      border-color: var(--accent-ink);
       transform: scale(1.12);
     }
 
@@ -816,7 +903,7 @@
       min-height: 18px;
       font-size: 0.8rem;
       font-weight: 600;
-      color: #dc2626;
+      color: #ef4444;
       margin-bottom: 10px;
     }
 
@@ -829,19 +916,19 @@
     .key-btn {
       padding: 13px 0;
       border-radius: 999px;
-      border: 1px solid rgba(15, 23, 42, 0.12);
-      background: #ffffff;
-      color: #0f172a;
+      border: 1px solid var(--border-subtle);
+      background: var(--inner-panel-bg);
+      color: var(--text-primary);
       font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
       transition: transform 0.2s var(--ease-spring), background 0.2s ease, border-color 0.2s ease;
     }
 
     .key-btn:hover {
-      background: #fffbeb;
-      border-color: rgba(217, 119, 6, 0.42);
+      background: var(--accent-warm);
+      border-color: rgba(245, 158, 11, 0.45);
     }
 
     .key-btn:active {
@@ -851,62 +938,110 @@
     .key-btn--util {
       font-size: 0.84rem;
       font-weight: 600;
-      color: #475569;
+      color: var(--text-secondary);
     }
 
-    /* Unlocked Analytics Dashboard */
+    /* Unlocked Analytics Dashboard & Debug Panel */
+    .stats-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
     .stats-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 14px;
+      padding: 5px 12px;
       border-radius: 999px;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: #b45309;
-      background: #fef3c7;
-      border: 1px solid rgba(217, 119, 6, 0.3);
-      margin-bottom: 14px;
+      color: var(--accent-ink);
+      background: var(--accent-soft);
+      border: 1px solid rgba(245, 158, 11, 0.32);
+    }
+
+    .stats-tabs {
+      display: inline-flex;
+      gap: 5px;
+    }
+
+    .stats-tab-btn {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--inner-panel-bg);
+      color: var(--text-secondary);
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .stats-tab-btn.is-active {
+      background: var(--accent-soft);
+      border-color: rgba(245, 158, 11, 0.48);
+      color: var(--accent-ink);
     }
 
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 9px;
+      margin-bottom: 12px;
       text-align: left;
     }
 
     .stat-card {
-      padding: 13px 16px;
-      border-radius: 28px;
-      background: #ffffff;
-      border: 1px solid rgba(15, 23, 42, 0.09);
+      padding: 12px 15px;
+      border-radius: 26px;
+      background: var(--inner-panel-bg);
+      border: 1px solid var(--border-soft);
     }
 
     .stat-label {
       display: block;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 600;
       letter-spacing: 0.05em;
       text-transform: uppercase;
-      color: #64748b;
-      margin-bottom: 4px;
+      color: var(--text-muted);
+      margin-bottom: 3px;
     }
 
     .stat-value {
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: 800;
-      color: #0f172a;
+      color: var(--text-primary);
+    }
+
+    .stat-sub {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .section-mini-title {
+      text-align: left;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin: 6px 0 7px;
     }
 
     .breakdown-list {
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      margin-bottom: 16px;
+      gap: 6px;
+      margin-bottom: 14px;
       text-align: left;
     }
 
@@ -914,21 +1049,102 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 18px;
+      gap: 8px;
+      padding: 9px 16px;
       border-radius: 999px;
-      background: #ffffff;
-      border: 1px solid rgba(15, 23, 42, 0.08);
-      font-size: 0.82rem;
+      background: var(--inner-panel-bg);
+      border: 1px solid var(--border-soft);
+      font-size: 0.8rem;
     }
 
     .breakdown-name {
-      color: #1e293b;
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .breakdown-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .breakdown-share {
+      font-size: 0.7rem;
+      color: var(--text-muted);
       font-weight: 600;
     }
 
     .breakdown-count {
-      color: #b45309;
+      color: var(--accent-ink);
+      font-weight: 800;
+    }
+
+    .debug-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .debug-kv-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 12px 14px;
+      border-radius: 26px;
+      background: var(--inner-panel-bg);
+      border: 1px solid var(--border-soft);
+      font-size: 0.76rem;
+    }
+
+    .debug-kv-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 3px 0;
+      border-bottom: 1px dashed var(--border-soft);
+    }
+
+    .debug-kv-row:last-child {
+      border-bottom: none;
+    }
+
+    .debug-key {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .debug-val {
+      color: var(--text-primary);
       font-weight: 700;
+      text-align: right;
+    }
+
+    .debug-tools {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .debug-mini-btn {
+      flex: 1;
+      min-width: 92px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--inner-panel-bg);
+      color: var(--text-primary);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .debug-mini-btn:hover {
+      background: var(--accent-warm);
+      border-color: rgba(245, 158, 11, 0.45);
     }
 
     .modal-actions {
@@ -940,9 +1156,9 @@
       flex: 1;
       padding: 11px 18px;
       border-radius: 999px;
-      border: 1px solid rgba(15, 23, 42, 0.14);
-      background: #ffffff;
-      color: #0f172a;
+      border: 1px solid var(--border-subtle);
+      background: var(--inner-panel-bg);
+      color: var(--text-primary);
       font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
@@ -950,8 +1166,8 @@
     }
 
     .action-btn:hover {
-      background: #fffbeb;
-      border-color: rgba(217, 119, 6, 0.42);
+      background: var(--accent-warm);
+      border-color: rgba(245, 158, 11, 0.45);
     }
 
     /* Privacy Policy Content */
@@ -959,7 +1175,7 @@
       text-align: left;
       font-size: 0.82rem;
       line-height: 1.55;
-      color: #334155;
+      color: var(--text-secondary);
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -969,20 +1185,128 @@
     .privacy-body > div {
       padding: 13px 18px;
       border-radius: 26px;
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px solid rgba(15, 23, 42, 0.08);
+      background: var(--inner-panel-bg);
+      border: 1px solid var(--border-soft);
     }
 
     .privacy-body h3 {
       font-size: 0.84rem;
       font-weight: 700;
-      color: #0f172a;
+      color: var(--text-primary);
       margin-bottom: 3px;
     }
 
     .privacy-body a {
-      color: #b45309;
+      color: var(--accent-ink);
       font-weight: 600;
+    }
+
+    /* Zero-API-Key Gossty Assistant Chat View */
+    .chat-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .chat-messages {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      max-height: 245px;
+      overflow-y: auto;
+      padding: 12px;
+      border-radius: 28px;
+      background: var(--inner-panel-bg);
+      border: 1px solid var(--border-soft);
+    }
+
+    .chat-msg {
+      max-width: 86%;
+      padding: 10px 14px;
+      border-radius: 20px;
+      font-size: 0.81rem;
+      line-height: 1.45;
+      word-wrap: break-word;
+    }
+
+    .chat-msg--bot {
+      align-self: flex-start;
+      background: var(--surface-soon);
+      border: 1px solid var(--border-soft);
+      color: var(--text-primary);
+    }
+
+    .chat-msg--user {
+      align-self: flex-end;
+      background: var(--accent-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .chat-msg a {
+      color: var(--accent-ink);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .chat-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chat-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 158, 11, 0.34);
+      background: var(--accent-warm);
+      color: var(--accent-ink);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s var(--ease-spring);
+    }
+
+    .chat-chip:hover {
+      background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+
+    .chat-form {
+      display: flex;
+      gap: 7px;
+    }
+
+    .chat-input {
+      flex: 1;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--inner-panel-bg);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+    }
+
+    .chat-send-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, transform 0.2s var(--ease-spring);
+    }
+
+    .chat-send-btn:hover {
+      background: var(--accent-warm);
+      transform: scale(1.05);
     }
 
     .toast {
@@ -997,12 +1321,12 @@
       border-radius: 999px;
       font-size: 0.84rem;
       font-weight: 600;
-      color: #0f172a;
-      background: rgba(255, 255, 255, 0.98);
+      color: var(--text-primary);
+      background: var(--toast-bg);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(217, 119, 6, 0.4);
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
       opacity: 0;
       pointer-events: none;
       transform: translate(-50%, 16px) scale(0.94);
@@ -1012,7 +1336,7 @@
     }
 
     .toast i {
-      color: #d97706;
+      color: var(--accent-strong);
     }
 
     .toast.is-visible {
@@ -1039,6 +1363,9 @@
 
   <main class="liquid-card" id="glassCard">
     <div class="top-utility-stack">
+      <button class="util-circle-btn" id="themeToggle" type="button" aria-label="Toggle light or dark mode" title="Toggle light/dark mode">
+        <i class="fa-solid fa-moon" id="themeIcon"></i>
+      </button>
       <button class="util-circle-btn" id="soundToggle" type="button" aria-label="Toggle sound effects" title="Toggle sound effects">
         <i class="fa-solid fa-volume-high" id="soundIcon"></i>
       </button>
@@ -1065,10 +1392,16 @@
 
     <div class="bio stagger stagger-3">
       <span>Joshua 1:9</span>
-      <div class="email-pill" id="emailPill">
-        <button class="copy-email-btn" id="copyEmailBtn" type="button" title="Copy business email" data-track="Email Copy">
-          <span id="copyEmailLabel">gosstybusiness@gmail.com</span>
-          <i class="fa-regular fa-copy" id="copyEmailIcon"></i>
+      <div class="quick-pills">
+        <div class="email-pill" id="emailPill">
+          <button class="copy-email-btn" id="copyEmailBtn" type="button" title="Copy business email" data-track="Email Copy">
+            <span id="copyEmailLabel">gosstybusiness@gmail.com</span>
+            <i class="fa-regular fa-copy" id="copyEmailIcon"></i>
+          </button>
+        </div>
+        <button class="bot-pill-btn" id="openBotBtn" type="button" title="Ask about Gossty" data-track="Ask Gossty">
+          <i class="fa-solid fa-sparkles"></i>
+          <span>Ask Gossty</span>
         </button>
       </div>
     </div>
@@ -1130,7 +1463,7 @@
     </footer>
   </main>
 
-  <!-- Combination Lock, Live Analytics & Privacy Policy Modal -->
+  <!-- Combination Lock, Live Analytics + Debug, Privacy Policy & Gossty Assistant Modal -->
   <div class="modal-backdrop" id="siteModal" aria-hidden="true">
     <div class="modal-glass" id="modalGlass" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
       <div class="modal-header">
@@ -1145,7 +1478,7 @@
 
       <!-- Locked Analytics View -->
       <div id="lockView" hidden>
-        <p class="pin-subtitle">Enter your 8-digit combination to view site analytics</p>
+        <p class="pin-subtitle">Enter your 8-digit combination to view site analytics &amp; debug</p>
         <div class="pin-dots" id="pinDots" aria-hidden="true"></div>
         <div class="pin-error" id="pinError" role="alert"></div>
         <div class="keypad" id="pinKeypad">
@@ -1166,33 +1499,55 @@
         </div>
       </div>
 
-      <!-- Unlocked Analytics View -->
+      <!-- Unlocked Analytics & Debug View -->
       <div id="statsView" hidden>
-        <div class="stats-badge">
-          <span class="status-dot"></span>
-          <span id="statsSourceLabel">Local Device Telemetry</span>
-        </div>
-
-        <div class="stats-grid">
-          <div class="stat-card">
-            <span class="stat-label">Page Views</span>
-            <span class="stat-value" id="statViews">0</span>
+        <div class="stats-top-bar">
+          <div class="stats-badge">
+            <span class="status-dot"></span>
+            <span id="statsSourceLabel">Local Device Telemetry</span>
           </div>
-          <div class="stat-card">
-            <span class="stat-label">Total Clicks</span>
-            <span class="stat-value" id="statClicks">0</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-label">Click Rate</span>
-            <span class="stat-value" id="statCtr">0%</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-label">Top Link</span>
-            <span class="stat-value" id="statTopLink" style="font-size: 0.96rem;">—</span>
+          <div class="stats-tabs" role="tablist">
+            <button class="stats-tab-btn is-active" id="tabOverviewBtn" type="button" role="tab" aria-selected="true">Analytics</button>
+            <button class="stats-tab-btn" id="tabDebugBtn" type="button" role="tab" aria-selected="false">Debug</button>
           </div>
         </div>
 
-        <div class="breakdown-list" id="breakdownList"></div>
+        <div id="statsOverviewPanel">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-label">Page Views</span>
+              <span class="stat-value" id="statViews">0</span>
+              <span class="stat-sub" id="statSessionViews">Session: 1</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Total Clicks</span>
+              <span class="stat-value" id="statClicks">0</span>
+              <span class="stat-sub" id="statSessionClicks">Session: 0</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Click Rate</span>
+              <span class="stat-value" id="statCtr">0%</span>
+              <span class="stat-sub" id="statAvgClicks">0.0 clicks/view</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Top Link</span>
+              <span class="stat-value" id="statTopLink" style="font-size: 0.94rem;">—</span>
+              <span class="stat-sub" id="statLastEvent">Last: None</span>
+            </div>
+          </div>
+
+          <div class="section-mini-title">Link &amp; Action Breakdown</div>
+          <div class="breakdown-list" id="breakdownList"></div>
+        </div>
+
+        <div id="statsDebugPanel" class="debug-panel" hidden>
+          <div class="debug-kv-list" id="debugKvList"></div>
+          <div class="debug-tools">
+            <button class="debug-mini-btn" id="debugSimClickBtn" type="button">+1 Test Click</button>
+            <button class="debug-mini-btn" id="debugCopyJsonBtn" type="button">Copy JSON</button>
+            <button class="debug-mini-btn" id="debugRefreshBtn" type="button">Refresh</button>
+          </div>
+        </div>
 
         <div class="modal-actions">
           <button class="action-btn" id="resetStatsBtn" type="button">Reset Local</button>
@@ -1223,6 +1578,31 @@
           <button class="action-btn" id="closePrivacyBtn" type="button">Back to Links</button>
         </div>
       </div>
+
+      <!-- Gossty-Only Assistant View (Zero API Key) -->
+      <div id="botView" hidden>
+        <div class="chat-box">
+          <div class="chat-messages" id="chatMessages" aria-live="polite">
+            <div class="chat-msg chat-msg--bot">
+              Hey! I'm the <strong>Gossty Assistant</strong>. Ask me anything about Gossty's YouTube, Twitch streams, X, business email, or upcoming socials.
+            </div>
+          </div>
+
+          <div class="chat-chips" id="chatChips">
+            <button class="chat-chip" type="button" data-q="Where can I watch Gossty?">Where to watch?</button>
+            <button class="chat-chip" type="button" data-q="What is Gossty's business email?">Business email</button>
+            <button class="chat-chip" type="button" data-q="When do Discord and TikTok launch?">Discord &amp; TikTok</button>
+            <button class="chat-chip" type="button" data-q="What does Joshua 1:9 mean on Gossty's bio?">Joshua 1:9</button>
+          </div>
+
+          <form class="chat-form" id="chatForm">
+            <input class="chat-input" id="chatInput" type="text" maxlength="160" placeholder="Ask about Gossty..." autocomplete="off" />
+            <button class="chat-send-btn" type="submit" aria-label="Send question">
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1232,12 +1612,15 @@
   </div>
 
   <script>
-    const ANALYTICS_PIN = '51489155';
+    const ANALYTICS_PIN = '00995577';
     const ANALYTICS_ENDPOINT = '';
+    const THEME_KEY = 'gossty_theme_v1';
 
     const card = document.getElementById('glassCard');
     const avatarWrap = document.getElementById('avatarWrap');
     const avatarImg = document.getElementById('avatarImg');
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
     const soundToggle = document.getElementById('soundToggle');
     const soundIcon = document.getElementById('soundIcon');
     const shareLinkBtn = document.getElementById('shareLinkBtn');
@@ -1256,6 +1639,40 @@
       avatarImg.addEventListener('error', () => {
         avatarWrap.classList.add('is-fallback');
       }, { once: true });
+    }
+
+    const applyTheme = (theme, playSound = false) => {
+      const isDark = theme === 'dark';
+      document.body.classList.toggle('dark-mode', isDark);
+      if (themeIcon) {
+        themeIcon.className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+      }
+      try {
+        localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+      } catch {}
+      if (playSound) {
+        SoundFX.playClick();
+      }
+    };
+
+    const getInitialTheme = () => {
+      try {
+        const saved = localStorage.getItem(THEME_KEY);
+        if (saved === 'dark' || saved === 'light') return saved;
+      } catch {}
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    };
+
+    applyTheme(getInitialTheme(), false);
+
+    if (themeToggle) {
+      themeToggle.addEventListener('pointerenter', () => SoundFX.playHover());
+      themeToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const nextTheme = document.body.classList.contains('dark-mode') ? 'light' : 'dark';
+        applyTheme(nextTheme, true);
+        showToast(nextTheme === 'dark' ? 'Dark mode enabled' : 'Light mode enabled');
+      });
     }
 
     const SoundFX = (() => {
@@ -1433,11 +1850,30 @@
         }
       };
 
-      return { playHover, playClick, playCopySuccess, playSoon, playLoadPop, unlockPendingPop, setEnabled, isEnabled: () => enabled };
+      const getCtxState = () => (ctx ? ctx.state : 'uninitialized');
+
+      return { playHover, playClick, playCopySuccess, playSoon, playLoadPop, unlockPendingPop, setEnabled, isEnabled: () => enabled, getCtxState };
     })();
 
     const STORAGE_KEY = 'gossty_analytics_v1';
-    const DEFAULT_ITEMS = ['YouTube', 'Twitch', 'X (Twitter)', 'Email Copy', 'Share Link', 'Discord (Soon)', 'TikTok (Soon)'];
+    const DEFAULT_ITEMS = ['YouTube', 'Twitch', 'X (Twitter)', 'Email Copy', 'Ask Gossty', 'Share Link', 'Discord (Soon)', 'TikTok (Soon)'];
+    const sessionMetrics = {
+      startedAt: Date.now(),
+      views: 0,
+      clicks: 0,
+      lastEvent: 'None'
+    };
+
+    const isStorageAvailable = () => {
+      try {
+        const probe = '__gossty_probe__';
+        localStorage.setItem(probe, '1');
+        localStorage.removeItem(probe);
+        return true;
+      } catch {
+        return false;
+      }
+    };
 
     const readStats = () => {
       try {
@@ -1446,11 +1882,13 @@
           return {
             views: Number(raw.views) || 0,
             clicks: Number(raw.clicks) || 0,
+            lastEvent: typeof raw.lastEvent === 'string' ? raw.lastEvent : 'None',
+            lastEventAt: typeof raw.lastEventAt === 'string' ? raw.lastEventAt : '—',
             breakdown: raw.breakdown && typeof raw.breakdown === 'object' ? raw.breakdown : {}
           };
         }
       } catch {}
-      return { views: 0, clicks: 0, breakdown: {} };
+      return { views: 0, clicks: 0, lastEvent: 'None', lastEventAt: '—', breakdown: {} };
     };
 
     const writeStats = (data) => {
@@ -1462,14 +1900,20 @@
     const recordView = () => {
       const data = readStats();
       data.views += 1;
+      sessionMetrics.views += 1;
       writeStats(data);
     };
 
     const recordClick = (label) => {
       if (!label) return;
       const data = readStats();
+      const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
       data.clicks += 1;
+      data.lastEvent = label;
+      data.lastEventAt = nowTime;
       data.breakdown[label] = (Number(data.breakdown[label]) || 0) + 1;
+      sessionMetrics.clicks += 1;
+      sessionMetrics.lastEvent = `${label} (${nowTime})`;
       writeStats(data);
     };
 
@@ -1618,6 +2062,7 @@
     const analyticsLockIcon = document.getElementById('analyticsLockIcon');
     const openPrivacyBtn = document.getElementById('openPrivacyBtn');
     const closePrivacyBtn = document.getElementById('closePrivacyBtn');
+    const openBotBtn = document.getElementById('openBotBtn');
     const siteModal = document.getElementById('siteModal');
     const modalGlass = document.getElementById('modalGlass');
     const modalCloseBtn = document.getElementById('modalCloseBtn');
@@ -1626,11 +2071,19 @@
     const lockView = document.getElementById('lockView');
     const statsView = document.getElementById('statsView');
     const privacyView = document.getElementById('privacyView');
+    const botView = document.getElementById('botView');
     const pinDotsContainer = document.getElementById('pinDots');
     const pinError = document.getElementById('pinError');
     const pinKeypad = document.getElementById('pinKeypad');
     const resetStatsBtn = document.getElementById('resetStatsBtn');
     const lockAnalyticsBtn = document.getElementById('lockAnalyticsBtn');
+    const tabOverviewBtn = document.getElementById('tabOverviewBtn');
+    const tabDebugBtn = document.getElementById('tabDebugBtn');
+    const statsOverviewPanel = document.getElementById('statsOverviewPanel');
+    const statsDebugPanel = document.getElementById('statsDebugPanel');
+    const debugSimClickBtn = document.getElementById('debugSimClickBtn');
+    const debugCopyJsonBtn = document.getElementById('debugCopyJsonBtn');
+    const debugRefreshBtn = document.getElementById('debugRefreshBtn');
 
     if (pinDotsContainer) {
       pinDotsContainer.innerHTML = Array.from({ length: ANALYTICS_PIN.length }, () => '<span class="pin-dot"></span>').join('');
@@ -1640,6 +2093,22 @@
     let enteredPin = '';
     let failedAttempts = 0;
     let lockedUntil = 0;
+    let activeStatsTab = 'overview';
+
+    const setStatsTab = (tab) => {
+      activeStatsTab = tab === 'debug' ? 'debug' : 'overview';
+      const isDebug = activeStatsTab === 'debug';
+      if (tabOverviewBtn) {
+        tabOverviewBtn.classList.toggle('is-active', !isDebug);
+        tabOverviewBtn.setAttribute('aria-selected', String(!isDebug));
+      }
+      if (tabDebugBtn) {
+        tabDebugBtn.classList.toggle('is-active', isDebug);
+        tabDebugBtn.setAttribute('aria-selected', String(isDebug));
+      }
+      if (statsOverviewPanel) statsOverviewPanel.hidden = isDebug;
+      if (statsDebugPanel) statsDebugPanel.hidden = !isDebug;
+    };
 
     const syncTriggerIcon = () => {
       const unlocked = sessionStorage.getItem('gossty_analytics_unlocked') === '1';
@@ -1651,6 +2120,29 @@
       pinDots.forEach((dot, idx) => {
         dot.classList.toggle('is-filled', idx < enteredPin.length);
       });
+    };
+
+    const renderDebugPanel = (data) => {
+      const debugKvList = document.getElementById('debugKvList');
+      if (!debugKvList) return;
+      const elapsedSec = Math.max(1, Math.round((Date.now() - sessionMetrics.startedAt) / 1000));
+      const modeLabel = document.body.classList.contains('dark-mode') ? 'Dark' : 'Light';
+      const rows = [
+        ['Theme Mode', modeLabel],
+        ['Sound FX', SoundFX.isEnabled() ? `Enabled (${SoundFX.getCtxState()})` : 'Muted'],
+        ['LocalStorage', isStorageAvailable() ? 'Available' : 'Blocked/Unavailable'],
+        ['Endpoint Mode', ANALYTICS_ENDPOINT ? 'Remote + Local' : 'Local Only'],
+        ['Session Uptime', `${elapsedSec}s`],
+        ['Last Event', data.lastEvent && data.lastEvent !== 'None' ? `${data.lastEvent} @ ${data.lastEventAt}` : 'None'],
+        ['Pointer / Motion', `${isTouchDevice ? 'Coarse/Touch' : 'Fine/Pointer'} • ${prefersReducedMotion ? 'Reduced' : 'Full'}`],
+        ['Viewport', `${window.innerWidth} × ${window.innerHeight} (${window.devicePixelRatio || 1}x)`]
+      ];
+      debugKvList.innerHTML = rows.map(([k, v]) => `
+        <div class="debug-kv-row">
+          <span class="debug-key">${k}</span>
+          <span class="debug-val">${v}</span>
+        </div>
+      `).join('');
     };
 
     const renderAnalyticsDashboard = async () => {
@@ -1665,6 +2157,8 @@
             data = {
               views: Number(remote.views) || 0,
               clicks: Number(remote.clicks) || 0,
+              lastEvent: remote.lastEvent || data.lastEvent,
+              lastEventAt: remote.lastEventAt || data.lastEventAt,
               breakdown: remote.breakdown || {}
             };
             if (sourceLabel) sourceLabel.textContent = 'Live Edge Analytics';
@@ -1673,37 +2167,58 @@
           if (sourceLabel) sourceLabel.textContent = 'Local Device Fallback';
         }
       } else if (sourceLabel) {
-        sourceLabel.textContent = 'Live Device Analytics';
+        sourceLabel.textContent = 'Local Device Telemetry';
       }
 
       document.getElementById('statViews').textContent = data.views.toLocaleString();
       document.getElementById('statClicks').textContent = data.clicks.toLocaleString();
+      document.getElementById('statSessionViews').textContent = `Session: ${sessionMetrics.views}`;
+      document.getElementById('statSessionClicks').textContent = `Session: ${sessionMetrics.clicks}`;
+
       const ctr = data.views > 0 ? Math.round((data.clicks / data.views) * 100) : 0;
+      const avg = data.views > 0 ? (data.clicks / data.views).toFixed(2) : '0.00';
       document.getElementById('statCtr').textContent = `${ctr}%`;
+      document.getElementById('statAvgClicks').textContent = `${avg} clicks/view`;
 
       const entries = DEFAULT_ITEMS.map((name) => [name, Number(data.breakdown[name]) || 0])
         .sort((a, b) => b[1] - a[1]);
 
       const topEntry = entries.find((item) => item[1] > 0);
       document.getElementById('statTopLink').textContent = topEntry ? topEntry[0] : '—';
+      document.getElementById('statLastEvent').textContent = `Last: ${data.lastEvent || 'None'}`;
 
       const breakdownList = document.getElementById('breakdownList');
-      breakdownList.innerHTML = entries.map(([name, count]) => `
-        <div class="breakdown-row">
-          <span class="breakdown-name">${name}</span>
-          <span class="breakdown-count">${count}</span>
-        </div>
-      `).join('');
+      breakdownList.innerHTML = entries.map(([name, count]) => {
+        const share = data.clicks > 0 ? Math.round((count / data.clicks) * 100) : 0;
+        return `
+          <div class="breakdown-row">
+            <span class="breakdown-name">${name}</span>
+            <span class="breakdown-meta">
+              <span class="breakdown-share">${share}%</span>
+              <span class="breakdown-count">${count}</span>
+            </span>
+          </div>
+        `;
+      }).join('');
+
+      renderDebugPanel(data);
+    };
+
+    const hideAllModalViews = () => {
+      lockView.hidden = true;
+      statsView.hidden = true;
+      privacyView.hidden = true;
+      botView.hidden = true;
     };
 
     const showUnlockedView = () => {
       sessionStorage.setItem('gossty_analytics_unlocked', '1');
       syncTriggerIcon();
       if (modalTitleIcon) modalTitleIcon.className = 'fa-solid fa-chart-simple';
-      if (modalTitleText) modalTitleText.textContent = 'Live Analytics';
-      lockView.hidden = true;
-      privacyView.hidden = true;
+      if (modalTitleText) modalTitleText.textContent = 'Analytics & Debug';
+      hideAllModalViews();
       statsView.hidden = false;
+      setStatsTab(activeStatsTab);
       renderAnalyticsDashboard();
     };
 
@@ -1713,17 +2228,24 @@
       if (pinError) pinError.textContent = '';
       if (modalTitleIcon) modalTitleIcon.className = 'fa-solid fa-shield-halved';
       if (modalTitleText) modalTitleText.textContent = 'Owner Access';
-      statsView.hidden = true;
-      privacyView.hidden = true;
+      hideAllModalViews();
       lockView.hidden = false;
     };
 
     const showPrivacyView = () => {
       if (modalTitleIcon) modalTitleIcon.className = 'fa-solid fa-user-shield';
       if (modalTitleText) modalTitleText.textContent = 'Privacy Policy';
-      lockView.hidden = true;
-      statsView.hidden = true;
+      hideAllModalViews();
       privacyView.hidden = false;
+    };
+
+    const showBotView = () => {
+      if (modalTitleIcon) modalTitleIcon.className = 'fa-solid fa-sparkles';
+      if (modalTitleText) modalTitleText.textContent = 'Gossty Assistant';
+      hideAllModalViews();
+      botView.hidden = false;
+      const input = document.getElementById('chatInput');
+      if (input) setTimeout(() => input.focus(), 60);
     };
 
     const openModalWithMode = (mode) => {
@@ -1733,6 +2255,8 @@
       siteModal.setAttribute('aria-hidden', 'false');
       if (mode === 'privacy') {
         showPrivacyView();
+      } else if (mode === 'bot') {
+        showBotView();
       } else if (sessionStorage.getItem('gossty_analytics_unlocked') === '1') {
         showUnlockedView();
       } else {
@@ -1745,6 +2269,105 @@
       siteModal.classList.remove('is-open');
       siteModal.setAttribute('aria-hidden', 'true');
     };
+
+    /* Zero-API-Key Gossty-Only Assistant */
+    const chatMessages = document.getElementById('chatMessages');
+    const chatForm = document.getElementById('chatForm');
+    const chatInput = document.getElementById('chatInput');
+    const chatChips = document.getElementById('chatChips');
+
+    const getGosstyReply = (rawText) => {
+      const q = rawText.toLowerCase().trim();
+
+      const gosstyTopics = [
+        {
+          keys: ['youtube', 'video', 'videos', 'upload', 'uploads', 'channel', 'subscribe'],
+          reply: 'You can watch Gossty\'s uploads on YouTube at <a href="https://youtube.com/@gosstyofficial" target="_blank" rel="noopener noreferrer">@gosstyofficial</a>.'
+        },
+        {
+          keys: ['twitch', 'stream', 'streams', 'streaming', 'live', 'watch'],
+          reply: 'Gossty streams on Twitch at <a href="https://www.twitch.tv/gosstyofficial" target="_blank" rel="noopener noreferrer">twitch.tv/gosstyofficial</a> and posts videos on <a href="https://youtube.com/@gosstyofficial" target="_blank" rel="noopener noreferrer">YouTube</a>.'
+        },
+        {
+          keys: ['twitter', 'x ', 'tweet', 'post', 'posts'],
+          reply: 'Follow Gossty on X (Twitter) at <a href="https://x.com/gosstyofficial" target="_blank" rel="noopener noreferrer">@gosstyofficial</a> for updates.'
+        },
+        {
+          keys: ['discord', 'tiktok', 'coming soon', '2027', 'server'],
+          reply: 'Gossty\'s <strong>Discord</strong> and <strong>TikTok</strong> are both scheduled to launch in <strong>Early 2027</strong>.'
+        },
+        {
+          keys: ['email', 'business', 'sponsor', 'sponsorship', 'collab', 'contact', 'inquiry', 'inquiries', 'work'],
+          reply: 'For sponsorships, collabs, or business inquiries, reach out to <a href="mailto:gosstybusiness@gmail.com">gosstybusiness@gmail.com</a> (or tap the email pill on the main card to copy it).'
+        },
+        {
+          keys: ['joshua', '1:9', 'verse', 'bio', 'motto'],
+          reply: '<strong>Joshua 1:9</strong> is featured in Gossty\'s bio—a reminder to be strong and courageous.'
+        },
+        {
+          keys: ['creator code', 'support a creator', 'fortnite', 'code', 'island', 'map'],
+          reply: 'Gossty doesn\'t have a public Fortnite Support-A-Creator code or island code listed on this page yet. Follow <a href="https://x.com/gosstyofficial" target="_blank" rel="noopener noreferrer">@gosstyofficial</a> or <a href="https://www.twitch.tv/gosstyofficial" target="_blank" rel="noopener noreferrer">Twitch</a> for future updates!'
+        },
+        {
+          keys: ['social', 'socials', 'link', 'links', 'all', 'who', 'gossty', 'about', 'hello', 'hi', 'hey'],
+          reply: 'Gossty is a gaming creator! Right now you can connect on <a href="https://youtube.com/@gosstyofficial" target="_blank" rel="noopener noreferrer">YouTube</a>, <a href="https://www.twitch.tv/gosstyofficial" target="_blank" rel="noopener noreferrer">Twitch</a>, and <a href="https://x.com/gosstyofficial" target="_blank" rel="noopener noreferrer">X (@gosstyofficial)</a>, or email <a href="mailto:gosstybusiness@gmail.com">gosstybusiness@gmail.com</a>.'
+        }
+      ];
+
+      for (const topic of gosstyTopics) {
+        if (topic.keys.some((k) => q.includes(k))) {
+          return topic.reply;
+        }
+      }
+
+      return 'I can only answer questions about <strong>Gossty</strong>—such as YouTube, Twitch streams, X, <a href="mailto:gosstybusiness@gmail.com">gosstybusiness@gmail.com</a>, Joshua 1:9, or the Early 2027 Discord &amp; TikTok launch.';
+    };
+
+    const appendChatMessage = (text, sender = 'bot', isHtml = false) => {
+      if (!chatMessages) return;
+      const div = document.createElement('div');
+      div.className = `chat-msg chat-msg--${sender}`;
+      if (isHtml) {
+        div.innerHTML = text;
+      } else {
+        div.textContent = text;
+      }
+      chatMessages.appendChild(div);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    };
+
+    const submitBotQuestion = (question) => {
+      const trimmed = question.trim();
+      if (!trimmed) return;
+      SoundFX.playClick();
+      appendChatMessage(trimmed, 'user', false);
+      const reply = getGosstyReply(trimmed);
+      setTimeout(() => {
+        appendChatMessage(reply, 'bot', true);
+      }, 140);
+    };
+
+    if (openBotBtn) {
+      openBotBtn.addEventListener('pointerenter', () => SoundFX.playHover());
+      openBotBtn.addEventListener('click', () => openModalWithMode('bot'));
+    }
+
+    if (chatChips) {
+      chatChips.addEventListener('click', (e) => {
+        const chip = e.target.closest('button');
+        if (!chip || !chip.dataset.q) return;
+        submitBotQuestion(chip.dataset.q);
+      });
+    }
+
+    if (chatForm && chatInput) {
+      chatForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const value = chatInput.value;
+        chatInput.value = '';
+        submitBotQuestion(value);
+      });
+    }
 
     const handleDigitInput = (digit) => {
       const now = Date.now();
@@ -1850,9 +2473,56 @@
       }
     });
 
+    if (tabOverviewBtn) {
+      tabOverviewBtn.addEventListener('click', () => {
+        setStatsTab('overview');
+        renderAnalyticsDashboard();
+      });
+    }
+
+    if (tabDebugBtn) {
+      tabDebugBtn.addEventListener('click', () => {
+        setStatsTab('debug');
+        renderAnalyticsDashboard();
+      });
+    }
+
+    if (debugSimClickBtn) {
+      debugSimClickBtn.addEventListener('click', () => {
+        recordClick('YouTube');
+        SoundFX.playClick();
+        renderAnalyticsDashboard();
+        showToast('Simulated +1 YouTube click');
+      });
+    }
+
+    if (debugCopyJsonBtn) {
+      debugCopyJsonBtn.addEventListener('click', async () => {
+        const payload = JSON.stringify({
+          stats: readStats(),
+          session: sessionMetrics,
+          theme: document.body.classList.contains('dark-mode') ? 'dark' : 'light',
+          audioContext: SoundFX.getCtxState(),
+          viewport: `${window.innerWidth}x${window.innerHeight}`
+        }, null, 2);
+        await copyTextFallback(payload);
+        SoundFX.playCopySuccess();
+        showToast('Copied debug JSON snapshot');
+      });
+    }
+
+    if (debugRefreshBtn) {
+      debugRefreshBtn.addEventListener('click', () => {
+        SoundFX.playClick();
+        renderAnalyticsDashboard();
+        showToast('Telemetry refreshed');
+      });
+    }
+
     if (resetStatsBtn) {
       resetStatsBtn.addEventListener('click', () => {
-        writeStats({ views: 1, clicks: 0, breakdown: {} });
+        writeStats({ views: 1, clicks: 0, lastEvent: 'Reset', lastEventAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }), breakdown: {} });
+        sessionMetrics.clicks = 0;
         renderAnalyticsDashboard();
         showToast('Local analytics reset');
       });
@@ -1941,4 +2611,3 @@
 
 </body>
 </html>
-
