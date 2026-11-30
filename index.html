@@ -19,6 +19,11 @@
   <meta name="twitter:description" content="Joshua 1:9 • Watch my latest video, catch live streams, and connect across all socials." />
   <meta name="twitter:image" content="https://i.postimg.cc/tgbRvM35/IMG-1487.jpg" />
 
+  <!-- Browser Tab & Mobile Bookmark Icons -->
+  <link rel="icon" type="image/jpeg" href="https://i.postimg.cc/tgbRvM35/IMG-1487.jpg" />
+  <link rel="shortcut icon" href="https://i.postimg.cc/tgbRvM35/IMG-1487.jpg" />
+  <link rel="apple-touch-icon" href="https://i.postimg.cc/tgbRvM35/IMG-1487.jpg" />
+
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -236,7 +241,7 @@
       outline-offset: 3px;
     }
 
-    /* Top-right utility buttons: Sound Toggle + Share Link directly under it */
+    /* Top-right utility stack: Sound Toggle -> Share Link -> Analytics Lock */
     .top-utility-stack {
       position: absolute;
       top: 18px;
@@ -284,6 +289,12 @@
 
     .util-circle-btn.is-muted {
       color: #94a3b8;
+    }
+
+    .util-circle-btn.is-unlocked {
+      color: #b45309;
+      border-color: rgba(217, 119, 6, 0.45);
+      background: #fffbeb;
     }
 
     .stagger {
@@ -726,41 +737,30 @@
       gap: 10px;
     }
 
-    /* Subtle Owner Analytics Lock Button */
-    .analytics-trigger {
+    .footer-links {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 11px;
-      border-radius: 999px;
-      border: 1px solid rgba(15, 23, 42, 0.12);
-      background: rgba(255, 255, 255, 0.85);
+      gap: 12px;
+    }
+
+    .footer-link-btn {
+      background: none;
+      border: none;
       color: #475569;
       font-family: inherit;
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       font-weight: 600;
-      letter-spacing: 0.04em;
       cursor: pointer;
-      transition:
-        transform 0.32s var(--ease-spring),
-        color 0.22s ease,
-        border-color 0.22s ease,
-        background 0.22s ease;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 0.2s ease;
     }
 
-    .analytics-trigger:hover {
-      transform: translateY(-1px);
+    .footer-link-btn:hover {
       color: #b45309;
-      border-color: rgba(217, 119, 6, 0.42);
-      background: #fffbeb;
     }
 
-    .analytics-trigger.is-unlocked {
-      color: #b45309;
-      border-color: rgba(217, 119, 6, 0.4);
-    }
-
-    /* Liquid Glass Analytics Modal */
+    /* Liquid Glass Modal Backdrop & Dialog */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -785,7 +785,9 @@
     .modal-glass {
       position: relative;
       width: 100%;
-      max-width: 370px;
+      max-width: 380px;
+      max-height: 85vh;
+      overflow-y: auto;
       border-radius: 30px;
       padding: 24px 20px 20px;
       text-align: center;
@@ -1024,6 +1026,30 @@
       border-color: rgba(217, 119, 6, 0.45);
     }
 
+    /* Privacy Policy Content */
+    .privacy-body {
+      text-align: left;
+      font-size: 0.8rem;
+      line-height: 1.55;
+      color: #334155;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .privacy-body h3 {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 2px;
+    }
+
+    .privacy-body a {
+      color: #b45309;
+      font-weight: 600;
+    }
+
     .toast {
       position: fixed;
       bottom: 24px;
@@ -1085,6 +1111,9 @@
       </button>
       <button class="util-circle-btn" id="shareLinkBtn" type="button" aria-label="Share page link" title="Share link" data-track="Share Link">
         <i class="fa-solid fa-arrow-up-from-bracket" id="shareLinkIcon"></i>
+      </button>
+      <button class="util-circle-btn" id="analyticsTrigger" type="button" aria-label="Open owner analytics" title="Analytics">
+        <i class="fa-solid fa-lock" id="analyticsLockIcon"></i>
       </button>
     </div>
 
@@ -1162,19 +1191,18 @@
 
     <footer class="site-footer stagger stagger-9">
       <span>Site is currently in development. More features may be added at a later date</span>
-      <button class="analytics-trigger" id="analyticsTrigger" type="button" aria-label="Open owner analytics">
-        <i class="fa-solid fa-lock" id="analyticsLockIcon"></i>
-        <span>Analytics</span>
-      </button>
+      <div class="footer-links">
+        <button class="footer-link-btn" id="openPrivacyBtn" type="button">Privacy Policy</button>
+      </div>
     </footer>
   </main>
 
-  <!-- Combination Lock & Live Analytics Modal -->
-  <div class="modal-backdrop" id="analyticsModal" aria-hidden="true">
+  <!-- Combination Lock, Live Analytics & Privacy Policy Modal -->
+  <div class="modal-backdrop" id="siteModal" aria-hidden="true">
     <div class="modal-glass" id="modalGlass" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
       <div class="modal-header">
         <div class="modal-title" id="modalHeading">
-          <i class="fa-solid fa-shield-halved"></i>
+          <i class="fa-solid fa-shield-halved" id="modalTitleIcon"></i>
           <span id="modalTitleText">Owner Access</span>
         </div>
         <button class="modal-close" id="modalCloseBtn" type="button" aria-label="Close modal">
@@ -1182,8 +1210,8 @@
         </button>
       </div>
 
-      <!-- Locked View -->
-      <div id="lockView">
+      <!-- Locked Analytics View -->
+      <div id="lockView" hidden>
         <p class="pin-subtitle">Enter your 8-digit combination to view site analytics</p>
         <div class="pin-dots" id="pinDots" aria-hidden="true"></div>
         <div class="pin-error" id="pinError" role="alert"></div>
@@ -1238,6 +1266,28 @@
           <button class="action-btn" id="lockAnalyticsBtn" type="button">
             <i class="fa-solid fa-lock"></i> Lock
           </button>
+        </div>
+      </div>
+
+      <!-- Privacy Policy View -->
+      <div id="privacyView" hidden>
+        <div class="privacy-body">
+          <p><strong>Last updated:</strong> November 2026</p>
+          <div>
+            <h3>1. Information We Collect</h3>
+            <p>This link page does not use advertising trackers or sell personal data. Basic view and button-click counts are stored locally in your browser's storage (`localStorage`) unless an external analytics endpoint is configured.</p>
+          </div>
+          <div>
+            <h3>2. External Links &amp; Media</h3>
+            <p>Clicking links to YouTube, Twitch, X, or external assets (such as profile images or fonts) takes you to third-party services governed by their own privacy policies.</p>
+          </div>
+          <div>
+            <h3>3. Business Inquiries</h3>
+            <p>If you reach out via <a href="mailto:gosstybusiness@gmail.com">gosstybusiness@gmail.com</a>, your email is only used to respond to your inquiry.</p>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="action-btn" id="closePrivacyBtn" type="button">Back to Links</button>
         </div>
       </div>
     </div>
@@ -1633,15 +1683,19 @@
       });
     });
 
-    /* Combination Lock & Analytics Modal Logic */
+    /* Combination Lock, Analytics & Privacy Modal Logic */
     const analyticsTrigger = document.getElementById('analyticsTrigger');
     const analyticsLockIcon = document.getElementById('analyticsLockIcon');
-    const analyticsModal = document.getElementById('analyticsModal');
+    const openPrivacyBtn = document.getElementById('openPrivacyBtn');
+    const closePrivacyBtn = document.getElementById('closePrivacyBtn');
+    const siteModal = document.getElementById('siteModal');
     const modalGlass = document.getElementById('modalGlass');
     const modalCloseBtn = document.getElementById('modalCloseBtn');
+    const modalTitleIcon = document.getElementById('modalTitleIcon');
     const modalTitleText = document.getElementById('modalTitleText');
     const lockView = document.getElementById('lockView');
     const statsView = document.getElementById('statsView');
+    const privacyView = document.getElementById('privacyView');
     const pinDotsContainer = document.getElementById('pinDots');
     const pinError = document.getElementById('pinError');
     const pinKeypad = document.getElementById('pinKeypad');
@@ -1715,8 +1769,10 @@
     const showUnlockedView = () => {
       sessionStorage.setItem('gossty_analytics_unlocked', '1');
       syncTriggerIcon();
+      if (modalTitleIcon) modalTitleIcon.className = 'fa-solid fa-chart-simple';
       if (modalTitleText) modalTitleText.textContent = 'Live Analytics';
       lockView.hidden = true;
+      privacyView.hidden = true;
       statsView.hidden = false;
       renderAnalyticsDashboard();
     };
@@ -1725,27 +1781,39 @@
       enteredPin = '';
       renderPinDots();
       if (pinError) pinError.textContent = '';
+      if (modalTitleIcon) modalTitleIcon.className = 'fa-solid fa-shield-halved';
       if (modalTitleText) modalTitleText.textContent = 'Owner Access';
       statsView.hidden = true;
+      privacyView.hidden = true;
       lockView.hidden = false;
     };
 
-    const openAnalyticsModal = () => {
-      if (!analyticsModal) return;
+    const showPrivacyView = () => {
+      if (modalTitleIcon) modalTitleIcon.className = 'fa-solid fa-user-shield';
+      if (modalTitleText) modalTitleText.textContent = 'Privacy Policy';
+      lockView.hidden = true;
+      statsView.hidden = true;
+      privacyView.hidden = false;
+    };
+
+    const openModalWithMode = (mode) => {
+      if (!siteModal) return;
       SoundFX.playClick();
-      analyticsModal.classList.add('is-open');
-      analyticsModal.setAttribute('aria-hidden', 'false');
-      if (sessionStorage.getItem('gossty_analytics_unlocked') === '1') {
+      siteModal.classList.add('is-open');
+      siteModal.setAttribute('aria-hidden', 'false');
+      if (mode === 'privacy') {
+        showPrivacyView();
+      } else if (sessionStorage.getItem('gossty_analytics_unlocked') === '1') {
         showUnlockedView();
       } else {
         showLockedView();
       }
     };
 
-    const closeAnalyticsModal = () => {
-      if (!analyticsModal) return;
-      analyticsModal.classList.remove('is-open');
-      analyticsModal.setAttribute('aria-hidden', 'true');
+    const closeModal = () => {
+      if (!siteModal) return;
+      siteModal.classList.remove('is-open');
+      siteModal.setAttribute('aria-hidden', 'true');
     };
 
     const handleDigitInput = (digit) => {
@@ -1790,17 +1858,33 @@
     };
 
     if (analyticsTrigger) {
-      analyticsTrigger.addEventListener('click', openAnalyticsModal);
+      analyticsTrigger.addEventListener('pointerenter', () => SoundFX.playHover());
+      analyticsTrigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openModalWithMode('analytics');
+      });
+    }
+
+    if (openPrivacyBtn) {
+      openPrivacyBtn.addEventListener('click', () => openModalWithMode('privacy'));
+    }
+
+    if (closePrivacyBtn) {
+      closePrivacyBtn.addEventListener('click', closeModal);
     }
 
     if (modalCloseBtn) {
-      modalCloseBtn.addEventListener('click', closeAnalyticsModal);
+      modalCloseBtn.addEventListener('click', closeModal);
     }
 
-    if (analyticsModal) {
-      analyticsModal.addEventListener('click', (e) => {
-        if (e.target === analyticsModal) closeAnalyticsModal();
+    if (siteModal) {
+      siteModal.addEventListener('click', (e) => {
+        if (e.target === siteModal) closeModal();
       });
+    }
+
+    if (window.location.hash === '#privacy') {
+      window.addEventListener('DOMContentLoaded', () => openModalWithMode('privacy'), { once: true });
     }
 
     if (pinKeypad) {
@@ -1822,9 +1906,9 @@
     }
 
     window.addEventListener('keydown', (e) => {
-      if (!analyticsModal || !analyticsModal.classList.contains('is-open')) return;
+      if (!siteModal || !siteModal.classList.contains('is-open')) return;
       if (e.key === 'Escape') {
-        closeAnalyticsModal();
+        closeModal();
       } else if (!lockView.hidden) {
         if (/^[0-9]$/.test(e.key)) {
           handleDigitInput(e.key);
